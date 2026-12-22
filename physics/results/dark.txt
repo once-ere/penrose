@@ -1,0 +1,5 @@
+D1 four modes, 16 states, Clifford and canonical anticommutators, parity
+D2 normal ordered interaction eigenvalues -4,-2,0,2 before G/(2a^3), hermiticity and rest shifts
+D3 trivial action for all 12 Lie algebra directions and explicit Hamiltonian parameter list
+D4 tetrad spin term, volume rescaling and pair energy derivative
+G1 residuals 0 and twice the frame derivative, G2 trace factors 1 and 2
