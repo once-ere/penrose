@@ -27,4 +27,16 @@ spin=Cosh[t/2]eye[4]+Sinh[t/2]alpha[[1]];
 conn=ga[[3]].ga[[4]];ds=D[spin,t];inv=spin/.t->-t;
 check["G1",Table[ds-(spin.conn.inv+sign ds.inv).spin+spin.conn-(1-sign)ds,{sign,{-1,1}}]];
 check["G2",Table[Tr[ga[[i]].ga[[j]]]eta[[j,j]]-4KroneckerDelta[i,j],{i,4},{j,4}]];
-Print[out];Export["results/dark-wolfram.txt",StringJoin[(#<>" PASS\n")&/@out],"Text"];
+(* Independent block and occupation checks for the extension. *)
+change=KroneckerProduct[{{1,1},{-1,1}},IdentityMatrix[2]]/Sqrt[2];
+chiral=Prepend[Table[KroneckerProduct[I PauliMatrix[2],PauliMatrix[i]],{i,3}],
+ KroneckerProduct[PauliMatrix[1],IdentityMatrix[2]]];
+check["D5",{Table[change.chiral[[i]].ad[change]-ga[[i]],{i,4}],
+ Table[f[[i]].contact-contact.f[[i]]-2weights[[i]](density-weights[[i]]ns[[i]]).f[[i]],{i,4}],
+ D[m b+coupling b^2/2,b]-m-coupling b}];
+(* Use A^2 = K Q to avoid choosing a complex square-root branch. *)
+vol=aa tt+kap dust tt^2/4;hub=-D[vol,tt]/(3vol);rho=dust/vol+aa^2/(kap vol^2);
+press=aa^2/(kap vol^2);
+check["D6",{9hub^2-kap rho,-D[rho,tt]+3hub(rho+press),D[hub,tt]-kap(rho+press)/6,
+ Table[2(hub rr+sgn)/rr-2(hub+sgn/rr),{sgn,{-1,1}}],(hub/.{tt->1,kap->1,aa->1,dust->2})+4/9}];
+Export["results/dark-wolfram.txt",StringJoin[(#<>" PASS\n")&/@out],"Text"];Print[out];

@@ -32,6 +32,13 @@ def occupation():
     case("D4")
     for a in (1,2,3):
         eq(z(1)*Q[12][12]/(2*a*a*a),z(1)/(a*a*a))
+    case("D5")
+    eq(dm(mm(f[0],Q),mm(Q,f[0])),sm(2,mm(f[0],dm(scalar,numbers[0]))))
+    case("D6")
+    volume=z(3)/2
+    H=-z(2)/(3*volume)
+    eq(9*H*H,2*z(1)/volume+z(1)/(volume*volume))
+    eq(H+z(4)/9,0)
     case("G1")
     S=[[z(5)/4,z(3)/4],[z(3)/4,z(5)/4]]
     inv=[[z(5)/4,-z(3)/4],[-z(3)/4,z(5)/4]]

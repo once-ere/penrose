@@ -24,7 +24,7 @@ if test "$#" = 0; then
     run_local_kernel mathematica/geometry.wls
     run_local_kernel mathematica/evolve.wls > build/integration.txt
     grep 'B1 B2 B3 S2 analytic controls passed' build/integration.txt
-    test "$(wc -l < results/dark-wolfram.txt)" -eq 6
+    test "$(wc -l < results/dark-wolfram.txt)" -eq 8
     test "$(wc -l < results/geometry-wolfram.txt)" -eq 7
     python python/cosmology.py > results/cosmology.txt
     python python/figures.py
@@ -41,6 +41,6 @@ run_local_kernel ../checks/mathematica/verify.wls
 for language in python c rust javascript mathematica; do
     cmp results/witness-python.txt "results/witness-$language.txt"
 done
-awk 'NF!=2 || NR!=$1 || $2<1 {exit 1} END {if(NR!=17) exit 1}' results/witness-python.txt
+awk 'NF!=2 || NR!=$1 || $2<1 {exit 1} END {if(NR!=19) exit 1}' results/witness-python.txt
 paste build/order.txt results/witness-python.txt > results/coverage.tsv
 cat results/coverage.tsv

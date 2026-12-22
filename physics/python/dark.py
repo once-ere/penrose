@@ -95,3 +95,34 @@ def check():
 
 if __name__=='__main__':
     check()
+
+def gravity_extension():
+    # Unitary change from the chiral matrices used in the M31 calculations.
+    U=kron(M([[1,1],[-1,1]]),eye(2))/s.sqrt(2)
+    chiral=[kron(X,eye(2))]+[kron(I*Y,A) for A in (X,Y,Z)]
+    zero(U*U.H-eye(4))
+    for C,D in zip(chiral,gamma,strict=True):zero(U*C*U.H-D)
+    # An operator equation of motion in the finite projection.
+    for j,F in enumerate(f):
+        zero(F*quartic-quartic*F-2*beta[j,j]*F*(scalar-beta[j,j]*number[j]))
+    B,m,g=s.symbols("B m g",real=True)
+    zero(s.diff(m*B+g*B**2/2,B)-m-g*B)
+    print("D5 unitary change of basis, potential derivative and four interaction commutators")
+    # Conditional perfect-fluid model. V is physical volume in one unit cell.
+    # t is time remaining, so a proper-time derivative is -d/dt.
+    t,K,D,Q,V,R=s.symbols("t K D Q V R",positive=True)
+    rho=D/V+Q/V**2
+    pressure=-s.diff(V*rho,V)
+    zero(pressure-Q/V**2)
+    volume=s.sqrt(K*Q)*t+K*D*t**2/4
+    H=-volume.diff(t)/(3*volume)
+    zero(9*H**2-K*rho.subs(V,volume))
+    zero(-rho.subs(V,volume).diff(t)+3*H*(rho+pressure).subs(V,volume))
+    zero(H.diff(t)-K*(rho+pressure).subs(V,volume)/6)
+    for direction in (1,-1):
+        # Future unit-time radial vectors have dR/dT = HR +/- 1.
+        expansion=s.diff(4*s.pi*R**2,R)*(H*R+direction)/(4*s.pi*R**2)
+        zero(expansion-2*(H+direction/R))
+    zero(H.subs({t:1,K:1,Q:1,D:2})+s.Rational(4,9))
+    print("D6 conditional homogeneous contraction, pressure, conservation and both expansions")
+if __name__=="__main__":gravity_extension()

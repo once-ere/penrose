@@ -114,3 +114,23 @@ def dynamics():
     save(fig,'cosmology')
 if __name__=='__main__':
     spinor();incidence();tidal();spheres();dynamics()
+
+def contraction():
+    # Dimensionless illustrative D6 solution, K=Q=1 and D=2.
+    fig,(a,b)=pair()
+    t=np.geomspace(.025,10,300)
+    volume=t+t*t/2
+    a.loglog(t,2/volume,label="Rest energy",color=blue)
+    a.loglog(t,1/volume**2,label="Interaction",color=red)
+    a.set(xlabel="Time remaining",ylabel="Energy density")
+    a.legend();grid(a);a.invert_xaxis()
+    a.set_title("A   |   Conditional fluid description")
+    radius=3*volume/(1+t)
+    b.plot(t,radius,color=teal,label="Marginal sphere")
+    b.fill_between(t,radius,20,color=red,alpha=.1,label="Both expansions negative")
+    b.set(xlim=(10,0),ylim=(0,20),xlabel="Time remaining",ylabel="Areal radius")
+    b.scatter([1],[2.25],color=red,zorder=3)
+    b.set_title("B   |   Trapping during contraction")
+    b.legend(fontsize=9,loc="upper right");grid(b)
+    save(fig,"contraction")
+if __name__=='__main__':contraction()
