@@ -1,0 +1,4 @@
+B1 Kasner sums, wall exponent, null distance derivative, density exponent, curvature coefficient at u=2 576/343
+B2 ordered transitions including u=1 and 2, epochs 32
+B3 volume samples, maximum constraint error, final volume 801 5.537704531044518e-09 9.14610153773562e-05
+S2 focusing samples, final expansion, residual 399 -200.00002127462582 2.127462601642094e-07
