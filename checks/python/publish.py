@@ -1,0 +1,130 @@
+"""Build only the reports registered in the M31 claims ledger.
+
+Run from the project root with the project Python environment active.
+--write NAME renders reviewed ledger entries. --build NAME verifies every
+registered text before each compilation. With no arguments only verify.
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from handoff import records, require
+
+root = Path(__file__).resolve().parents[2]
+docs = root / "provenance"
+results = root / "checks/results"
+ledger = json.loads((docs / "M31-ledger.json").read_text())
+start = r"""\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.82in,bottom=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{sea}{HTML}{076968}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}"""
+
+def latex(text):
+    # Preserve inline and display mathematics. Escape underscores in prose.
+    parts = re.split(r'(\$\$.*?\$\$|\$[^$]+\$)', text, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = parts[i].replace('_', r'\_').replace('&', r'\&').replace('%', r'\%')
+        parts[i] = re.sub(r'\[([^]]+)\]\((https://[^)]+)\)', r'\\href{\2}{\1}', parts[i])
+    for i in range(1, len(parts), 2):
+        if parts[i].startswith('$$'):
+            parts[i] = r'\[' + parts[i][2:-2] + r'\]'
+    return ''.join(parts)
+
+def sources():
+    # Count comparison instructions from each output independently.
+    records()
+    exact = json.loads((results / "exact.json").read_text())
+    coverage = [line.split() for line in (results / "coverage.tsv").read_text().splitlines()]
+    require(sorted(r[0] for r in coverage) == sorted(exact), "coverage mismatch")
+    expected = [f"{i} {count}" for _, i, count in coverage]
+    require(expected == (results / "witness-python.txt").read_text().splitlines(), "count mismatch")
+    require(sum(v["comparisons"] for v in exact.values()) == 115276 and
+            sum(int(row[2]) for row in coverage) == 22013, "unexpected aggregate")
+    return exact, {key: int(n) for key, _, n in coverage}
+
+def render(name, report):
+    md, tex = ["# " + report["title"]], [start]
+    seen = []
+    for number, (heading, blocks) in enumerate(report["pages"], 1):
+        md.append("## " + heading)
+        if number > 1:
+            tex.append(r"\clearpage")
+        tex.append(r"{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad " +
+                   latex(report["title"]) + r"\hfill " + f"{number:02d}" +
+                   r"\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}" +
+                   latex(heading) + r"\par}")
+        for status, evidence, title, body, kind in blocks:
+            require(status in ("computed", "cited", "assumed") and evidence and body, "incomplete entry")
+            if status == "computed":
+                require(re.search(r'\b[0-9a-f]{7,40}\b', evidence), "missing commit")
+            label = status.capitalize() + " / " + evidence
+            md.extend(["### " + title, "*" + label + "*"])
+            tex.append(r"\vspace{10pt}{\sffamily\large\bfseries\color{ink}" + latex(title) +
+                       r"\par}\nobreak{\sffamily\footnotesize\color{sea}" + latex(label) + r"\par}\nobreak\vspace{3pt}")
+            if kind == "prose":
+                md.append(body)
+                tex.append(latex(body) + r"\par")
+            elif kind == "command":
+                md.append("```bash\n" + body + "\n```")
+                tex.extend([r"{\footnotesize\begin{verbatim}",body,r"\end{verbatim}}"])
+            elif kind == "figure":
+                require((docs / body).is_file(), "missing figure")
+                md.append("![" + title + "](" + body + ")")
+                tex.append(r"\centerline{\includegraphics[width=.97\linewidth]{" + body + "}}")
+            elif kind == "table":
+                header, *rows = body
+                md.append("\n".join("| " + " | ".join(row) + " |" for row in
+                                   [header, ["---"] * len(header), *rows]))
+                fmt = r"@{}lp{.54\linewidth}rrl@{}" if len(header)==5 else r"@{}lp{.73\linewidth}@{}"
+                tex.append(r"{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\begin{tabular}{" +
+                           fmt + r"}\toprule " + " & ".join(header) + r" \\ \midrule")
+                for row in rows:
+                    if len(header)==5:
+                        key, desc, primary, common, result = row
+                        require(primary == str(exact[key]["comparisons"]) and
+                                common == str(counts[key]) and result=="Pass", key)
+                        seen.append(key)
+                    tex.append(" & ".join(map(latex,row)) + r" \\")
+                tex.append(r"\bottomrule\end{tabular}\par}")
+            else:
+                raise ValueError(kind)
+    if name == "M31-checks-provenance":
+        require(sorted(seen)==sorted(exact), "incomplete report")
+    tex.append(r"\end{document}")
+    return {".md":"\n\n".join(md)+"\n", ".tex":"\n".join(tex)+"\n"}
+
+def gate():
+    # Reject even a single additional sentence in either source format.
+    for name, report in ledger.items():
+        for ext, expected in render(name,report).items():
+            require((docs / (name+ext)).read_text()==expected, "unregistered change in "+name+ext)
+
+if __name__ == "__main__":
+    exact, counts = sources()
+    if sys.argv[1:]:
+        mode, item = sys.argv[1:]
+        require(mode in ("--build","--write") and item in ledger,"invalid arguments")
+        if mode=="--write":
+            for suffix, body in render(item,ledger[item]).items():
+                (docs / (item+suffix)).write_text(body)
+        else:
+            for _ in range(2):
+                gate()
+                subprocess.run(["pdflatex","-interaction=nonstopmode","-halt-on-error",item+".tex"],
+                               cwd=docs,check=True)
+            log=(docs/(item+".log")).read_text()
+            require("Overfull" not in log and "Missing character" not in log, "layout error")
+            info=subprocess.check_output(["pdfinfo",docs/(item+".pdf")],text=True)
+            require(int(re.search(r"Pages:\s+(\d+)",info)[1])==len(ledger[item]["pages"]), "unexpected pagination")
+    gate()
