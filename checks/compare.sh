@@ -3,6 +3,7 @@
 set -eu
 cd /Users/nsh/Developer/github/penrose
 source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+python checks/python/publish.py
 cd checks
 mkdir -p build results
 python python/witnesses.py > results/witness-python.txt

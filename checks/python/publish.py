@@ -10,6 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 from handoff import records, require
+from physics_records import verify_physics
 
 root = Path(__file__).resolve().parents[2]
 docs = root / "provenance"
@@ -106,6 +107,7 @@ def render(name, report):
 
 def gate():
     # Reject even a single additional sentence in either source format.
+    verify_physics()
     for name, report in ledger.items():
         for ext, expected in render(name,report).items():
             require((docs / (name+ext)).read_text()==expected, "unregistered change in "+name+ext)

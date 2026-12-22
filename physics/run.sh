@@ -44,3 +44,4 @@ done
 awk 'NF!=2 || NR!=$1 || $2<1 {exit 1} END {if(NR!=19) exit 1}' results/witness-python.txt
 paste build/order.txt results/witness-python.txt > results/coverage.tsv
 cat results/coverage.tsv
+python ../checks/python/physics_records.py
