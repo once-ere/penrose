@@ -1,0 +1,7 @@
+quaternions 15
+octonions 35
+loops 43
+super-loop 61
+space-time 75
+fermions 95
+bosons 104

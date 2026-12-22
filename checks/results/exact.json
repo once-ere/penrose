@@ -1,0 +1,428 @@
+{
+  "C-B01": {
+    "comparisons": 3,
+    "description": "Scalar equal-time Fourier weights after momentum reflection"
+  },
+  "C-B02": {
+    "comparisons": 145,
+    "description": "Trace of a finite commutator and truncated oscillator defect"
+  },
+  "C-B03": {
+    "comparisons": 28,
+    "description": "Massive polarization metric and completeness"
+  },
+  "C-B04": {
+    "comparisons": 9,
+    "description": "Lower spatial Proca variable and conjugate momentum"
+  },
+  "C-B05": {
+    "comparisons": 12,
+    "description": "Quarter-turn helicity phases"
+  },
+  "C-B06": {
+    "comparisons": 9,
+    "description": "Transverse projector on a non-axial direction"
+  },
+  "C-F01": {
+    "comparisons": 512,
+    "description": "All Clifford anticommutators and adjoints"
+  },
+  "C-F02": {
+    "comparisons": 96,
+    "description": "Chirality order, square and anticommutators"
+  },
+  "C-F03": {
+    "comparisons": 504,
+    "description": "Spinor covariance, adjoint and conjugate map"
+  },
+  "C-F04": {
+    "comparisons": 96,
+    "description": "Infinitesimal spin generators"
+  },
+  "C-F05": {
+    "comparisons": 16,
+    "description": "On-shell positive and negative energy equations"
+  },
+  "C-F06": {
+    "comparisons": 13,
+    "description": "Positive Hermitian square roots"
+  },
+  "C-F07": {
+    "comparisons": 56,
+    "description": "Normalization, orthogonality and spin sums"
+  },
+  "C-F08": {
+    "comparisons": 16,
+    "description": "Reflected equal-time spin sum"
+  },
+  "C-F09": {
+    "comparisons": 1153,
+    "description": "Three Jordan-Wigner modes and number multiplicities"
+  },
+  "C-F10": {
+    "comparisons": 96,
+    "description": "Charge matrix transposition"
+  },
+  "C-F11": {
+    "comparisons": 128,
+    "description": "Antilinear charge involution and intertwining"
+  },
+  "C-F12": {
+    "comparisons": 384,
+    "description": "Antisymmetric invariant spin forms"
+  },
+  "C-F13": {
+    "comparisons": 1280,
+    "description": "Isovector pair covariance and singlet symmetry"
+  },
+  "C-F14": {
+    "comparisons": 384,
+    "description": "Commuting Dirac and isospin factors"
+  },
+  "C-F15": {
+    "comparisons": 8,
+    "description": "Rest spin matrix elements"
+  },
+  "C-F16": {
+    "comparisons": 288,
+    "description": "Parity and antiunitary time reversal matrices"
+  },
+  "C-L01": {
+    "comparisons": 4,
+    "description": "Order five table, associativity failures and unequal inverses"
+  },
+  "C-L02": {
+    "comparisons": 10,
+    "description": "Enumerate reduced Latin squares through order five"
+  },
+  "C-L03": {
+    "comparisons": 12290,
+    "description": "Signed octonion loop and all triples"
+  },
+  "C-L04": {
+    "comparisons": 5186,
+    "description": "Chein double of the permutation group on three letters"
+  },
+  "C-L05": {
+    "comparisons": 1377,
+    "description": "Unit norm closure, division and inverse property"
+  },
+  "C-L06": {
+    "comparisons": 8,
+    "description": "Nonassociativity within the norm-one loop"
+  },
+  "C-L07": {
+    "comparisons": 19216,
+    "description": "All 2401 linearized Malcev identities and Jacobi witness"
+  },
+  "C-L08": {
+    "comparisons": 17496,
+    "description": "Diassociative products in each two-generator span"
+  },
+  "C-M01": {
+    "comparisons": 72,
+    "description": "Hermitian events and trace coordinates"
+  },
+  "C-M02": {
+    "comparisons": 6,
+    "description": "Three causal classes"
+  },
+  "C-M03": {
+    "comparisons": 2,
+    "description": "Polarization with the source example"
+  },
+  "C-M04": {
+    "comparisons": 5,
+    "description": "Product outside the Hermitian subspace"
+  },
+  "C-M05": {
+    "comparisons": 108,
+    "description": "Proper orthochronous boosts and rotations"
+  },
+  "C-M06": {
+    "comparisons": 1152,
+    "description": "Double sign and composition"
+  },
+  "C-M07": {
+    "comparisons": 96,
+    "description": "Real infinitesimal rotation and boost matrices"
+  },
+  "C-M08": {
+    "comparisons": 96,
+    "description": "Observer frame Gram matrix"
+  },
+  "C-M09": {
+    "comparisons": 26,
+    "description": "Null spinor outer product and covariance"
+  },
+  "C-M10": {
+    "comparisons": 35,
+    "description": "Four Lorentz components"
+  },
+  "C-M11": {
+    "comparisons": 7296,
+    "description": "All Lorentz and translation brackets"
+  },
+  "C-O01": {
+    "comparisons": 168,
+    "description": "All unit squares and identity products"
+  },
+  "C-O02": {
+    "comparisons": 336,
+    "description": "Cyclic orientations and opposite signs"
+  },
+  "C-O03": {
+    "comparisons": 4032,
+    "description": "Seven associative four-dimensional subalgebras"
+  },
+  "C-O04": {
+    "comparisons": 8,
+    "description": "Left bracketing of units 1, 2 and 4"
+  },
+  "C-O05": {
+    "comparisons": 16,
+    "description": "Right bracketing and associator"
+  },
+  "C-O06": {
+    "comparisons": 1296,
+    "description": "Both alternative laws"
+  },
+  "C-O07": {
+    "comparisons": 8192,
+    "description": "Associator alternation under adjacent transpositions"
+  },
+  "C-O08": {
+    "comparisons": 12288,
+    "description": "All three Moufang laws on 512 ordered triples"
+  },
+  "C-O09": {
+    "comparisons": 1,
+    "description": "Nonzero associator count"
+  },
+  "C-O10": {
+    "comparisons": 1700,
+    "description": "Composition, reversal and quadratic contraction"
+  },
+  "C-O11": {
+    "comparisons": 16,
+    "description": "Octonion divisions"
+  },
+  "C-O12": {
+    "comparisons": 4096,
+    "description": "Jacobiator equals six associators on the basis"
+  },
+  "C-O13": {
+    "comparisons": 9,
+    "description": "Null complex octonion product"
+  },
+  "C-O14": {
+    "comparisons": 72,
+    "description": "Split signature and closure"
+  },
+  "C-O15": {
+    "comparisons": 1,
+    "description": "Derivation dimension from all Leibniz equations"
+  },
+  "C-Q01": {
+    "comparisons": 44,
+    "description": "Two-sided quaternion identity and imaginary squares"
+  },
+  "C-Q02": {
+    "comparisons": 24,
+    "description": "Oriented Hamilton products and anticommutation"
+  },
+  "C-Q03": {
+    "comparisons": 288,
+    "description": "Conjugation reverses products and contracts the norm"
+  },
+  "C-Q04": {
+    "comparisons": 1,
+    "description": "Norm composition on integer inputs"
+  },
+  "C-Q05": {
+    "comparisons": 16,
+    "description": "Inverse and both divisions"
+  },
+  "C-Q06": {
+    "comparisons": 256,
+    "description": "Associativity on 64 ordered triples"
+  },
+  "C-Q07": {
+    "comparisons": 4,
+    "description": "Imaginary product as negative dot and cross"
+  },
+  "C-Q08": {
+    "comparisons": 64,
+    "description": "Pauli map multiplicativity on basis pairs"
+  },
+  "C-Q09": {
+    "comparisons": 39,
+    "description": "Unitary real rotation and double sign"
+  },
+  "C-Q10": {
+    "comparisons": 39,
+    "description": "Determinant and three conjugations"
+  },
+  "C-Q11": {
+    "comparisons": 5,
+    "description": "Nontrivial bi-quaternion zero divisors"
+  },
+  "C-Q12": {
+    "comparisons": 36,
+    "description": "Unit norm, inverse and special linear determinant"
+  },
+  "C-Q13": {
+    "comparisons": 8,
+    "description": "Inverse coefficient map in both directions"
+  },
+  "C-S01": {
+    "comparisons": 36,
+    "description": "Lorentz generator commutators with cyclic signs"
+  },
+  "C-S02": {
+    "comparisons": 3,
+    "description": "Real dimensions of Lorentz and charge spaces"
+  },
+  "C-S03": {
+    "comparisons": 192,
+    "description": "Mixed bracket and twist factor"
+  },
+  "C-S04": {
+    "comparisons": 129,
+    "description": "Spinor brackets reconstruct all Lorentz directions"
+  },
+  "C-S05": {
+    "comparisons": 577,
+    "description": "Representation law and failed rescaling"
+  },
+  "C-S06": {
+    "comparisons": 1160,
+    "description": "Twist Jacobiator and charge triple"
+  },
+  "C-S07": {
+    "comparisons": 1377,
+    "description": "Automorphism preserves products, norm and composition"
+  },
+  "C-S08": {
+    "comparisons": 64,
+    "description": "Full rotation on both blocks"
+  },
+  "C-S09": {
+    "comparisons": 120,
+    "description": "Weyl columns and commuting isospin"
+  },
+  "C-S10": {
+    "comparisons": 257,
+    "description": "Isospin commutators, spectrum and quadratic Casimir"
+  },
+  "C-S11": {
+    "comparisons": 5760,
+    "description": "Lorentz and isospin derivations obey Leibniz and commute"
+  },
+  "C-S12": {
+    "comparisons": 384,
+    "description": "Loop conjugation in both associations"
+  },
+  "C-S13": {
+    "comparisons": 40,
+    "description": "Parity on the quaternion subalgebra"
+  },
+  "C-S14": {
+    "comparisons": 1,
+    "description": "Left multiplication commutator obstruction"
+  },
+  "C-S15": {
+    "comparisons": 1,
+    "description": "Real span of all Jacobiators"
+  },
+  "C-S16": {
+    "comparisons": 257,
+    "description": "Rotation Casimir, third component, boost relation"
+  },
+  "C-S17": {
+    "comparisons": 865,
+    "description": "Parity obstruction and three doubled products"
+  },
+  "P-A02": {
+    "comparisons": 512,
+    "description": "Independent Fano table versus doubling"
+  },
+  "P-A03": {
+    "comparisons": 96,
+    "description": "Quaternion basis action versus the trace formula"
+  },
+  "P-B01": {
+    "comparisons": 5,
+    "description": "Symbolic quaternion associator and norm composition"
+  },
+  "P-B02": {
+    "comparisons": 9,
+    "description": "Symbolic matrix map, determinant and inverse coefficients"
+  },
+  "P-B03": {
+    "comparisons": 32,
+    "description": "Symbolic alternativity, conjugation and contraction"
+  },
+  "P-B04": {
+    "comparisons": 1,
+    "description": "Norm composition with arbitrary coefficients"
+  },
+  "P-B05": {
+    "comparisons": 24,
+    "description": "Symbolic Moufang laws"
+  },
+  "P-B06": {
+    "comparisons": 8,
+    "description": "Symbolic Jacobiator"
+  },
+  "P-B07": {
+    "comparisons": 1,
+    "description": "Symbolic Minkowski determinant"
+  },
+  "P-B08": {
+    "comparisons": 16,
+    "description": "Clifford contraction with arbitrary vectors"
+  },
+  "P-B09": {
+    "comparisons": 60,
+    "description": "Symbolic square roots, equations and both completeness relations"
+  },
+  "P-B10": {
+    "comparisons": 16,
+    "description": "Symbolic equal-time spin sums"
+  },
+  "P-B11": {
+    "comparisons": 44,
+    "description": "Arbitrary orthonormal frame, massive polarization sum"
+  },
+  "P-B12": {
+    "comparisons": 12,
+    "description": "General transverse rotation and helicity"
+  },
+  "P-B13": {
+    "comparisons": 9,
+    "description": "Proca equal-time Fourier weights on the mass shell"
+  },
+  "P-B14": {
+    "comparisons": 396,
+    "description": "Polynomial Jacobi and Malcev ideals on all 343 and 2401 tuples",
+    "ideals": [
+      [
+        "t**2 - t",
+        "r"
+      ],
+      [
+        "t**3 + t**2 - 2*t",
+        "r*t + 2*r"
+      ]
+    ]
+  },
+  "P-B15": {
+    "comparisons": 8,
+    "description": "Arbitrary Majorana choice before normalization"
+  },
+  "P-B16": {
+    "comparisons": 32,
+    "description": "General rotation and boost modulo unit constraints"
+  }
+}
