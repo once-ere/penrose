@@ -1,0 +1,7 @@
+T1 signature, special unitary transformations, incidence, common ray and Klein quadric
+T2 local holomorphic shear and inverse
+W1 all 256 mixed conformal components, traces, Ricci tensor, square 48 m^2/r^6
+S1 normalized null pair, expansions at r/m=1,2,3 and flat limit
+W2 first derivatives of volume -3 and 0
+T3 nonflat complex vacuum wave, Hodge eigenvalue I
+W3 homogeneous quartics for all six Petrov types including infinity
