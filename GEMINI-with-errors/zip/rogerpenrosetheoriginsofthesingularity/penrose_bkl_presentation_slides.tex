@@ -1,0 +1,296 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme{professionalfonts}
+
+\usepackage{amsmath, amssymb, amsfonts, bm}
+\usepackage{booktabs}
+\usepackage{array}
+
+\definecolor{DeepNavy}{RGB}{27, 54, 93}
+\definecolor{AccentBlue}{RGB}{15, 82, 186}
+\definecolor{TealGreen}{RGB}{5, 110, 85}
+\definecolor{SoftBg}{RGB}{240, 244, 248}
+
+\setbeamercolor{structure}{fg=DeepNavy}
+\setbeamercolor{palette primary}{bg=DeepNavy, fg=white}
+\setbeamercolor{palette secondary}{bg=AccentBlue, fg=white}
+\setbeamercolor{palette tertiary}{bg=DeepNavy, fg=white}
+\setbeamercolor{titlelike}{bg=DeepNavy, fg=white}
+\setbeamercolor{block title}{bg=DeepNavy, fg=white}
+\setbeamercolor{block body}{bg=SoftBg, fg=black}
+\setbeamercolor{block title alerted}{bg=TealGreen, fg=white}
+\setbeamercolor{block body alerted}{bg=SoftBg, fg=black}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title[Penrose Twistors, Weyl Curvature \& BKL Chaos]{Penrose's $\mathrm{SU}(2,2;\mathbb{C})$ Twistor Approach to General Relativity, Weyl Curvature, Trapped Surfaces \& BKL Chaos}
+\subtitle{Graduate Seminar Lecture Slides}
+\author{Seminar Presentation Deck}
+\date{}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Slide 2: Roadmap
+\begin{frame}{Seminar Roadmap: Four Pillars of Spacetime Geometry}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1. $\mathrm{SU}(2,2;\mathbb{C})$ Twistor Formalism}
+        \begin{itemize}
+          \item Conformal symmetry $C_0(1,3) \cong \mathrm{SU}(2,2;\mathbb{C})/\mathbb{Z}_4$.
+          \item Light rays as points in $\mathbb{CP}^3$; spacetime events as Riemann spheres $\mathbb{CP}^1$.
+          \item Non-linear graviton \& the ``googly'' obstruction.
+        \end{itemize}
+      \end{block}
+      \vspace{0.3em}
+      \begin{block}{2. Weyl Curvature \& Spinors}
+        \begin{itemize}
+          \item Ricci (volume) vs.\ Weyl (tidal shape) split.
+          \item Conformal invariance \& Weyl spinor $\Psi_{ABCD}$.
+          \item Petrov classification \& Weyl Curvature Hypothesis.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{3. Trapped Surfaces \& Singularities}
+        \begin{itemize}
+          \item Null congruences \& Raychaudhuri focusing.
+          \item Closed trapped surfaces ($\theta_{(l)} < 0, \theta_{(n)} < 0$).
+          \item Penrose's 1965 Singularity Theorem.
+        \end{itemize}
+      \end{block}
+      \vspace{0.3em}
+      \begin{alertblock}{4. BKL Oscillatory Singularity (1971)}
+        \begin{itemize}
+          \item Local asymptotic dynamics as $t \to 0^+$.
+          \item Kasner epochs, curvature bounces \& Gauss map chaos.
+          \item Unifying Penrose's global theorem with BKL local geometry.
+        \end{itemize}
+      </alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 3: Why SU(2,2;C)?
+\begin{frame}{From Lorentz Symmetry to Conformal Symmetry $\mathrm{SU}(2,2;\mathbb{C})$}
+  \begin{itemize}
+    \item Special Relativity rests on the Poincar\'e group $\mathbb{R}^{1,3} \rtimes \mathrm{O}(1,3)$, with double cover $\mathbb{R}^{1,3} \rtimes \mathrm{SL}(2,\mathbb{C})$ acting on 2-component Weyl spinors.
+    \item Null intervals ($ds^2 = 0$) and massless fields are invariant under the 15-parameter \textbf{Conformal Group} $C(1,3)$, preserving causal structure under $\tilde{g}_{ab} = \Omega^2(x) g_{ab}$.
+  \end{itemize}
+  \begin{block}{Fundamental Group-Theoretic Isomorphism}
+    \[
+      \mathrm{SU}(2,2;\mathbb{C}) / \mathbb{Z}_4 \;\cong\; \mathrm{SO}_0(2,4) \;\cong\; C_0(1,3)
+    \]
+    Matrices $U \in \mathrm{SU}(2,2;\mathbb{C})$ ($\det U = 1$) preserve a Hermitian form $\Sigma$ of signature $(+,+,-,-)$:
+    \[
+      U^\dagger \Sigma U = \Sigma, \qquad \Sigma = \begin{pmatrix} 0 & I_2 \\ I_2 & 0 \end{pmatrix} \quad \text{(spinor basis)}
+    \]
+  \end{block}
+\end{frame}
+
+% Slide 4: Twistor Space & Incidence Relation
+\begin{frame}{Twistor Space $\mathbb{T} \cong \mathbb{C}^4$ and the Incidence Relation}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Spinor Decomposition of a Twistor:}
+      \[
+        Z^\alpha = (\omega^A, \pi_{A'}) \in \mathbb{T} \cong \mathbb{C}^4
+      \]
+      \begin{itemize}
+        \item $\pi_{A'}$: 4-momentum / null direction ($p_{AA'} = \bar{\pi}_A \pi_{A'}$).
+        \item $\omega^A$: angular momentum / helicity relative to origin.
+        \item \textbf{Invariant Twistor Norm:}
+          \[
+            Z^\alpha \bar{Z}_\alpha = \omega^A \bar{\pi}_A + \pi_{A'} \bar{\omega}^{A'} = 2s \quad (\text{helicity } s)
+          \]
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{The Incidence Relation}
+        Represent $x \in \mathbb{M}$ as a $2\times 2$ Hermitian matrix $x^{AA'} = \frac{1}{\sqrt{2}} x^\mu \sigma_\mu$. A twistor $Z^\alpha$ is incident with $x^{AA'}$ iff:
+        \[
+          \omega^A = i x^{AA'} \pi_{A'}
+        \]
+        \begin{itemize}
+          \item Real $x^\mu \implies Z^\alpha \bar{Z}_\alpha = 0$ (\textbf{Null Twistors} $\mathbb{PN}$).
+          \item Spinning particles ($s \neq 0$) live in $\mathbb{PT}^\pm$ and correspond to twisting \emph{Robinson congruences}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 5: Klein Correspondence & Non-Linear Graviton
+\begin{frame}{Klein Correspondence \& Curved Spacetime Obstructions}
+  \begin{table}
+    \centering
+    \begin{tabular}{>{\bfseries}l c l}
+      \toprule
+      Minkowski Spacetime $\mathbb{M}$ & & Projective Twistor Space $\mathbb{PT} \cong \mathbb{CP}^3$ \\
+      \midrule
+      Spacetime event $x^{AA'}$ & $\longleftrightarrow$ & Projective line $L_x \cong \mathbb{CP}^1$ (Riemann sphere) \\
+      Null geodesic (light ray) & $\longleftrightarrow$ & Null twistor point $[Z^\alpha] \in \mathbb{PN}$ \\
+      Two intersecting light rays & $\longleftrightarrow$ & Two points in $\mathbb{PN}$ lying on the same line $L_x$ \\
+      Conformal transformation & $\longleftrightarrow$ & Linear $\mathrm{SU}(2,2;\mathbb{C})$ matrix action on $\mathbb{T}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.3em}
+  \begin{block}{Curved Spacetime: Non-Linear Graviton \& The ``Googly'' Problem}
+    \begin{itemize}
+      \item Global twistors require the twistor equation $\nabla_{A'}^{(A}\omega^{B)} = 0$ to be integrable, which forces anti-self-dual Weyl curvature $\Psi_{ABCD} = 0$.
+      \item \textbf{Penrose (1976):} Deforming complex $\mathbb{PT}^+$ generates self-dual vacuum Einstein metrics ($R_{ab}=0, \Psi_{ABCD}=0, \tilde{\Psi}_{A'B'C'D'} \neq 0$). Including both chiralities simultaneously remains the open \emph{googly} problem.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 6: Weyl Curvature Decomposition
+\begin{frame}{Riemann Decomposition: Ricci (Volume) vs.\ Weyl (Tidal Shape)}
+  In 4D, the 20 independent components of $R_{abcd}$ split orthogonally:
+  \[
+    R_{abcd} = \underbrace{C_{abcd}}_{\text{Weyl (10)}} + \underbrace{\frac{1}{2}(g_{ac}S_{bd} - g_{ad}S_{bc} - g_{bc}S_{ad} + g_{bd}S_{ac})}_{\text{Trace-free Ricci } S_{ab} \text{ (9)}} + \underbrace{\frac{R}{12}(g_{ac}g_{bd} - g_{ad}g_{bc})}_{\text{Ricci Scalar } R \text{ (1)}}
+  \]
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{>{\bfseries}l l l}
+      \toprule
+      Component & Field Equations & Geometric \& Physical Role \\
+      \midrule
+      Ricci ($R_{ab}$) & Fixed locally by $T_{ab}$ ($G_{ab} = 8\pi T_{ab}$) & \textbf{Volume contraction} of geodesic balls; zero in vacuum. \\
+      Weyl ($C_{abcd}$) & Governed by Bianchi $\nabla^a C_{abcd} = J_{bcd}$ & \textbf{Shape distortion (tidal shear)} at constant volume; gravity waves. \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item \textbf{Conformal Invariance:} $\tilde{C}^a{}_{bcd} = C^a{}_{bcd}$ under $\tilde{g}_{ab} = \Omega^2 g_{ab}$ $\implies$ natural field for $\mathrm{SU}(2,2;\mathbb{C})$.
+  \end{itemize}
+\end{frame}
+
+% Slide 7: Weyl Spinor & Weyl Curvature Hypothesis
+\begin{frame}{Weyl Spinor $\Psi_{ABCD}$, Petrov Types \& Arrow of Time}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{2-Spinor Representation:}
+      \[
+        C_{AA'BB'CC'DD'} = \Psi_{ABCD}\epsilon_{A'B'}\epsilon_{C'D'} + \bar{\Psi}_{A'B'C'D'}\epsilon_{AB}\epsilon_{CD}
+      \]
+      Symmetric 4-spinor factorizes into 4 Principal Null Directions: $\Psi_{ABCD} = \alpha_{(A}\beta_B\gamma_C\delta_{D)}$:
+      \begin{itemize}
+        \item \textbf{Type O ($[0]$):} Minkowski, FLRW ($C_{abcd} = 0$).
+        \item \textbf{Type D ($[2,2]$):} Schwarzschild, Kerr black holes.
+        \item \textbf{Type N ($[4]$):} Plane-fronted gravitational waves.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{alertblock}{Weyl Curvature Hypothesis (Penrose)}
+        \begin{itemize}
+          \item \textbf{Big Bang:} Smooth, isotropic FLRW state $\implies C_{abcd} \approx 0$ (low gravitational entropy).
+          \item \textbf{Gravitational Collapse:} Clumping into black holes $\implies C_{abcd} \to \infty$ (high entropy).
+          \item Initial singularity constraint $C_{abcd} = 0$ explains the Second Law of Thermodynamics.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 8: Trapped Surfaces & Raychaudhuri Equation
+\begin{frame}{Null Congruences, Raychaudhuri Equation \& Trapped Surfaces}
+  For a closed spacelike 2-surface $\mathcal{S}$ with outgoing ($l^a$) and ingoing ($n^a$) null normals ($l \cdot n = -1$), the null expansion $\theta_{(l)} = q^{ab}\nabla_a l_b$ evolves along affine parameter $\lambda$ via:
+  \[
+    \frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} + \omega_{ab}\omega^{ab} - R_{ab}l^a l^b
+  \]
+  \begin{itemize}
+    \item $-\sigma_{ab}\sigma^{ab} \le 0$: \textbf{Weyl tidal shear} always focuses null rays.
+    \item $-R_{ab}l^a l^b = -8\pi T_{ab}l^a l^b \le 0$: \textbf{Ricci focusing} under the Null Energy Condition (NEC).
+  \end{itemize}
+  \begin{block}{Definition: Closed Trapped Surface (Penrose, 1965)}
+    A closed spacelike 2-surface $\mathcal{T}$ where \emph{both} future-directed null normal expansions are strictly negative everywhere:
+    \[
+      \theta_{(l)} < 0 \quad \text{and} \quad \theta_{(n)} < 0 \qquad (\text{e.g., } r < 2M \text{ in Schwarzschild})
+    \]
+  \end{block}
+\end{frame}
+
+% Slide 9: Penrose's 1965 Singularity Theorem
+\begin{frame}{Penrose's 1965 Singularity Theorem: 3-Step Proof Sketch}
+  \begin{block}{Theorem (Penrose, \emph{Phys.\ Rev.\ Lett.} 14, 57, 1965)}
+    If $(\mathcal{M}, g_{ab})$ is globally hyperbolic with a non-compact Cauchy surface $\Sigma$, satisfies the Null Energy Condition ($R_{ab}k^a k^b \ge 0$), and contains a closed trapped surface $\mathcal{T}$, then $(\mathcal{M}, g_{ab})$ is \textbf{future null geodesically incomplete}.
+  \end{block}
+  \begin{enumerate}
+    \item \textbf{Focusing to Caustics:} $\omega_{ab} = 0$ and NEC imply $\frac{d\theta}{d\lambda} \le -\frac{1}{2}\theta^2 \implies \theta(\lambda) \le \frac{\theta_0}{1 + \frac{1}{2}\theta_0\lambda}$. Thus $\theta \to -\infty$ within finite affine parameter $\lambda \le 2/|\theta_0|$.
+    \item \textbf{Compactness of $\partial J^+(\mathcal{T})$:} Null generators leave $\partial J^+(\mathcal{T})$ at conjugate points. If all geodesics were future complete, compactness of $\mathcal{T}$ would make $\partial J^+(\mathcal{T})$ a \textbf{compact} 3-manifold without boundary.
+    \item \textbf{Topological Contradiction:} Projecting $\partial J^+(\mathcal{T})$ along a timelike vector field embeds a compact boundaryless 3-manifold into a connected non-compact Cauchy surface $\Sigma$---impossible!
+  \end{enumerate}
+\end{frame}
+
+% Slide 10: BKL Oscillatory Singularity (Overview & Comparison)
+\begin{frame}{Addendum: BKL Oscillatory Singularity (Belinskii, Khalatnikov, Lifshitz 1971)}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{>{\bfseries}l p{5.2cm} p{5.5cm}}
+      \toprule
+      Aspect & Penrose (1965) & BKL (1970/1971) \\
+      \midrule
+      Core Question & \emph{Are singularities generic?} & \emph{What is the local geometry near $t \to 0$?} \\
+      Method & Global topology, trapped surfaces ($\theta < 0$). & Local asymptotic PDE analysis of $R_{ab} = 0$. \\
+      Key Discovery & Future null geodesic incompleteness is unavoidable. & Spatial points decouple; infinite chaotic \textbf{Kasner bounces} \& \textbf{Mixmaster eras}. \\
+      Weyl Role & Shear $\sigma_{ab}$ drives focusing; $C_{abcd}=0$ at Big Bang. & \textbf{Vacuum / Weyl-dominated:} matter drops out; pure anisotropic Weyl tidal shear oscillates. \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{alertblock}{Historical Resolution}
+    Lifshitz \& Khalatnikov (1963) initially claimed singularities were symmetry artifacts. Penrose (1965) proved otherwise; BKL (1971) then found the general inhomogeneous solution---revealing deterministic chaos!
+  \end{alertblock}
+\end{frame}
+
+% Slide 11: BKL Mathematics: Kasner Epochs & Gauss Map
+\begin{frame}{BKL Anatomy: Asymptotic Silence, Kasner Epochs \& Gauss Map}
+  \begin{itemize}
+    \item \textbf{Asymptotic Silence:} Near $t \to 0^+$, spatial gradients $\partial_i\gamma_{jk}$ become negligible relative to $\partial_t\gamma_{jk}$; light cones pinch shut, decoupling spatial points into local Bianchi VIII/IX dynamics.
+    \item \textbf{Kasner Epoch:} $ds^2 = -dt^2 + t^{2p_1}dx^2 + t^{2p_2}dy^2 + t^{2p_3}dz^2$ with $p_1 + p_2 + p_3 = 1$ and $p_1^2 + p_2^2 + p_3^2 = 1$. Parameterized by $u \ge 1$:
+      \[
+        p_1(u) = \frac{-u}{1+u+u^2} < 0, \qquad p_2(u) = \frac{1+u}{1+u+u^2} > 0, \qquad p_3(u) = \frac{u(1+u)}{1+u+u^2} > 0
+      \]
+  \end{itemize}
+  \begin{block}{Curvature Wall Bounces \& The Chaotic Gauss Map ($\tau = -\ln t \to +\infty$)}
+    Spatial curvature $(a/bc)^2 \propto t^{4p_1 - 2}$ grows faster than kinetic terms ($t^{-2}$) because $4p_1 - 2 < -2$, causing infinite bounces:
+    \[
+      u_{n+1} = \begin{cases} u_n - 1 & \text{if } u_n \ge 2 \quad (\text{within Kasner era: } p_1 \leftrightarrow p_2) \\ \dfrac{1}{u_n - 1} & \text{if } 1 < u_n < 2 \quad (\text{new Kasner era: monotonic axis } p_3 \text{ swaps!}) \end{cases}
+    \]
+  \end{block}
+\end{frame}
+
+% Slide 12: Synthesis & Computational Demos
+\begin{frame}{Unifying Synthesis \& Companion Python Demos}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Four Unifying Takeaways:}
+      \begin{enumerate}
+        \item \textbf{Weyl Asymmetry:} Generic BKL singularities have $C_{abcd}C^{abcd} \propto t^{-4} \to \infty$, sharpening Penrose's question of why the Big Bang had $C_{abcd} = 0$.
+        \item \textbf{Interior Dynamics:} Trapped surfaces guarantee collapse into the regime governed locally by BKL oscillations.
+        \item \textbf{Twistor Breakdown:} Diverging $\Psi_{ABCD}$ and $\tilde{\Psi}_{A'B'C'D'}$ near BKL illustrate the non-self-dual obstruction.
+        \item \textbf{Causal Collapse:} Pinched light cones unify BKL asymptotic silence with Penrose's causal geometry.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Python Suite: \texttt{penrose\_bkl\_demos.py}}
+        \begin{itemize}
+          \item \textbf{Demo 1:} $\mathrm{SU}(2,2;\mathbb{C})$ norm invariance \& null twistor rays.
+          \item \textbf{Demo 2:} Weyl tidal shear vs.\ Ricci volume contraction.
+          \item \textbf{Demo 3:} Schwarzschild trapped surfaces \& Raychaudhuri blow-up.
+          \item \textbf{Demo 4:} Continuous Mixmaster ODEs \& chaotic BKL Gauss map.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

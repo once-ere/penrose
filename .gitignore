@@ -21,3 +21,8 @@ General relativity from gauge invariance.pdf
 /context_M31.md
 /*HARD RULES*.md
 /tmp/
+
+# macOS Finder metadata
+.DS_Store
+._*
+__MACOSX/

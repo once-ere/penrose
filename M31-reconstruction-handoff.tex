@@ -1,0 +1,68 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,xcolor}
+\definecolor{deep}{HTML}{14354A}
+\definecolor{sea}{HTML}{016A67}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{empty}
+\begin{document}
+{\sffamily\color{sea}\small PENROSE \quad / \quad PROVENANCE \hfill 22 December 2026 \quad / \quad 01\par}\vspace{4pt}{\color{sea}\hrule}\vspace{9pt}{\sffamily\bfseries\LARGE\color{deep}M31 reconstruction handoff\par}
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Reason for stopping\par}
+{\sffamily\footnotesize\color{sea}Cited / HARD-RULES, page 2, rule B4. Activity history, report\_language, first finding, 22 December 2026. Definition of M31, context version 1.0, section 7.1, NOT COMPUTED.\par}\vspace{4pt}
+M31 is the project name for Minkowski space with three spatial dimensions and one time dimension. I used the phrase below in a progress report. The independent reviewer report\_language identified an imprecise use of the word identifier and instructed me to stop. I stopped scientific work at that point.\par
+\vspace{5pt}{\sffamily\small\bfseries Exact quotation of the error\par}
+{\footnotesize\begin{verbatim}
+passed all 104 identifiers
+\end{verbatim}}
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Correction\par}
+{\sffamily\footnotesize\color{sea}Computed / Record check R1, commit 2423d8e7ae2ce28a8e9760ca011c7a93a7ff85fc\par}\vspace{4pt}
+The separate Wolfram Language program passed a reconstructed test for each of the 104 distinct identifiers. Each identifier is a name. The recorded outcome applies to the corresponding test. R1 checks the ordered list of distinct names and requires the outcome PASS beside every name.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Independent review\par}
+{\sffamily\footnotesize\color{sea}Cited / Activity history, creation events and separate responses for the five stages, 22 December 2026.\par}\vspace{4pt}
+The reviewers were check\_language for reconstruction, cross\_review for the initial comparison, five\_review for the change to five languages, symbolic\_language for the symbolic calculation and report\_language for the report. To verify participation, match each creation event to the response from the same reviewer and inspect the scope of that response. The first four reviews covered selected wording. The fifth reviewer reported the error quoted above.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Scope at interruption\par}
+{\sffamily\footnotesize\color{sea}Cited / Git tree 5f17a26. Context version 1.0, section 14, lines 1626, 1628, 1630, 1638 and 1654. Activity history, report\_language stop instruction.\par}\vspace{4pt}
+The starting Git tree contained ten files consisting of rules, provenance and a license. I reconstructed the tests. An exact text search of the context for each of C-Q01, C-S02, C-F05, P-A02, P-B01 and P-B02 found each name only in the machine-readable index. I inferred their definitions. The complete scientific report, dark spinor model and extensions concerning singularities remain unfinished.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Audit of this record\par}
+{\sffamily\footnotesize\color{sea}Cited / Activity history, handoff\_audit, response of 22 December 2026.\par}\vspace{4pt}
+The reviewer identified missing evidence for statements about the earlier calculation and the source programs. This revision separates execution history from the checks on saved results and identifies the source locations.\par
+\clearpage
+{\sffamily\color{sea}\small PENROSE \quad / \quad PROVENANCE \hfill 22 December 2026 \quad / \quad 02\par}\vspace{4pt}{\color{sea}\hrule}\vspace{9pt}{\sffamily\bfseries\LARGE\color{deep}Calculation records and commands\par}
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Python reconstruction\par}
+{\sffamily\footnotesize\color{sea}Computed / Record check R2, commit f7be3cdd16d5ba142bee0ce874ec95cc7d0dec7b\par}\vspace{4pt}
+R2 matches the names of the 104 Python results to the expected list. For each result it checks that the recorded number of comparisons is at least one.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}First attempt\par}
+{\sffamily\footnotesize\color{sea}Cited / Execution history, first full Python run, 22 December 2026. Python source, algebra.py line 66 and reconstruct.py line 304.\par}\vspace{4pt}
+The software could not order an expression containing an unevaluated complex product. I expanded the sum of diagonal matrix entries before testing the resulting real value against one. The later calculation completed.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Five languages\par}
+{\sffamily\footnotesize\color{sea}Computed / Record check R3, commit b92385b3e040b9a2113bc292d97d5bd4b573fe27\par}\vspace{4pt}
+R3 confirms 104 records per output and exact agreement among the five files.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Common input\par}
+{\sffamily\footnotesize\color{sea}Cited / Comparison script lines 8 to 16, witnesses.py line 275 and verify.wls line 16 at b92385b. Independent calculation, independent.wls lines 1 to 22 at 2423d8e.\par}\vspace{4pt}
+Rust, C, Python 3, Wolfram Language and JavaScript read the same arithmetic instructions from build/program.txt. A separate Wolfram program constructs the multiplication table directly from ordered triples.\par
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Commands used for the three calculations\par}
+{\sffamily\footnotesize\color{sea}Cited / Local execution history, 22 December 2026. The comparison command builds both compiled programs.\par}\vspace{4pt}
+The comparison command builds Rust with Cargo and C with CMake. The final command runs the separate Wolfram calculation locally.\par
+\vspace{5pt}{\sffamily\small\bfseries Commands in execution order\par}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+cd checks
+python python/reconstruct.py
+cd ..
+bash checks/compare.sh
+cd checks
+gtimeout 100 /Applications/WolframScript.app/Contents/MacOS/wolframscript \
+  -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
+  -file mathematica/independent.wls
+\end{verbatim}}
+\vspace{9pt}{\sffamily\bfseries\large\color{deep}Verification of the handoff\par}
+{\sffamily\footnotesize\color{sea}Cited / Local document build procedure, 22 December 2026.\par}\vspace{4pt}
+With the environment active, run this command from the project directory to check R1 through R3 and compare the texts with the ledger before compilation.\par
+\vspace{5pt}{\sffamily\small\bfseries Verification and compilation\par}
+{\footnotesize\begin{verbatim}
+python checks/python/handoff.py --build
+\end{verbatim}}
+\end{document}
