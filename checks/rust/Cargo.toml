@@ -1,0 +1,8 @@
+[package]
+name = "m31-verify"
+version = "1.0.0"
+edition = "2021"
+[profile.release]
+overflow-checks = true
+
+[workspace]
