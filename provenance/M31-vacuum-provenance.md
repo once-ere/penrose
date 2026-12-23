@@ -6,7 +6,7 @@
 
 *Cited / Local activity history, 23 December 2026, coordinated universal time. Rules F2 and B2 / NOT COMPUTED*
 
-I assigned /root/vacuum_science_audit to read the manuscript and its ledger entry. I did not repeat the solver restriction in that assignment. The reviewer performed an unrequested numerical integration in memory using the fourth-order Runge-Kutta method. This violated rule F2. The reviewer reported a step of 0.00125, completion before 00:33:20 and no file writes. I instructed the reviewer to stop, excluded the entire review as evidence and requested instructions under rule B2. The calculation cannot be undone. Its results are excluded from every scientific conclusion.
+I assigned /root/vacuum_science_audit to read the manuscript and its ledger entry. I did not repeat the solver restriction in that assignment. The reviewer performed an unrequested numerical integration in memory using the fourth-order Runge-Kutta method. This violated rule F2. The reviewer reported a step of 0.00125, completion before 00:33:20 and no file writes. I instructed the reviewer to stop, excluded the entire review as evidence and requested instructions under rule B2. All its results remain excluded.
 
 ### How to distinguish the retained evidence
 
@@ -19,6 +19,12 @@ Commit 0b40a94 contains the local Wolfram IDA trajectories and the independent P
 *Cited / Local activity history, 23 December 2026. Rules A5, B4 and E5 / NOT COMPUTED*
 
 The request began at 00:14:53. The trajectory stage finished before 00:19:40. The aggregate task exceeded 360 seconds. A named handoff recorded the stopped stage, its command text and purpose. The trajectory processes had exited. The independent terminology reviewer /root/vacuum_language checked the distinction between a scalar magnitude and a gauge stabilizer, the damping assumption, the comparison of 294 inputs, the trial state, figure captions and this incident record. Compare its creation event with its replies in the activity history. The reviewer /root/vacuum_handoff_audit checked the handoff against its ledger and requested clearer descriptions of residuals and accuracy settings. The independent reviewer /root/vacuum_provenance_text compared this provenance with its ledger entry, found matching evidence labels and asked for explicit definitions of the numerical comparisons.
+
+### Authorized resumption and independent text audit
+
+*Cited / Activity history, 23 December 2026. Rules B2, B4 and E5. NOT COMPUTED*
+
+The user authorized resumption with IDA and CVODE as the only time integrators. The independent reviewer /root/vacuum_resume_language checked terminology. The new reviewer /root/vacuum_final_text read only the manuscript and its ledger entry. After an incomplete first read, the reviewer compared all ten pages in smaller batches. The review identified ambiguities about the radial boundary condition and how energy loss was measured. The reviewer checked the final edits on pages 4 and 10 and reported all issues resolved. The manuscript was published at dfb9c29. The role of /root/vacuum_record_text was to compare this provenance with its ledger entry. To verify the reviews, compare the creation events, permitted reads and replies in the activity history.
 
 ### Interpretation of the evidence labels
 
@@ -164,7 +170,7 @@ The upper bound tends to zero in this approximation.
 
 *Computed / VD04 to VD06 at 0b40a94. VD11 at 9cdecc8. VD14 at 6ac3e9f*
 
-Wolfram NDSolveValue uses residual equations and the IDA time integrator. Each run set the precision and accuracy goals to the same value. The first comparison used 9 and 11. The difference is the maximum over matched samples of the four fields, their velocities and the accumulated loss. Its isolated maximum difference of about $8.40\times10^{-4}$ failed the $10^{-4}$ limit. Repeating with 11 and 12 reduced it to $3.38\times10^{-5}$ rounded. Across all samples the absolute difference between $E+W$ and the initial energy density was below $8\times10^{-10}$. Python estimated derivatives of all nine quantities by sixth-order centered differences, excluding three samples at each end. The largest absolute residual was below $2\times10^{-8}$.
+Wolfram NDSolveValue uses residual equations and the IDA time integrator. Each run set the precision and accuracy goals to the same value. The first comparison used 9 and 11. We report the maximum absolute difference across matched samples of the four fields, their velocities and the accumulated loss. In the isolated run the difference of about $8.40\times10^{-4}$ failed the $10^{-4}$ limit. Repeating with 11 and 12 reduced it to $3.38\times10^{-5}$ rounded. Both solvers integrated $\dot W=\gamma\|\dot Q\|^2$ as the ninth equation. Energy was evaluated separately from $Q$ and $\dot Q$. Across all IDA samples the absolute difference between $E+W$ and the initial energy density was below $8\times10^{-10}$. Python estimated derivatives of all nine quantities by sixth-order centered differences, excluding three samples at each end. The largest absolute residual was below $2\times10^{-8}$.
 
 ### Comparison with a second time integrator
 
@@ -230,6 +236,6 @@ build/c/vacuum > results/minima-c.csv
 
 ### Publication controls
 
-*Computed / VD13 at 6cd95cd. VD14 at 6ac3e9f. VD15 at bf6d482*
+*Computed / VD13 at 6cd95cd and c2e77aa. VD14 at 6ac3e9f. VD15 at bf6d482*
 
-The run script invokes the local Wolfram kernel, separate Python tests, JavaScript and the compiled programs. The plotting program produces the orbit, time evolution, parameter grid and quantum figures. The evidence manifest binds the reviewed programs, retained outputs and images to their checksums. The publication program reconstructs Markdown and LaTeX from the claims ledger, tests equality before each compilation and checks the page count. The negative tests change a trajectory byte and add text in memory. Both changes were rejected.
+The run script invokes the local Wolfram kernel, separate Python tests, JavaScript and the compiled programs. The plotting program produces the orbit, time evolution, parameter grid and quantum figures. The resumed run passed VD01 through VD15. The revised motion plot labels the smaller radius $\min(|x|,|y|)$. The evidence manifest binds the reviewed programs, retained outputs and images to their checksums. The publication program reconstructs Markdown and LaTeX from the claims ledger, tests equality before each compilation and checks the page count. The negative tests change a trajectory byte and add text in memory. Both changes were rejected.
