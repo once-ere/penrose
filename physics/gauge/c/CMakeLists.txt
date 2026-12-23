@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15)
+project(dark_gauge LANGUAGES C)
+add_executable(gauge main.c)
+target_compile_features(gauge PRIVATE c_std_11)
+target_compile_options(gauge PRIVATE -Wall -Wextra -Werror -ftrapv)
