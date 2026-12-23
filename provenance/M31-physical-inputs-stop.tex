@@ -1,0 +1,50 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Physical inputs / Interruption}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Verification and provenance}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries M31 physical inputs and the interruption of review\par}\vspace{8pt}
+Penrose project / Provenance / 23 December 2026 UTC\par
+\vspace{14pt}
+\major{Reason for stopping under B4}{unit0}\pdfbookmark[0]{Reason for stopping under B4}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The owner suspended A5 and authorized a page count correction followed by further derivations. I used the undefined expression “positive decayer” in the local manuscript at line 256, page 20. I shortened the conditions on a solution to a noun and lost the explicit limiting condition. The independent terminology reviewer input\_review reported the violation of B4. I stopped the scientific work and interrupted the review by input\_science.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Definition.} The intended conditions on the real function $A$ of the dimensionless radial coordinate $x$ are $A(x)>0$ for every $x>0$ and $\lim_{x\to\infty}A(x)=0$. This definition records the intended meaning of the disputed words. It makes no assertion of existence or uniqueness.\par\vspace{5pt}
+\minor{Completed work and pending review}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The supplied Super\char45{}loop handout now has the total of six in each page heading. Revision 4f55ea0 preserved the TeX source from 5eb94d3. The two\char45{}pass build compared the six extracted pages after replacing the unresolved totals and normalizing horizontal whitespace. Two pre\char45{}existing line width warnings remain at source line 110 and lines 236 through 245. The independent reviewer handout\_source examined the pagination evidence.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Before the interruption, main had reached cbe1534. Published items included the fluid calculations at 9410f66, the finite\char45{}density tests at d40a333, algebraic checks at a84aa69 and fd4de47, the radial calculation at 0b86c6e and the source inventory at cbe1534. The manuscript, its provenance, the associated ledger and their publication program remain local. The first manuscript build produced 27 pages. The first provenance build produced 10 pages.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Reviewer input\_science flagged the distinction between a stationary point and a fixed point at lines 123 and 164, the scope of the comparison of couplings, and the descriptions of rounding and positivity at lines 232 and 250. Reviewer input\_provenance identified missing separation of assumptions from results at line 81 and insufficient evidence at line 123. Other qualifications concern lines 15, 27, 83, 97, 103 and 119 of the draft provenance. Neither draft received final clearance.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} NOT COMPUTED.} The request to derive and independently verify every remaining claim is unfinished. The physical inputs for the continuum phase, gravitational dynamics, microscopic interactions, vacuum energy and cosmological abundances remain unresolved.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The independent reviewer input\_stop\_review was assigned this interruption record and its ledger under B4 and E5. To verify the appointments, compare the agent creation events with the assignments and the replies bearing the same names in the session.\par\vspace{5pt}
+\end{document}

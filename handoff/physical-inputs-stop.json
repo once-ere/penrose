@@ -1,0 +1,69 @@
+{
+  "inputs": {
+    "HARD-RULES.md": "1e28bfdc69f3c407c3b287b13962293a9f7666feafb1f818f24e6f25c39ee690",
+    "physical_inputs/handout.py": "331be47981fd03aa7aa5815e94f4b1bc69d5d1967b6265b32b36543db60b32ab",
+    "physical_inputs/results/survey.json": "9c7673e233a8c595b8165e46bea4f0e89a3da82c86bb14c70f6de2b9c95a65af",
+    "Super-loop avoids No-Go Theorems in High-Energy Physics.pdf": "4c15c43b7527bb11e371018fde0c3c85d206d9e52020a221ba3823b1a0fbc1ce",
+    "Super-loop avoids No-Go Theorems in High-Energy Physics.tex": "8f2eeed258308a9c58279bb82548ceaa7043b4e99db1896940f1315e58e3bcc8"
+  },
+  "reports": {
+    "provenance/M31-physical-inputs-stop": {
+      "paragraphs": [
+        {
+          "text": "---\ntitle: \"M31 physical inputs and the interruption of review\"\nauthor: \"Penrose project / Provenance / 23 December 2026 UTC\"\n---",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "# Reason for stopping under B4",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The owner suspended A5 and authorized a page count correction followed by further derivations. I used the undefined expression “positive decayer” in the local manuscript at line 256, page 20. I shortened the conditions on a solution to a noun and lost the explicit limiting condition. The independent terminology reviewer input_review reported the violation of B4. I stopped the scientific work and interrupted the review by input_science.",
+          "status": "cited",
+          "reference": "Owner request after 5eb94d3. HARD-RULES.md lines 79-92. input_review B4 stop message, final reply and input_science interruption, 23 December 2026 UTC. Local M31-physical-inputs.md line 256, PDF page 20."
+        },
+        {
+          "text": "**Definition.** The intended conditions on the real function $A$ of the dimensionless radial coordinate $x$ are $A(x)>0$ for every $x>0$ and $\\lim_{x\\to\\infty}A(x)=0$. This definition records the intended meaning of the disputed words. It makes no assertion of existence or uniqueness.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Author's intended definition recorded in the input_review stop message about line 256. No inferred physical result."
+        },
+        {
+          "text": "## Completed work and pending review",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The supplied Super-loop handout now has the total of six in each page heading. Revision 4f55ea0 preserved the TeX source from 5eb94d3. The two-pass build compared the six extracted pages after replacing the unresolved totals and normalizing horizontal whitespace. Two pre-existing line width warnings remain at source line 110 and lines 236 through 245. The independent reviewer handout_source examined the pagination evidence.",
+          "status": "cited",
+          "reference": "5eb94d3 and 4f55ea0, Super-loop avoids No-Go Theorems in High-Energy Physics, pages 1-6. physical_inputs/handout.py, compare and build. Second pass log lines 181 and 186. Session handout_source review."
+        },
+        {
+          "text": "**Record.** Before the interruption, main had reached cbe1534. Published items included the fluid calculations at 9410f66, the finite-density tests at d40a333, algebraic checks at a84aa69 and fd4de47, the radial calculation at 0b86c6e and the source inventory at cbe1534. The manuscript, its provenance, the associated ledger and their publication program remain local. The first manuscript build produced 27 pages. The first provenance build produced 10 pages.",
+          "status": "cited",
+          "reference": "Git log 5eb94d3..cbe1534, local and origin/main observations at cbe1534. Publication build returned 27 and 10 pages, session of 23 December 2026 UTC. The session at cbe1534 recorded git status --short --untracked-files=all with ?? for each of provenance/M31-physical-inputs and provenance/M31-physical-inputs-provenance in .md, .tex and .pdf, physical_inputs/claims.json (SHA-256 e2444a1c7eb0ffc641e830c949c972d1085c2d0b253e0370c777ac8aa633f68b) and physical_inputs/publish.py (SHA-256 35bc80b30f57e87235df0230060e36ab62056f0c1372f8864cf2e7c0b6aef43e). Local provenance/M31-physical-inputs.md SHA-256 e74808f607122aff1d4d4fe3860eecd37d21103945a98d899d4438e59570a50e and provenance/M31-physical-inputs-provenance.md SHA-256 39d8d8e744caa9d5944934937c45593eb11a5c0362ab2ce60f157bb683dd664c."
+        },
+        {
+          "text": "**Record.** Reviewer input_science flagged the distinction between a stationary point and a fixed point at lines 123 and 164, the scope of the comparison of couplings, and the descriptions of rounding and positivity at lines 232 and 250. Reviewer input_provenance identified missing separation of assumptions from results at line 81 and insufficient evidence at line 123. Other qualifications concern lines 15, 27, 83, 97, 103 and 119 of the draft provenance. Neither draft received final clearance.",
+          "status": "cited",
+          "reference": "23 December 2026 UTC, input_science preliminary report on manuscript lines 123, 164, 232 and 250 and input_provenance two reports and final reply on provenance lines 15, 27, 81, 83, 97, 103, 119, 123."
+        },
+        {
+          "text": "**NOT COMPUTED.** The request to derive and independently verify every remaining claim is unfinished. The physical inputs for the continuum phase, gravitational dynamics, microscopic interactions, vacuum energy and cosmological abundances remain unresolved.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Author status at interruption, HARD-RULES.md lines 79 and 83-92, cbe1534 physical_inputs/results/survey.json, unresolved questions only."
+        },
+        {
+          "text": "**Record.** The independent reviewer input_stop_review was assigned this interruption record and its ledger under B4 and E5. To verify the appointments, compare the agent creation events with the assignments and the replies bearing the same names in the session.",
+          "status": "cited",
+          "reference": "23 December 2026 UTC session creation and assignment of input_stop_review, HARD-RULES.md lines 83-92 and 141."
+        }
+      ],
+      "markdown": "365ecc5fb720500436a02c651233a864523635936dbb5b1ac49d0fc759ff8670",
+      "latex": "2a8e63ba61590e9ce952f6364c61cb8a35264fc587e105e90dbc3cafb6a13d79"
+    }
+  }
+}
