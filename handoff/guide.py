@@ -4,14 +4,14 @@
 def procedure(student):
     audience = "Student" if student else "Researcher"
     introduction = (
-        "Your computer will do the calculations. A notebook contains cells. Each cell holds text or a small program. JupyterLab displays them in a browser. A kernel is the program that evaluates each code cell. Here the kernel uses a Rust program named posim. You can run every test without using the browser. A GitHub Actions runner would receive jobs from GitHub. This procedure starts the work locally."
+        "Your computer will do the calculations. A notebook contains cells. Each cell holds text or a small program. JupyterLab displays them in a browser. A kernel is the program that evaluates each code cell. Here the posim kernel sends expressions to the posim executable, a Rust program built from rustSolveIt. You can run every test without using the browser. A GitHub Actions runner would receive jobs from GitHub. This procedure starts the work locally."
         if student
-        else "Run the Windows edition locally on the workstation. The controller starts a separate Jupyter kernel for each of 27 temporary notebook copies and evaluates the cells in order. The posim kernel sends expressions to a Rust executable. No GitHub Actions runner, personal access token, remote login or background service is required."
+        else "Run the Windows edition locally on the workstation. The controller starts a separate Jupyter kernel for each of 27 temporary notebook copies and evaluates the cells in order. The posim kernel sends expressions to the posim executable built from the rustSolveIt Rust source. No GitHub Actions runner, personal access token, remote login or background service is required."
     )
     explanation = (
         "Each numbered command runs three notebooks. Group 1 runs files 01 through 03. Group 9 runs files 25 through 27. The program saves each completed group. A number printed in an old notebook is insufficient evidence. The computer has to produce the number again."
         if student
-        else "Group number n selects positions 3n minus 2 through 3n inclusive in filename order. The program clears stored outputs. It compares the computed values with the examples and finite counts. A second program checks the notebook metadata, the complete group records and the assembled archive."
+        else "Group number n selects positions 3n minus 2 through 3n inclusive in filename order. The program clears stored outputs. It compares the computed values with the examples and the expected counts of comparisons in the finite checks. A second program checks the notebook metadata, the complete group records and the assembled archive."
     )
     return rf"""# {audience} 1. Install the programs
 
@@ -40,17 +40,30 @@ rustup run stable-x86_64-pc-windows-msvc cargo --version
 
 # {audience} 2. Copy and execute
 
-5. Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run-Windows.cmd and penrose-windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check both names.
+5. Before copying, record both SHA-256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run
+
+~~~bash
+cd /Users/nsh/Developer/github/penrose &&
+shasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip
+~~~
+
+Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run-Windows.cmd and penrose-windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.
 
 ~~~powershell
-Get-Item -LiteralPath .\Run-Windows.cmd, .\penrose-windows11.zip
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\Run-Windows.cmd).Hash.ToLowerInvariant()
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\penrose-windows11.zip).Hash.ToLowerInvariant()
+~~~
+
+Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run
+
+~~~powershell
 .\Run-Windows.cmd check
 $LASTEXITCODE
 ~~~
 
 6. After each launcher command, enter $LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31-Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.
 
-7. Choose exactly one method. For automatic execution, run these commands. The first download and compilation can take several minutes. Wait for the prompt.
+7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.
 
 ~~~powershell
 .\Run-Windows.cmd resume
@@ -104,7 +117,7 @@ $LASTEXITCODE
 .\Run-Windows.cmd open
 ~~~
 
-In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.""".replace(
+Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.""".replace(
         "~~~", chr(96) * 3
     )
 
@@ -119,7 +132,7 @@ def comments(name):
         if line.startswith(chr(96) * 3):
             continue
         for part in textwrap.wrap(
-            line, width=92, break_long_words=False, break_on_hyphens=False
+            line, width=110, break_long_words=False, break_on_hyphens=False
         ) or [""]:
             lines.append(("# " + part).rstrip() + "\n")
     return lines
