@@ -32,6 +32,19 @@ def verify(n):
         force = x * np.sum(w * (energies - e0) / (e0 * energies)) / (4 * zt * d0**2)
         return u, force
 
+    # Estimate the ordinary first derivative using only the potential at
+    # four displaced amplitudes. The equation of motion uses V'(x)/2.
+    delta = 1.0e-4
+    for x in (0.5, 0.95, 1.0, 1.2):
+        a, b, c, d = (branch(x + j * delta)[0] for j in (-2, -1, 1, 2))
+        derivative = (a - 8 * b + 8 * c - d) / (12 * delta)
+        if abs(derivative / 2 - branch(x)[1]) > 1.0e-10:
+            raise ValueError("Coefficient of the first derivative")
+    print(
+        "EXPANSION V'(x)/2 verified by finite differences at four amplitudes, quadrature resolution",
+        n,
+    )
+
     def root(lam):
         # Newton iteration using the analytical derivative of the density.
         d = d0
@@ -47,7 +60,10 @@ def verify(n):
                 if lam == 0:
                     if abs(slope - 16 * 3.155906 * d * d * zt) > 1.0e-8:
                         raise ValueError("gap derivative")
-                    print("EXPANSION derivative at zero", 2 * f**3 / slope)
+                    print(
+                        "EXPANSION derivative of stationary amplitude with respect to the quartic coefficient at zero",
+                        2 * f**3 / slope,
+                    )
                 return d
             d -= r / slope
         raise ValueError("stationarity residual")
@@ -145,7 +161,7 @@ if (
     raise ValueError("static results")
 print("EXPANSION maximum static difference", np.ptp(tables, axis=0).max())
 print(
-    "EXPANSION grid, potential and half derivative at 0.5 and 0.95, stationary amplitudes at 0, 1, 10"
+    "EXPANSION quadrature resolution, V(x) and V'(x)/2 at x = 0.5 and 0.95, stationary amplitudes at quartic coefficients 0, 1, 10"
 )
 print(" ".join(f"{x:.13g}" for x in tables[0, -1]))
 cv = trajectories("cv")

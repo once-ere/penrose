@@ -8,10 +8,17 @@ require[Expand[D[-g ff^2+ll ff^4,ff]/2+g ff-2ll ff^3]===0];
 require[Simplify[D[-4 dd/Sqrt[eta^2+4dd^2],dd]==-4eta^2/(eta^2+4dd^2)^(3/2),dd>0&&Element[eta,Reals]]];
 require[Expand[1+g (-4 sum+16 dd^2 z0)-16g dd^2 z0/.sum->1/(4g)]===0];
 require[Simplify[2(-dd/g)^3/(16g dd^2 z0)<0,dd>0&&g>0&&z0>0]];
+(* Differentiate the contribution of one mode to the potential. Its
+   reference energy is constant when the amplitude ratio varies. *)
+modeEnergy = Sqrt[eta^2+4 dd^2 ratio^2];
+modeReference = Sqrt[eta^2+4 dd^2];
+modePotential = (modeEnergy-modeReference)^2/(16 z0 dd^4 modeReference);
+require[Together[D[modePotential,ratio]/2 -
+   ratio (1/modeReference-1/modeEnergy)/(4 z0 dd^2)]===0];
 (* Consistency of conservation with Friedmann evolution and pressure work. *)
 require[Expand[2vel(-3hh vel-slope)+2slope vel+6hh vel^2]===0];
 require[Expand[-6hh vel^2+3hh(vel^2+pot)+3hh(vel^2-pot)]===0];
-Print["EXPANSION stationary derivative and pressure work identities verified"];
+Print["EXPANSION stationary derivative, V'(x)/2 for each mode and pressure work identities verified"];
 mass=m/.FindRoot[Sqrt[1+m^2]-m^2 ArcSinh[1/m]==5/6,{m,.32,.41}];
 coupling=3.155906;
 mid[n_]:=N[(Range[n]-.5)/n];
