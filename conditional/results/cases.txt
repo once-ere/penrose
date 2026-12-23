@@ -1,0 +1,12 @@
+SELECT Verified the quantum pair Hamiltonian, two absolute minima, occupation, threshold and neutral phase factor.
+HOLONOMY Verified lattice indices 6 and 2, faithful phases, flat sectors, projection and subdivision multiplicities.
+REPRESENTATION Verified the four probe kernels, direct product component counts and dimensions given the supplied ranks.
+MATCH Verified independent fits to two exchange amplitudes and two gradient data, and the frequency discrepancy.
+SHELL Verified all four-orbital ground energies, blocking, transition strengths and thermodynamic energy by two minima.
+BAND Verified two-body matching, exact gap and density equations, compressibility sign and the chemical potential crossing.
+POLES Verified two squared normal frequencies and positive spectral weights, imaginary response, damped poles and unequal static and uniform limits.
+FRAME Verified invertibility of the coframe constraints, the trace variation, a flat covariant derivative and null propagation.
+AXIALREST Verified rest-frame projection, vanishing one-point functions, normal-ordered contractions 0 and 3, and elimination of torsion.
+FLUID Verified pressure, the two radial scalings, length conversion, nonlinear mode energy and two oscillator contributions.
+HISTORY Verified production, annihilation, compensation, conditional density, radiation residuals and transfer cross section.
+VACUUM Verified both signs, invariance under a compensated finite shift and the counterterm fixing a chosen target.
