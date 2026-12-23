@@ -56,7 +56,7 @@
   {
     "key": "07-boosts",
     "title": "Changing the observer",
-    "x": "Relative speed",
+    "x": "Signed relative velocity",
     "y": "Transformed time",
     "condition": "Event at time 5 and position 3",
     "samples": 161,

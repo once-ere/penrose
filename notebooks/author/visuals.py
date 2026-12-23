@@ -20,7 +20,7 @@ def sweep(n):
     4:("Changing the parentheses","Coefficient c","Difference along e7","First two coefficients 1",np.linspace(-2,2,121),lambda x:[1,1,x]),
     5:("A component of the inverse","Real part","Inverse real part","Imaginary coefficient 1",np.linspace(-4,4,161),lambda x:[x,1]),
     6:("A spinor returns after two turns","Turns","Real amplitude","Angle equals turns times two pi",np.linspace(0,2,121),lambda x:[2*math.pi*x]),
-    7:("Changing the observer","Relative speed","Transformed time","Event at time 5 and position 3",np.linspace(-.8,.8,161),lambda x:[5,3,x]),
+    7:("Changing the observer","Signed relative velocity","Transformed time","Event at time 5 and position 3",np.linspace(-.8,.8,161),lambda x:[5,3,x]),
     8:("Two signs of the energy","Energy","Mass shell residual","Mass 3 and momentum 4",np.linspace(-6,6,145),lambda x:[x,4,3]),
     9:("The last state changes the trace","Level","Diagonal entry","Eight retained levels",range(8),lambda x:[x,8]),
     10:("Four occupations and one contact term","Binary state as integer","Energy shift","Scale and coupling 1",range(16),lambda x:[*map(int,format(x,"04b")),1]),
