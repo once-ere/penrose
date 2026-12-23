@@ -24,7 +24,7 @@ q=kp[chi,pa[[3]]];b=kp[cc.chi,-pa[[1]]];gen=kp[id[4],I pa[[3]]/2];
 require[gen.q==q.gen&&Transpose[gen].b+b.gen==ConstantArray[0,{8,8}]];
 flip=-kp[dirac[[1]],pa[[1]]];
 require[flip.flip==id[8]&&flip.q==q.flip&&Transpose[flip].b.flip==b];
-Print["COMPONENTS eight central kernel elements, two in the second identity component, two image components at each stage, both third variations zero"];
+Print["COMPONENTS The kernel has eight central elements. Two lie in the identity component of the second stabilizer. Each stabilizer has two connected components in its image. The first variations of both tensors under the third hidden isospin generator vanish."];
 
 (* Differentiate the primitives with arbitrary positive gap and
    integrate independently at the rational benchmark gap. *)

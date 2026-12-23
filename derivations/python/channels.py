@@ -6,28 +6,28 @@ positive rational comparison below uses exact integer differences.
 """
 
 import sys
-from pathlib import Path
-from itertools import product
 from fractions import Fraction as F
+from itertools import product
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "checks/python"))
 from circuit import (
     Z,
-    lit,
-    z,
+    am,
     case,
+    diag,
+    dm,
     eq,
     eye,
-    diag,
-    tensor,
-    am,
-    dm,
-    sm,
+    lit,
     mm,
-    transpose,
+    sm,
+    tensor,
     trace,
+    transpose,
     verify,
     write_program,
+    z,
 )
 
 i = Z(0, lit(1))

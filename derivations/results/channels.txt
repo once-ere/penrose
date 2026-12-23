@@ -1,5 +1,5 @@
 TRIPLET eigenvalues -3/4 once and 1/4 three times, conditional repulsion ratios 25/8 and 25/4
-COMPONENTS eight central kernel elements, two in the second identity component, two image components at each stage, both third variations zero
+COMPONENTS The kernel has eight central elements. Two lie in the identity component of the second stabilizer. Each stabilizer has two connected components in its image. The first variations of both tensors under the third hidden isospin generator vanish.
 SHELLMASS temporal then spatial contributions {{0.09942330474331325, 0.09942330474331325, 0., 0.14913495711496988}, {0.04647155566878711, 0.04647155566878711, 0., 0.06970733350318066}}
 THRESHOLD positive integrand for every real frequency of magnitude less than twice the gap
 BOUND Coulomb energy unit, dimensionless decay rates and fractional trial correction {2.3747152416172915*^-10, {1665.8534601451313, 2498.780190217697}, 8.630008919880956*^-6}
