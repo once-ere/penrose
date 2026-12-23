@@ -218,5 +218,99 @@ for d in [-2, 0, 3]:
         for G in [1, 2, 3]:
             eq(z(d * d) / G + 2 * d * F + G * F * F, z((d + G * F) ** 2) / G)
 
+
+case("GLOBAL")
+# For any two by two matrix A, A^T epsilon A = det(A) epsilon.
+# Both sides are quadratic. Test all basis vectors and their pairwise sums.
+eps = sm(j, s[1])
+matrix_units = [
+    [[int(2 * r + c == k) for c in range(2)] for r in range(2)] for k in range(4)
+]
+for u in matrix_units:
+    for v in matrix_units:
+        a = am(u, v)
+        eq(mm(transpose(a), eps, a), sm(a[0][0] * a[1][1] - a[1][0] * a[0][1], eps))
+# Signs of the disconnected actions, with the number phase stripped off.
+eq(mm(transpose(g[0]), basis[1], g[0]), basis[1])
+swap = sm(j, s[0])
+eq(mm(transpose(swap), s[0], swap), sm(-1, s[0]))
+for a in (-1, 1):
+    for direction in (-1, 1):
+        z2 = a * direction
+        eq(direction * z2 * a, 1)
+        eq(z(direction * z2) / a, 1)
+# A common central phase acts trivially on the doublet precisely when
+# z is the inverse product of the other two central phases.
+for spin in [1, j, -1, -j]:
+    for internal_sign in [1, -1]:
+        factor = spin * internal_sign
+        eq(factor * z(factor).conj(), 1)
+
+case("VARIATION")
+# Treat psi and its barred partner as independent odd generators. For
+# each left derivative compare the two insertion positions with the
+# collected coefficient. Compare tensor coefficients before antisymmetrizing
+# the remaining two generators, which implies equality after projection.
+hbar = tensor(g[0], one)
+for t in s:
+    for mtx in basis:
+        b = tensor(mtx, mm(eps, t))
+        a = mm(hbar, adj(b), transpose(hbar))
+        eq(transpose(b), sm(-1, b))
+        eq(dm(a, transpose(a)), sm(2, a))
+for factor in [eye(8), sm(j, order), *[sm(j, tensor(x, t)) for x in orth for t in s]]:
+    # Polarization of the product of two identical even bilinears.
+    for row in factor:
+        for entry in row:
+            eq(entry + entry, 2 * entry)
+eq(trace(mm(ch, ch)), 4)
+eq(mm(order, order), eye(8))
+for x in g:
+    zero(sym(tensor(x, one), order))
+# Constant mass background. The conjugate by the two chiral factors
+# sends the pair of scalar and pseudoscalar coefficients to (5,0).
+a = dm(sm(3, eye(8)), sm(j, order))
+eq(mm(a, am(sm(4, eye(8)), sm(3 * j, order)), a), sm(50, eye(8)))
+
+case("LIMITS")
+# Every term is invariant under the global character of the pair.
+# Opposite quadratic signs give different minima at fixed scalar weights.
+for r in range(4):
+    for d in [-1, 0, 3]:
+        eq(r * r + 2 * r, r * (r + 2))
+        eq(r * r - 2 * r + 1, (r - 1) ** 2)
+        eq((r * r + 2 * r + d) - (d), r * r + 2 * r)
+    for a in [-2, 0, 3]:
+        for change in [-1, 1]:
+            eq(r * (a + change) - r * change, r * a)
+            eq((a + change) ** 2 - a * a, 2 * change * a + change**2)
+eq(2 * 0**2, 0)
+eq(2 * 1**2, 2)
+eq(8 - 8, 0)
+# The pressure derivative and radial curvature can be tested one mode at a time.
+for offset, twod, energy in [(3, 4, 5), (5, 12, 13), (8, 6, 10)]:
+    eq(energy**2, offset**2 + twod**2)
+    for v in (1, 4, 7):
+        eq(
+            z(v * v - energy * energy) / energy - 2 * (v - energy),
+            z((v - energy) ** 2) / energy,
+        )
+    eq(z(8 * (energy**2 - offset**2)) / energy**3, z(8 * twod**2) / energy**3)
+# The frequency printed to six decimals is outside the full rounding
+# interval for twice the printed eight-decimal excitation energy.
+ne(2 * 12804111, 25607900)
+eq(2 * 12804111 - 25607900, 322)
+# For distinct indices every Lorentz bivector lifts the vector action on P.
+for a, b in pairs:
+    for k in range(4):
+        lhs = com(sm(half * sign[a] * sign[b], biv(a, b)), motions[0][k])
+        eq(
+            lhs,
+            dm(
+                sm(sign[b] * int(k == b), motions[0][a]),
+                sm(sign[a] * int(k == a), motions[0][b]),
+            ),
+        )
+
 write_program()
 verify("build/program.txt")

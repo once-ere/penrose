@@ -53,3 +53,34 @@ need[Simplify[1/Sinh[Log[9]]==9/40 && 1-Coth[Log[9]]==-1/40]];
 need[zero[(t+2 r-2(a+r))^2-(t-2 a)^2]];
 need[zero[Expand[d^2+2 d f gg+gg^2 f^2-(d+gg f)^2]]];
 Print["SHELL PHASE FUNCTIONAL identities"];
+(* Derive both determinant factors for a complex two by two block.
+   Work with independent real and imaginary parts and a real determinant. *)
+a=Array[aa,{2,2}]; b=Array[bb,{2,2}]; e=I pa[[2]];
+need[zero[Transpose[a].e.a-Det[a] e]];
+need[zero[Map[Together,Transpose[Inverse[b]].e.Inverse[b]-e/Det[b],{2}]]];
+need[Sort[t/.Solve[t^2==1,t]]==={-1,1}];
+(* Verify the graded product rule by enumerating ordered generator words.
+   Each derivative removes one barred index with the sign of its position. *)
+left[word_,index_]:=Total[MapIndexed[If[#1===index,(-1)^(First[#2]-1) Apply[mon,Delete[word,First[#2]]],0]&,word]];
+Do[need[Expand[left[{a1,9,a2,10},i]-
+    KroneckerDelta[a1,i]mon[9,a2,10]-KroneckerDelta[a2,i]mon[a1,9,10]]===0];
+   need[Expand[left[{a1,a2,9,10},i]-
+    KroneckerDelta[a1,i]mon[a2,9,10]+KroneckerDelta[a2,i]mon[a1,9,10]]===0],
+   {a1,8},{a2,8},{i,8}];
+Do[mat=kp[b0,I pa[[2]].t0];conj=kp[metric,id[2]].ct[mat].Transpose[kp[metric,id[2]]];
+   need[zero[mat+Transpose[mat]]&&zero[conj+Transpose[conj]]],{b0,spin},{t0,pa}];
+need[zero[chi.chi-id[4]]&&AllTrue[dirac,zero[chi.#+#.chi]&]];
+need[zero[(s-I t)(s+I t)-s^2-t^2]];
+need[zero[Tr[chi.chi]-4]];
+need[Minimize[{r^2+2 r,r>=0},r][[1]]===0];
+need[Minimize[{r^2-2 r,r>=0},r][[1]]===-1];
+need[zero[(a0+shift)^2-a0^2-2 shift a0-shift^2]];
+need[zero[((f0+shift)-(a0+shift))^2-(f0-a0)^2]];
+need[zero[8-8]];
+(* Differentiate the subtracted potential and the stationary equation. *)
+energy=Sqrt[rr0^2+4 d^2];
+need[TrueQ[FullSimplify[D[-2 energy,{d,2}]+8/energy==32 d^2/energy^3,d>0&&rr0>0]]];
+need[TrueQ[Simplify[(y^2-hh^2)/hh-2(y-hh)==(y-hh)^2/hh,hh>0]]];
+need[2*12804111-25607900==322];
+need[TrueQ[FullSimplify[D[Exp[-q0 r]/r,{r,2}]+2/r D[Exp[-q0 r]/r,r]==q0^2 Exp[-q0 r]/r,r>0]]];
+Print["GLOBAL VARIATION LIMITS exact checks"];

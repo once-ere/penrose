@@ -18,12 +18,12 @@ runner=/Applications/WolframScript.app/Contents/MacOS/wolframscript
 "$runner" -local "$kernel" -file ../checks/mathematica/verify.wls
 cp results/witness-mathematica.txt build/mathematica.txt
 for lang in python rust c javascript mathematica; do
-   test "$(wc -l < build/$lang.txt)" -eq 8
+   test "$(wc -l < build/$lang.txt)" -eq 11
    cmp build/python.txt "build/$lang.txt"
    cp "build/$lang.txt" "results/witness-$lang.txt"
 done
 paste build/order.txt build/python.txt >results/exact.tsv
 "$runner" -local "$kernel" -file mathematica/exact.wls >build/symbolic.txt
-grep '^SHELL PHASE FUNCTIONAL' build/symbolic.txt
+grep '^GLOBAL VARIATION LIMITS' build/symbolic.txt
 cp build/symbolic.txt results/symbolic.txt
 cat results/exact.tsv
