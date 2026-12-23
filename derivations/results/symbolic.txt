@@ -1,0 +1,6 @@
+ALG 15 generators, trace inertia 8 and 7
+SIX invariant form space has complex dimension 1
+FIX real stabilizer dimensions 9 and 7
+FERMION full characteristic polynomial and axial traces
+LORD vector lift, trace inverse and curvature bracket
+SHELL PHASE FUNCTIONAL identities
