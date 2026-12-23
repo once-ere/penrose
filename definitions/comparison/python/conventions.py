@@ -145,5 +145,18 @@ for a in range(6):
         c.eq(int(fixed), int(a == 2 * b % 6))
         c.eq(int(fixed and (2 * (a - b)) % 6 == 0), int(a == 0 and b in (0, 3)))
 
+# Only the stationary auxiliary value reproduces the quartic term.
+c.case("AUXILIARY")
+for g in (-3, -1, 1, 2):
+    for bilinear in (-2, 0, 3):
+        coupling = c.z(g)
+        value = c.z(bilinear)
+        stationary = -2 * coupling * value
+
+        def trial(s, G, O):
+            return -(s * s) / (4 * G) - s * O
+
+        c.eq(trial(stationary, coupling, value), coupling * value * value)
+        c.ne(trial(stationary + 1, coupling, value), coupling * value * value)
 c.write_program()
 c.verify("build/program.txt")

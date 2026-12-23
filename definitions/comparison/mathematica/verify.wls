@@ -58,6 +58,9 @@ check[metric.(-rho metric)==-rho IdentityMatrix[4]];
 fixed=Select[Tuples[Range[0,5],2],Mod[{{3,0},{2,2}}.#,6]=={0,0}&];
 check[Sort[fixed]==Sort[Table[Mod[{2 h,h},6],{h,0,5}]]];
 check[Select[fixed,Mod[{2,-2}.#,6]==0&]=={{0,0},{0,3}}];
-Export["results/independent.txt","Wolfram Language exact checks passed\nWEYL positive diagonal boost family and reversed witness\nCIRCLE PAIR TRACE explicit matrix identities\nCONNECTION symbolic residual for both signs\nSPECTRUM VACUUM symbolic polynomials\nSTABILIZER all 36 grid points\n","Text"];
+(* Retain the condition on the auxiliary variable before comparing the channels. *)
+check[FullSimplify[gain op^2-(-aux^2/(4 gain)-aux op)==
+ (aux+2 gain op)^2/(4 gain),gain!=0]];
+Export["results/independent.txt","Wolfram Language exact checks passed\nWEYL positive diagonal boost family and reversed witness\nCIRCLE PAIR TRACE explicit matrix identities\nCONNECTION symbolic residual for both signs\nSPECTRUM VACUUM symbolic polynomials\nSTABILIZER all 36 grid points\nAUXILIARY complete square for nonzero coupling\n","Text"];
 (* Finally execute the shared rational test cases, with a different arity for verify. *)
 Get["../../checks/mathematica/verify.wls"];

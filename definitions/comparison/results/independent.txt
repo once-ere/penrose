@@ -4,3 +4,4 @@ CIRCLE PAIR TRACE explicit matrix identities
 CONNECTION symbolic residual for both signs
 SPECTRUM VACUUM symbolic polynomials
 STABILIZER all 36 grid points
+AUXILIARY complete square for nonzero coupling

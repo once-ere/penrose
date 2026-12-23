@@ -29,6 +29,6 @@ for language in python c rust javascript mathematica; do
     cmp results/python.txt "results/$language.txt"
 done
 printf 'All five implementations agree on the 64 ordered products.\n'
-test "$(wc -l < results/witness-python.txt)" -eq 10
+test "$(wc -l < results/witness-python.txt)" -eq 11
 paste results/order.txt results/witness-python.txt
 cat results/independent.txt
