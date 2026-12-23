@@ -1,0 +1,7 @@
+PAIRFIELD Verified neutral cubic interaction, residual transformations, stationary point and minimum energies.
+LONGITUDINAL Verified cancellation of gauge dependence, local term and normalized Yukawa Green function.
+OCCUPATION Verified the integral over the assumed interval of unoccupied levels and the condition for negative energy.
+SPINSTATE Verified the fermion anticommutation relations, equal means of the specified spin component and different local quadratic expectations.
+HARTREE Verified the normalization, radial integrability and the cubic subadditivity identity for a negative minimum energy at unit squared norm.
+DILUTION Verified the homogeneous scalar equation, pressure work and the oscillatory correction to comoving energy.
+REGULARITY Verified mass normalization, inversion of the radial Laplacian and the radial derivative at the origin.
