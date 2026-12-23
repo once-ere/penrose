@@ -589,7 +589,7 @@
                 "CONTEXT": "00e1eab",
                 "LOCAL": "8b64dd1",
                 "NUM": "227669a",
-                "ALG": "f0bcae4"
+                "ALG": "7102c43"
               },
               "disposition": "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED."
             }
@@ -5881,7 +5881,7 @@
                 "CONTEXT": "00e1eab",
                 "LOCAL": "8b64dd1",
                 "NUM": "227669a",
-                "ALG": "f0bcae4"
+                "ALG": "7102c43"
               },
               "disposition": "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED."
             }
@@ -10676,7 +10676,7 @@
               ],
               "revisions": {
                 "FIX": "f0bcae4",
-                "FERMION": "f0bcae4",
+                "FERMION": "7102c43",
                 "NUM": "227669a",
                 "LORD": "f0bcae4",
                 "EXPANSION": "98bfef9",
@@ -10726,7 +10726,7 @@
                 "CONTEXT": "00e1eab",
                 "LOCAL": "8b64dd1",
                 "NUM": "227669a",
-                "ALG": "f0bcae4"
+                "ALG": "7102c43"
               },
               "disposition": "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED."
             }
@@ -11515,7 +11515,7 @@
                 "FERMION"
               ],
               "revisions": {
-                "FERMION": "f0bcae4"
+                "FERMION": "7102c43"
               },
               "disposition": "Four per distinct positive branch at nonzero excitation energy, with a separate coincident-root qualification."
             }
@@ -11842,7 +11842,7 @@
               "revisions": {
                 "LOCAL": "8b64dd1",
                 "VARIATION": "f0bcae4",
-                "FERMION": "f0bcae4",
+                "FERMION": "7102c43",
                 "NUM": "227669a",
                 "RADIUS": "1b5561a",
                 "LIMITS": "f0bcae4",
@@ -11857,7 +11857,7 @@
                 "GLOBAL": "f0bcae4",
                 "LORD": "f0bcae4",
                 "RESPONSE": "fe11915",
-                "FUNCTIONAL": "f0bcae4",
+                "FUNCTIONAL": "7102c43",
                 "PHASE": "f0bcae4"
               },
               "disposition": "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED."
