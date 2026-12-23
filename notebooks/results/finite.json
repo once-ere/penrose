@@ -1,0 +1,834 @@
+{
+  "C-Q01": {
+    "lesson": 3,
+    "distinct": 4,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-Q02": {
+    "lesson": 3,
+    "distinct": 3,
+    "count": 24,
+    "macos": 24.0,
+    "ubuntu": 24.0,
+    "windows": 24.0
+  },
+  "C-Q03": {
+    "lesson": 3,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-Q04": {
+    "lesson": 3,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-Q05": {
+    "lesson": 3,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-Q06": {
+    "lesson": 3,
+    "distinct": 1,
+    "count": 256,
+    "macos": 256.0,
+    "ubuntu": 256.0,
+    "windows": 256.0
+  },
+  "C-Q07": {
+    "lesson": 3,
+    "distinct": 4,
+    "count": 4,
+    "macos": 4.0,
+    "ubuntu": 4.0,
+    "windows": 4.0
+  },
+  "C-Q08": {
+    "lesson": 3,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-Q09": {
+    "lesson": 3,
+    "distinct": 15,
+    "count": 20,
+    "macos": 20.0,
+    "ubuntu": 20.0,
+    "windows": 20.0
+  },
+  "C-Q10": {
+    "lesson": 3,
+    "distinct": 10,
+    "count": 10,
+    "macos": 10.0,
+    "ubuntu": 10.0,
+    "windows": 10.0
+  },
+  "C-Q11": {
+    "lesson": 3,
+    "distinct": 3,
+    "count": 5,
+    "macos": 5.0,
+    "ubuntu": 5.0,
+    "windows": 5.0
+  },
+  "C-Q12": {
+    "lesson": 3,
+    "distinct": 4,
+    "count": 6,
+    "macos": 6.0,
+    "ubuntu": 6.0,
+    "windows": 6.0
+  },
+  "C-Q13": {
+    "lesson": 3,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "P-B01": {
+    "lesson": 3,
+    "distinct": 4,
+    "count": 4,
+    "macos": 4.0,
+    "ubuntu": 4.0,
+    "windows": 4.0
+  },
+  "P-B02": {
+    "lesson": 3,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O01": {
+    "lesson": 4,
+    "distinct": 2,
+    "count": 56,
+    "macos": 56.0,
+    "ubuntu": 56.0,
+    "windows": 56.0
+  },
+  "C-O02": {
+    "lesson": 4,
+    "distinct": 3,
+    "count": 336,
+    "macos": 336.0,
+    "ubuntu": 336.0,
+    "windows": 336.0
+  },
+  "C-O03": {
+    "lesson": 4,
+    "distinct": 1,
+    "count": 336,
+    "macos": 336.0,
+    "ubuntu": 336.0,
+    "windows": 336.0
+  },
+  "C-O04": {
+    "lesson": 4,
+    "distinct": 2,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O05": {
+    "lesson": 4,
+    "distinct": 2,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O06": {
+    "lesson": 4,
+    "distinct": 16,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-O07": {
+    "lesson": 4,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O08": {
+    "lesson": 4,
+    "distinct": 24,
+    "count": 24,
+    "macos": 24.0,
+    "ubuntu": 24.0,
+    "windows": 24.0
+  },
+  "C-O09": {
+    "lesson": 4,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-O10": {
+    "lesson": 4,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-O11": {
+    "lesson": 4,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O12": {
+    "lesson": 4,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O13": {
+    "lesson": 4,
+    "distinct": 3,
+    "count": 9,
+    "macos": 9.0,
+    "ubuntu": 9.0,
+    "windows": 9.0
+  },
+  "C-O14": {
+    "lesson": 4,
+    "distinct": 2,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-O15": {
+    "lesson": 4,
+    "distinct": 169,
+    "count": 169,
+    "macos": 169.0,
+    "ubuntu": 169.0,
+    "windows": 169.0
+  },
+  "P-A02": {
+    "lesson": 4,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "P-B03": {
+    "lesson": 4,
+    "distinct": 32,
+    "count": 32,
+    "macos": 32.0,
+    "ubuntu": 32.0,
+    "windows": 32.0
+  },
+  "P-B04": {
+    "lesson": 4,
+    "distinct": 2,
+    "count": 2,
+    "macos": 2.0,
+    "ubuntu": 2.0,
+    "windows": 2.0
+  },
+  "P-B05": {
+    "lesson": 4,
+    "distinct": 48,
+    "count": 48,
+    "macos": 48.0,
+    "ubuntu": 48.0,
+    "windows": 48.0
+  },
+  "P-B06": {
+    "lesson": 4,
+    "distinct": 16,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-L01": {
+    "lesson": 5,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-L02": {
+    "lesson": 5,
+    "distinct": 5,
+    "count": 10,
+    "macos": 10.0,
+    "ubuntu": 10.0,
+    "windows": 10.0
+  },
+  "C-L03": {
+    "lesson": 5,
+    "distinct": 4,
+    "count": 25,
+    "macos": 25.0,
+    "ubuntu": 25.0,
+    "windows": 25.0
+  },
+  "C-L04": {
+    "lesson": 5,
+    "distinct": 3,
+    "count": 15552,
+    "macos": 15552.0,
+    "ubuntu": 15552.0,
+    "windows": 15552.0
+  },
+  "C-L05": {
+    "lesson": 5,
+    "distinct": 17,
+    "count": 17,
+    "macos": 17.0,
+    "ubuntu": 17.0,
+    "windows": 17.0
+  },
+  "C-L06": {
+    "lesson": 5,
+    "distinct": 2,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-L07": {
+    "lesson": 5,
+    "distinct": 10,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-L08": {
+    "lesson": 5,
+    "distinct": 16,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-S01": {
+    "lesson": 6,
+    "distinct": 2,
+    "count": 4,
+    "macos": 4.0,
+    "ubuntu": 4.0,
+    "windows": 4.0
+  },
+  "C-S02": {
+    "lesson": 6,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-S03": {
+    "lesson": 6,
+    "distinct": 5,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-S04": {
+    "lesson": 6,
+    "distinct": 5,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-S05": {
+    "lesson": 6,
+    "distinct": 3,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-S06": {
+    "lesson": 6,
+    "distinct": 2,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-S07": {
+    "lesson": 6,
+    "distinct": 16,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-S08": {
+    "lesson": 6,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-S09": {
+    "lesson": 6,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-S10": {
+    "lesson": 6,
+    "distinct": 5,
+    "count": 64,
+    "macos": 64.0,
+    "ubuntu": 64.0,
+    "windows": 64.0
+  },
+  "C-S11": {
+    "lesson": 6,
+    "distinct": 17,
+    "count": 80,
+    "macos": 80.0,
+    "ubuntu": 80.0,
+    "windows": 80.0
+  },
+  "C-S12": {
+    "lesson": 6,
+    "distinct": 9,
+    "count": 12,
+    "macos": 12.0,
+    "ubuntu": 12.0,
+    "windows": 12.0
+  },
+  "C-S13": {
+    "lesson": 6,
+    "distinct": 5,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-S14": {
+    "lesson": 6,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-S15": {
+    "lesson": 6,
+    "distinct": 6,
+    "count": 119,
+    "macos": 119.0,
+    "ubuntu": 119.0,
+    "windows": 119.0
+  },
+  "C-S16": {
+    "lesson": 6,
+    "distinct": 3,
+    "count": 64,
+    "macos": 64.0,
+    "ubuntu": 64.0,
+    "windows": 64.0
+  },
+  "C-S17": {
+    "lesson": 6,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "P-B14": {
+    "lesson": 5,
+    "distinct": 45,
+    "count": 56,
+    "macos": 56.0,
+    "ubuntu": 56.0,
+    "windows": 56.0
+  },
+  "C-M01": {
+    "lesson": 7,
+    "distinct": 11,
+    "count": 12,
+    "macos": 12.0,
+    "ubuntu": 12.0,
+    "windows": 12.0
+  },
+  "C-M02": {
+    "lesson": 7,
+    "distinct": 3,
+    "count": 3,
+    "macos": 3.0,
+    "ubuntu": 3.0,
+    "windows": 3.0
+  },
+  "C-M03": {
+    "lesson": 7,
+    "distinct": 1,
+    "count": 1,
+    "macos": 1.0,
+    "ubuntu": 1.0,
+    "windows": 1.0
+  },
+  "C-M04": {
+    "lesson": 7,
+    "distinct": 3,
+    "count": 6,
+    "macos": 6.0,
+    "ubuntu": 6.0,
+    "windows": 6.0
+  },
+  "C-M05": {
+    "lesson": 7,
+    "distinct": 18,
+    "count": 23,
+    "macos": 23.0,
+    "ubuntu": 23.0,
+    "windows": 23.0
+  },
+  "C-M06": {
+    "lesson": 7,
+    "distinct": 33,
+    "count": 44,
+    "macos": 44.0,
+    "ubuntu": 44.0,
+    "windows": 44.0
+  },
+  "C-M07": {
+    "lesson": 7,
+    "distinct": 47,
+    "count": 120,
+    "macos": 120.0,
+    "ubuntu": 120.0,
+    "windows": 120.0
+  },
+  "C-M08": {
+    "lesson": 7,
+    "distinct": 17,
+    "count": 22,
+    "macos": 22.0,
+    "ubuntu": 22.0,
+    "windows": 22.0
+  },
+  "C-M09": {
+    "lesson": 7,
+    "distinct": 10,
+    "count": 10,
+    "macos": 10.0,
+    "ubuntu": 10.0,
+    "windows": 10.0
+  },
+  "C-M10": {
+    "lesson": 7,
+    "distinct": 18,
+    "count": 23,
+    "macos": 23.0,
+    "ubuntu": 23.0,
+    "windows": 23.0
+  },
+  "C-M11": {
+    "lesson": 7,
+    "distinct": 3,
+    "count": 1600,
+    "macos": 1600.0,
+    "ubuntu": 1600.0,
+    "windows": 1600.0
+  },
+  "P-A03": {
+    "lesson": 3,
+    "distinct": 8,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "P-B07": {
+    "lesson": 2,
+    "distinct": 2,
+    "count": 2,
+    "macos": 2.0,
+    "ubuntu": 2.0,
+    "windows": 2.0
+  },
+  "P-B16": {
+    "lesson": 7,
+    "distinct": 26,
+    "count": 35,
+    "macos": 35.0,
+    "ubuntu": 35.0,
+    "windows": 35.0
+  },
+  "C-F01": {
+    "lesson": 8,
+    "distinct": 36,
+    "count": 280,
+    "macos": 280.0,
+    "ubuntu": 280.0,
+    "windows": 280.0
+  },
+  "C-F02": {
+    "lesson": 8,
+    "distinct": 5,
+    "count": 16,
+    "macos": 16.0,
+    "ubuntu": 16.0,
+    "windows": 16.0
+  },
+  "C-F03": {
+    "lesson": 8,
+    "distinct": 33,
+    "count": 80,
+    "macos": 80.0,
+    "ubuntu": 80.0,
+    "windows": 80.0
+  },
+  "C-F04": {
+    "lesson": 8,
+    "distinct": 13,
+    "count": 56,
+    "macos": 56.0,
+    "ubuntu": 56.0,
+    "windows": 56.0
+  },
+  "C-F05": {
+    "lesson": 8,
+    "distinct": 17,
+    "count": 24,
+    "macos": 24.0,
+    "ubuntu": 24.0,
+    "windows": 24.0
+  },
+  "C-F06": {
+    "lesson": 8,
+    "distinct": 13,
+    "count": 18,
+    "macos": 18.0,
+    "ubuntu": 18.0,
+    "windows": 18.0
+  },
+  "C-F07": {
+    "lesson": 8,
+    "distinct": 9,
+    "count": 12,
+    "macos": 12.0,
+    "ubuntu": 12.0,
+    "windows": 12.0
+  },
+  "C-F08": {
+    "lesson": 8,
+    "distinct": 17,
+    "count": 24,
+    "macos": 24.0,
+    "ubuntu": 24.0,
+    "windows": 24.0
+  },
+  "C-F09": {
+    "lesson": 8,
+    "distinct": 6,
+    "count": 576,
+    "macos": 576.0,
+    "ubuntu": 576.0,
+    "windows": 576.0
+  },
+  "C-F10": {
+    "lesson": 8,
+    "distinct": 19,
+    "count": 84,
+    "macos": 84.0,
+    "ubuntu": 84.0,
+    "windows": 84.0
+  },
+  "C-F11": {
+    "lesson": 8,
+    "distinct": 9,
+    "count": 20,
+    "macos": 20.0,
+    "ubuntu": 20.0,
+    "windows": 20.0
+  },
+  "C-F12": {
+    "lesson": 8,
+    "distinct": 17,
+    "count": 40,
+    "macos": 40.0,
+    "ubuntu": 40.0,
+    "windows": 40.0
+  },
+  "C-F13": {
+    "lesson": 8,
+    "distinct": 153,
+    "count": 960,
+    "macos": 960.0,
+    "ubuntu": 960.0,
+    "windows": 960.0
+  },
+  "C-F14": {
+    "lesson": 8,
+    "distinct": 11,
+    "count": 80,
+    "macos": 80.0,
+    "ubuntu": 80.0,
+    "windows": 80.0
+  },
+  "C-F15": {
+    "lesson": 8,
+    "distinct": 5,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-F16": {
+    "lesson": 8,
+    "distinct": 6,
+    "count": 20,
+    "macos": 20.0,
+    "ubuntu": 20.0,
+    "windows": 20.0
+  },
+  "P-B08": {
+    "lesson": 8,
+    "distinct": 9,
+    "count": 20,
+    "macos": 20.0,
+    "ubuntu": 20.0,
+    "windows": 20.0
+  },
+  "P-B09": {
+    "lesson": 8,
+    "distinct": 29,
+    "count": 48,
+    "macos": 48.0,
+    "ubuntu": 48.0,
+    "windows": 48.0
+  },
+  "P-B10": {
+    "lesson": 8,
+    "distinct": 6,
+    "count": 20,
+    "macos": 20.0,
+    "ubuntu": 20.0,
+    "windows": 20.0
+  },
+  "P-B15": {
+    "lesson": 8,
+    "distinct": 9,
+    "count": 12,
+    "macos": 12.0,
+    "ubuntu": 12.0,
+    "windows": 12.0
+  },
+  "C-B01": {
+    "lesson": 9,
+    "distinct": 2,
+    "count": 2,
+    "macos": 2.0,
+    "ubuntu": 2.0,
+    "windows": 2.0
+  },
+  "C-B02": {
+    "lesson": 9,
+    "distinct": 2,
+    "count": 2,
+    "macos": 2.0,
+    "ubuntu": 2.0,
+    "windows": 2.0
+  },
+  "C-B03": {
+    "lesson": 9,
+    "distinct": 9,
+    "count": 18,
+    "macos": 18.0,
+    "ubuntu": 18.0,
+    "windows": 18.0
+  },
+  "C-B04": {
+    "lesson": 9,
+    "distinct": 6,
+    "count": 11,
+    "macos": 11.0,
+    "ubuntu": 11.0,
+    "windows": 11.0
+  },
+  "C-B05": {
+    "lesson": 9,
+    "distinct": 4,
+    "count": 8,
+    "macos": 8.0,
+    "ubuntu": 8.0,
+    "windows": 8.0
+  },
+  "C-B06": {
+    "lesson": 9,
+    "distinct": 6,
+    "count": 11,
+    "macos": 11.0,
+    "ubuntu": 11.0,
+    "windows": 11.0
+  },
+  "P-B11": {
+    "lesson": 9,
+    "distinct": 17,
+    "count": 22,
+    "macos": 22.0,
+    "ubuntu": 22.0,
+    "windows": 22.0
+  },
+  "P-B13": {
+    "lesson": 9,
+    "distinct": 10,
+    "count": 13,
+    "macos": 13.0,
+    "ubuntu": 13.0,
+    "windows": 13.0
+  },
+  "P-B12": {
+    "lesson": 9,
+    "distinct": 12,
+    "count": 12,
+    "macos": 12.0,
+    "ubuntu": 12.0,
+    "windows": 12.0
+  }
+}
