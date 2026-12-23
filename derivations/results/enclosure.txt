@@ -1,0 +1,5 @@
+ENCLOSURE Integer bounds on energy multiplied by 10^12 in cutoff units [(-14525829, -14525824), (-14295134, -14295128)]
+ENCLOSURE The Coulomb factorization and the first two spectral moments were verified. Integer bounds on energy in units of 10^(-12) times the cutoff are {{-14525829, -14525824}, {-14295134, -14295128}}
+ENCLOSURE A change of one unit in the final integer lower bound was rejected.
+ENCLOSURE Maximum absolute difference between the five implementations 1.141309269314661e-12
+ENCLOSURE Both radial estimates at radius 14 lie inside the analytical bounds for each positive repulsion.
