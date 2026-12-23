@@ -25,13 +25,14 @@ require[zero[D[r^2 D[green,r],r]-m^2 r^2 green]&&Limit[-4Pi r^2 D[green,r],r->0]
 Print["LONGITUDINAL Verified cancellation of gauge dependence, local term and normalized Yukawa Green function."];
 
 (* The denominator is strictly positive on the integration interval. *)
-int=Integrate[1/(2x+e),{x,lo,w},Assumptions->e>0&&w>lo>=0];
-require[FullSimplify[Exp[2int]==(2w+e)/(2lo+e),e>0&&w>lo>=0]];
+int=Integrate[1/(2x+e),{x,lo,w},Assumptions->e> -2lo&&w>lo>=0];
+require[FullSimplify[Exp[2int]==(2w+e)/(2lo+e)&&D[int,e]<0,e> -2lo&&w>lo>=0]];
 result=e/.First[Solve[(2w+e)==f(2lo+e),e]];
+require[FullSimplify[2lo+result==2(w-lo)/(f-1)&&2lo+result>0,w>lo>=0&&f>1]];
 require[zero[result-2(w-f lo)/(f-1)]&&zero[D[result,lo]+2f/(f-1)]];
 require[(result/.{w->1,f->3,lo->1/4})==1/4&&(result/.{w->1,f->3,lo->1/3})==0];
 require[Limit[result/.{lo->0,f->Exp[2/g]},g->0,Direction->"FromAbove"]==0];
-Print["OCCUPATION Verified the integral over the assumed interval of unoccupied levels and the condition for negative energy."];
+Print["OCCUPATION Verified the integral over the assumed interval of unoccupied levels and the spectral condition below the continuum."];
 
 (* Form the annihilation operators directly on the ordered occupation basis. *)
 states=Tuples[{0,1},2];
@@ -51,7 +52,11 @@ rule=First[Solve[{h c==h^2/(2m),h c scale==grav m^2},{c,scale}]];
 require[zero[{c-h/(2m),scale-2grav m^3/h^2}/.rule]];
 require[Integrate[4Pi r^2/r^2,{r,0,1}]==4Pi&&Integrate[4Pi r^2/r^4,{r,1,Infinity}]==4Pi];
 require[zero[{u^4/u^3-u,u^6/u^3-u^3,u^8 u/u^6-u^3,(j+k)^3-j^3-k^3-3j k(j+k)}]];
-Print["HARTREE Verified the normalization, radial integrability and the cubic subadditivity identity for a negative minimum energy at unit squared norm."];
+(* Minimize over scale at unit squared norm. *)
+scaleEnergy = kinetic scale^2-attraction scale;
+optimum = scale/.First[Solve[D[scaleEnergy,scale]==0,scale]];
+require[FullSimplify[optimum>0&&D[scaleEnergy,{scale,2}]>0&&(scaleEnergy/.scale->optimum)<0,kinetic>0&&attraction>0]];
+Print["HARTREE Verified the normalization, integrability, negative trial energy at unit squared norm and the cubic subadditivity identity."];
 
 (* Derive the equation for time times the homogeneous field. *)
 require[zero[D[y[t]/t,{t,2}]+2/t D[y[t]/t,t]+om^2 y[t]/t-(y''[t]+om^2 y[t])/t]];

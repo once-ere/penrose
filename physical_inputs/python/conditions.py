@@ -86,12 +86,24 @@ zero(sp.limit(-4 * sp.pi * x**2 * sp.diff(Y, x), x, 0, dir="+") - 1)
 case("OCCUPATION")
 # Restrict both fermions to unoccupied levels in [l,W] above the Fermi
 # surface. A constant form factor gives an exact rank-one problem.
-l, width, binding, strength = sp.symbols("l width binding strength", positive=True)
+l, width, strength = sp.symbols("l width strength", positive=True)
+binding = sp.Symbol("binding", real=True)
+# Let y measure the distance from the lower edge and let h=2l+B.
+# The integrand stays regular for h>0, including negative B.
+dist, edge = sp.symbols("dist edge", positive=True)
+zero(sp.diff(sp.log(edge + 2 * dist) / 2, dist) - 1 / (edge + 2 * dist))
 primitive = sp.log(2 * x + binding) / 2
 zero(sp.diff(primitive, x) - 1 / (2 * x + binding))
 ratio = sp.exp(2 / strength)
 root = 2 * (width - ratio * l) / (ratio - 1)
 zero((2 * width + root) / (2 * l + root) - ratio)
+zero(2 * l + root - 2 * (width - l) / (ratio - 1))
+# Monotonicity for the full domain, with span W-l>0.
+span = sp.symbols("span", positive=True)
+slope = sp.diff(sp.log((edge + 2 * span) / edge) / 2, edge)
+zero(slope + span / (edge * (edge + 2 * span)))
+if sp.simplify(slope).is_negative is not True:
+    raise ArithmeticError("Sign of the derivative of the integral")
 zero(sp.diff(root, l) + 2 * ratio / (ratio - 1))
 zero(sp.limit(root.subs(l, 0), strength, 0, dir="+"))
 for factor in (2, 3, 5):
@@ -133,6 +145,14 @@ zero(G * m**2 / (amp2 * hbar * tau) - 1)
 zero(sp.integrate(x**2 / x**2, (x, 0, 1)) - 1)
 zero(sp.integrate(x**2 / x**4, (x, 1, sp.oo)) - 1)
 zero((a1 + a2) ** 3 - a1**3 - a2**3 - 3 * a1 * a2 * (a1 + a2))
+# A test function with unit squared norm, kinetic energy K>0 and
+# interaction energy -J<0 has negative energy at scale J/(2K).
+kinetic, attraction = sp.symbols("kinetic attraction", positive=True)
+dilation = attraction / (2 * kinetic)
+trial = sp.simplify(kinetic * dilation**2 - attraction * dilation)
+zero(trial + attraction**2 / (4 * kinetic))
+if trial.is_negative is not True:
+    raise ArithmeticError("Energy at fixed squared norm")
 for j in (1, 2, 3):
     f = z(j)
     eq((f * f) * (f * f) / (f * f * f), f)
