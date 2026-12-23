@@ -1,5 +1,6 @@
 [package]
 name = "m31-benchmark"
+default-run = "m31-benchmark"
 version = "0.1.0"
 edition = "2021"
 publish = false
