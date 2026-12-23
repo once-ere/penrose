@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.82in,bottom=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{sea}{HTML}{076968}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 01\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}What entered the calculation\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}An excluded calculation during review\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Local activity history, 23 December 2026, coordinated universal time. Rules F2 and B2 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+I assigned /root/vacuum\_science\_audit to read the manuscript and its ledger entry. I did not repeat the solver restriction in that assignment. The reviewer performed an unrequested numerical integration in memory using the fourth-order Runge-Kutta method. This violated rule F2. The reviewer reported a step of 0.00125, completion before 00:33:20 and no file writes. I instructed the reviewer to stop, excluded the entire review as evidence and requested instructions under rule B2. The calculation cannot be undone. Its results are excluded from every scientific conclusion.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}How to distinguish the retained evidence\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD04 through VD06 at 0b40a94. VD11 at 9cdecc8. VD14 at 6ac3e9f. VD15 at bf6d482\par}\nobreak\vspace{3pt}
+Commit 0b40a94 contains the local Wolfram IDA trajectories and the independent Python residual tests. Commit 9cdecc8 contains the owner's pure Rust CVODE comparison. Both precede the review. Commit 6ac3e9f recorded checksums and a program that verifies the deposited files before publication. A full run before the manuscript audit reproduced the registered results and plots for VD01 through VD14. The diagnostic source and outputs for the later algebraic projection test were added at bf6d482.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Timing and terminology\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Local activity history, 23 December 2026. Rules A5, B4 and E5 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The request began at 00:14:53. The trajectory stage finished before 00:19:40. The aggregate task exceeded 360 seconds. A named handoff recorded the stopped stage, its command text and purpose. The trajectory processes had exited. The independent terminology reviewer /root/vacuum\_language checked the distinction between a scalar magnitude and a gauge stabilizer, the damping assumption, the comparison of 294 inputs, the trial state, figure captions and this incident record. Compare its creation event with its replies in the activity history. The reviewer /root/vacuum\_handoff\_audit checked the handoff against its ledger and requested clearer descriptions of residuals and accuracy settings. The independent reviewer /root/vacuum\_provenance\_text compared this provenance with its ledger entry, found matching evidence labels and asked for explicit definitions of the numerical comparisons.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Interpretation of the evidence labels\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+A computed entry names a program check and a source commit. A citation identifies an external result or an execution record. NOT COMPUTED marks assumptions, external material and open questions. The execution history is a record of actions, independent of the numerical calculations.\par
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 02\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Master notation and physical inputs\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Definitions common to all calculations\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+M31 denotes flat space-time with metric $\mathrm{diag}(1,-1,-1,-1)$. Use natural units in which the speed of light and reduced Planck constant are one. The four-component complex Grassmann-odd dark spinor $\chi$ is quantized, with mass $m\geq0$, nonzero contact coupling $G_D$ multiplying $-(\bar\chi\chi)^2/2$ in the normal-ordered Lagrangian and gravitational coupling evaluated here on a fixed flat background. The bar denotes the Dirac adjoint. Every new field is a singlet under the Standard Model group.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Charge conventions\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+Take two compact circle groups with angle column $\theta$ of period $2\pi$ in each coordinate. A weight column $q_{\rm w}$ gives phase $\exp(iq_{\rm w}^T\theta)$. Take spinor weight $n=(1,-1)^T$, scalar weights given by the rows of $A$, and two connections $X_\mu$. Use
+\[A=\begin{pmatrix}3&0\\2&2\end{pmatrix},\quad C=\mathrm{diag}(g_1,g_2),\quad
+ D_\mu=\partial_\mu+i q_{\rm w}^TCX_\mu.\]
+The $g_i$ are positive. Use canonical scalar and gauge kinetic terms. The complex scalars have magnitudes $|\Phi|=|x|/\sqrt2$, $|\Sigma|=|y|/\sqrt2$. Their signed amplitudes $x,y$ follow fixed lines in their respective complex planes. The reference potential is
+\[V=[\lambda_1(x^2-v_1^2)^2+\lambda_2(y^2-v_2^2)^2]/4,\qquad \lambda_i,v_i>0.\]\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Resolve reused symbols before comparing formulas\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Notation map for the source files. NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}lp{.73\linewidth}@{}}\toprule Source & Meaning in that calculation \\ \midrule
+minimum & $a,b$ mean $\lambda_1,\lambda_2$. The scale symbols $v,z$ mean $v_1,v_2$ and $g,h$ mean $g_1,g_2$. \\
+evolution & $u,w$ are spatial potentials. The letters $a,b,c,d$ inside the program denote the four velocities. The friction parameter is written fr. \\
+selectVacuum & $a,b,k,p,q$ are potential coefficients. The coefficient $q$ is unrelated to the weight $q_{\rm w}$. \\
+quantum & The program variable B is volume $\mathcal V$. The variable $z=\mathcal V\rho$ uses squared radius $\rho$. The letter $n$ in the basis routine counts states. \\
+projection & $N$ is total occupation. The two entries of $\ell$ are scalar angular momenta. \\
+\bottomrule\end{tabular}\par}
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 03\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}From source expressions to a stabilizer\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Symbolic calculations\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD01 through VD03 at cada387. VD12 at 2dd5b43\par}\nobreak\vspace{3pt}
+Python factors the separate derivatives and uses integer Smith normal form. Wolfram Language uses real quantifier elimination, Hessians and integer equations. Both check the zero minimum at $x^2=v_1^2$, $y^2=v_2^2$. The radial second derivatives there are $2\lambda_i v_i^2$. For one spatial direction the matrix multiplying the quadratic form in the connections is
+\[M_X^2=CA^T\mathrm{diag}(x^2,y^2)AC,\qquad \det M_X^2=36g_1^2g_2^2x^2y^2.\]
+The row condition $A\theta/(2\pi)\in\mathbb Z^2$ gives precisely $\theta/(2\pi)=h(2,1)^T/6$ modulo integers, $0\leq h<6$. These are the elements of the stabilizer $\mathbb Z_6$, acting on the spinor by $\exp(2\pi i h/6)$. A pair of charge $2n$ would preserve only powers zero and three. Pair formation is NOT COMPUTED.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Five exact calculations of the constrained minimum\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD07 at f1b75d6. VD12 at 2dd5b43. VD14 at 6ac3e9f\par}\nobreak\vspace{3pt}
+All five implementations of selectVacuum take integers $a,b,k,p,q$. Write $R=x^2$, $S=y^2$. Minimize $aR^2+bS^2+2kRS-2pR-2qS$ on $R,S\geq0$. For $\Delta=ab-k^2>0$ and $a,b>0$, test both slopes $aR+kS-p$, $bS+kR-q$ for nonnegativity. Each times its own coordinate must be zero. The exact quadratic difference certifies the minimum. Python compares rational energies, Rust enumerates the faces, C uses the slope inequalities, JavaScript searches scaled integer coordinates and Wolfram Language uses Minimize.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Decode a retained row\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD07 at f1b75d6. VD14 at 6ac3e9f\par}\nobreak\vspace{3pt}
+The first five columns are the inputs, then $DR,DS,D$ with $D=ab\Delta$, the rank of the active charge rows and the number of connected components of their stabilizer. The inputs are $(a,b,k)=(1,1,0)$ or $(2,3,k)$ for integer $-2\le k\le2$, with integer $-3\le p,q\le3$. Counts for one, two, three and six components were 96, 68, 70 and 60. All five files agree byte for byte.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Scientific reference\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / B. Petersen, M. Ratz and R. Schieren, JHEP 08, 111 (2009), pp. 2 to 5 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+\href{https://arxiv.org/abs/0907.4049}{Patterns of remnant discrete symmetries} develops the integer charge method.\par
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 04\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Real-time evidence and independent integration\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Test initial data and normalization\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+Set $\lambda_i=v_i=1$ and $g_i=1/2$. Measure time in inverse mass units and energy density in units of the common scale to the fourth power. Use temporal gauge and spatially uniform $Q=(x,y,u,w)^T$, where $u,w$ are the connections along one spatial direction. Set the fermionic source to zero. All initial velocities and the initial accumulated energy loss $W$ are zero. Friction $\gamma=1$ is an explicit extension. Use $\gamma=0$ for the isolated system.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Equations tested\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD03 at cada387. VD04 to VD06 at 0b40a94. VD12 at 2dd5b43. VD15 at bf6d482\par}\nobreak\vspace{3pt}
+The temporal scalar sources and spatial divergences vanish. A dot means a time derivative. The nine first-order equations evolve $Q$, $\dot Q$ and $W$ using
+\[\begin{aligned}
+U&=V+[(3ux/2)^2+((u+w)y)^2]/2,\quad E=\|\dot Q\|^2/2+U,\\
+\ddot Q&=-\nabla U-\gamma\dot Q,\qquad \dot W=\gamma\|\dot Q\|^2,\qquad \dot E+\dot W=0.
+\end{aligned}\]
+Under damping, $E<1/4$ bounds both squared amplitudes away from zero. The compact energy sublevel in one sign sector has a single stationary point at unit radii and zero spatial potentials.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Retained tests sampled every 0.025 time units\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD04 to VD06 at 0b40a94. VD11 at 9cdecc8\par}\nobreak\vspace{3pt}
+{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.18}\begin{tabular}{@{}lp{.73\linewidth}@{}}\toprule Case & Starting coordinates and outcome \\ \midrule
+isolated & $(1/4,1/3,1/5,-1/8)$, $\gamma=0$. At time 48, $E\simeq0.42038243$. \\
+damped & Same start with $\gamma=1$. First sample below $1/4-10^{-8}$ at 2.175. \\
+seed & $(10^{-4},2\times10^{-4},0,0)$ with damping. First such sample at 14.4. \\
+opposite & $(-3/2,1/2,-1/4,1/4)$ with damping. First such sample at 1.15. \\
+origin & All coordinates initially zero with damping. Final $E=1/2$. \\
+onlyPhi & $(1/4,0,0,0)$ with damping. Final $E=1/4$ within $10^{-12}$. \\
+onlySigma & $(0,1/3,0,0)$ with damping. Final $E=1/4$ within $10^{-12}$. \\
+exact & $(\sqrt2,1,0,0)$, $\gamma=0$. Up to time 6, the sampled error in $x=\sqrt2/\cosh t$ is below $1.3\times10^{-10}$. \\
+\bottomrule\end{tabular}\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Mathematical reference\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / H. K. Khalil, Nonlinear Systems, 3rd ed. (2002), pp. 127 to 129 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+\href{https://flyingv.ucsd.edu/krstic/files/Khalil-3rd.pdf}{Theorem 4.4} gives LaSalle's invariance principle for the damped system on a compact invariant sublevel.\par
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 05\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Quantum evidence and the limits of the result\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Finite representation and volume\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+Use four fermionic modes with canonical anticommutation relations and number $N=0,1,2,3,4$, normal ordered about the empty state. Retain uniform scalar radii $r_i$, phases, and three pairs $Z_j$ of noncompact spatial gauge coordinates in dimensionless volume $\mathcal V>0$. Use unit scalar parameters and $g_i=1/2$. Each $\rho_i=r_i^2$ has measure $d\rho_i$. With no background charge impose $A^T\ell+nN=0$ for integer scalar angular momenta $\ell$. This approximates only the spatially uniform sector.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Charge projection and operator tests\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD08 at 1040959. VD15 at bf6d482\par}\nobreak\vspace{3pt}
+The solution $\ell=(-2N/3,N/2)^T$ selects $N=0$ and $\ell=0$. Python uses ordered occupations and Wolfram Language uses tensor products. Both check all canonical relations, the number commutators and zero action on the empty state of all 16 normal-ordered bilinears and 256 normal-ordered quartics with equal numbers of creation and annihilation operators.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Adopted physical Hamiltonian\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+Use the sum of two scalar operators $-(2/\mathcal V)\partial_\rho(\rho\partial_\rho)+\mathcal V(\rho-1)^2/4$ and three spatial operators $-\nabla_{Z_j}^2/(2\mathcal V)+\mathcal V Z_j^TM_X^2Z_j/2$. Assume regular radial states and a normalized ground state. Each $\nabla_{Z_j}^2$ is the two-dimensional Laplacian.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Variational calculation\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD08 at 1040959. VD12 at 2dd5b43\par}\nobreak\vspace{3pt}
+Use independent densities proportional to $\rho^{\mathcal V}e^{-\mathcal V\rho}$ and $e^{-\mathcal V u^2}$ for each scalar squared radius and individual gauge coordinate $u$, with positive amplitudes. Each scalar contributes $3/4+1/(2\mathcal V)$, the six gauge kinetic energies sum to $3/2$ and their potentials to $51(1+1/\mathcal V)/16$. The energy is $(99+67/\mathcal V)/16$. Bounding the ground energy above by this value and below by the scalar potential expectation gives
+\[\left\langle\sum_{i=1}^2(\rho_i-1)^2\right\rangle_0\leq\frac{99+67/\mathcal V}{4\mathcal V}.\]
+The upper bound tends to zero in this approximation.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Interpretation\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / S. Elitzur, Phys. Rev. D 12, 3978 (1975), p. 3978 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+\href{https://doi.org/10.1103/PhysRevD.12.3978}{Elitzur's theorem} motivates using invariant magnitudes. The phase of the full interacting continuum theory is NOT COMPUTED.\par
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 06\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Numerical errors and discarded trials\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Trajectory refinement and independent verification\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD04 to VD06 at 0b40a94. VD11 at 9cdecc8. VD14 at 6ac3e9f\par}\nobreak\vspace{3pt}
+Wolfram NDSolveValue uses residual equations and the IDA time integrator. Each run set the precision and accuracy goals to the same value. The first comparison used 9 and 11. The difference is the maximum over matched samples of the four fields, their velocities and the accumulated loss. Its isolated maximum difference of about $8.40\times10^{-4}$ failed the $10^{-4}$ limit. Repeating with 11 and 12 reduced it to $3.38\times10^{-5}$ rounded. Across all samples the absolute difference between $E+W$ and the initial energy density was below $8\times10^{-10}$. Python estimated derivatives of all nine quantities by sixth-order centered differences, excluding three samples at each end. The largest absolute residual was below $2\times10^{-8}$.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Comparison with a second time integrator\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD11 at 9cdecc8. VD14 at 6ac3e9f\par}\nobreak\vspace{3pt}
+The pure Rust CVODE program uses backward differentiation formulas, a dense linear solver and relative and absolute tolerances $10^{-12}$ and $10^{-13}$. It supplies independent initial data and force expressions. Only comparison uses the stored IDA output. Across 13,688 matched samples from eight runs the largest absolute difference over the four fields, four velocities and accumulated loss was $4.93\times10^{-6}$ rounded. It occurred in the isolated case.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}A different test with spatial fields held at zero\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD09 and VD10 at 1040959. VD12 at 2dd5b43\par}\nobreak\vspace{3pt}
+Omit the spatial operators and compare one scalar at volumes 1, 4, 16 and 64. Wolfram Language uses 80 and 160 Laguerre functions in $\mathcal V\rho$ and one extra state before squaring the coordinate. Python uses cells in $\rho$, zero flux at the origin and a zero value one cell beyond the last center. At volume one the grids ending at 8 and 10 with spacing 0.01 differed by more than 0.01 in the maximum absolute difference across energy, first gap, mean and variance. Repeating at 16 and 20 with spacing $1/64$ reduced the discrepancy below $8\times10^{-10}$.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Energy spectrum and moments\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD09 and VD10 at 1040959. VD14 at 6ac3e9f\par}\nobreak\vspace{3pt}
+At outer limit 16, use $(4F_{1/64}-F_{1/32})/3$ for each grid observable $F$ indexed by spacing. Differences from the 160-state result were below $2.8\times10^{-6}$ for ground energy, first excitation gap, mean and variance of $\rho$. The fine-grid probability of $1/2<\rho<3/2$ increased from about 0.40905 to 0.99924 between volumes 1 and 64.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Mathematical reference\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / NIST Digital Library of Mathematical Functions, Tables 18.3.1 and 18.8.1 and section 18.9 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+\href{https://dlmf.nist.gov/18.3}{Laguerre orthogonality}, \href{https://dlmf.nist.gov/18.8}{equations} and \href{https://dlmf.nist.gov/18.9}{recurrences} fix the basis convention.\par
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum selection provenance\hfill 07\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Reproduce and verify the retained work\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Local dependencies\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Local execution record, 23 December 2026. Rule A4 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+Use the project Python environment with Python 3.12.13, SymPy 1.14.0, NumPy 2.5.5 and Matplotlib 3.11.2. The installed tools include Cargo 1.100.1, CMake 4.5.1 and Node.js 25.8.2. The solver Cargo manifest expects the owner's rustSolveIt\_macos-silicon\_SUNDIALS\_7\_8\_0 folder beside penrose. The path to the solver crates is specified in the Cargo manifest. The crates cvode\_rs and sundials\_core both have version 7.8.0. Run the local Wolfram kernel outside a sandbox.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Run from the project root\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Execution record on main. Commands for the complete run and publication tests. NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+gtimeout 150 bash physics/vacuum/run.sh
+python checks/python/publish.py
+python checks/python/test_vacuum_gate.py
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Build and run the two Rust packages and the C program separately\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Cargo and CMake command record. The complete run also executes these steps. NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+cd physics/vacuum
+/Users/nsh/.cargo/bin/cargo build --manifest-path rust/Cargo.toml
+/Users/nsh/.cargo/bin/cargo run --manifest-path rust/Cargo.toml \
+  > results/minima-rust.csv
+/Users/nsh/.cargo/bin/cargo build --manifest-path solver/Cargo.toml
+/Users/nsh/.cargo/bin/cargo run --manifest-path solver/Cargo.toml \
+  > results/cvode.csv
+cmake -S c -B build/c
+cmake --build build/c
+build/c/vacuum > results/minima-c.csv
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Publication controls\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD13 at 6cd95cd. VD14 at 6ac3e9f. VD15 at bf6d482\par}\nobreak\vspace{3pt}
+The run script invokes the local Wolfram kernel, separate Python tests, JavaScript and the compiled programs. The plotting program produces the orbit, time evolution, parameter grid and quantum figures. The evidence manifest binds the reviewed programs, retained outputs and images to their checksums. The publication program reconstructs Markdown and LaTeX from the claims ledger, tests equality before each compilation and checks the page count. The negative tests change a trajectory byte and add text in memory. Both changes were rejected.\par
+\end{document}
