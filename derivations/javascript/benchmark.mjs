@@ -50,9 +50,38 @@ function verify(n){
     const k=sqrt(.36-m*m),screen=sqrt(.6*k/(2*p)),combined=hypot(mw,d*sqrt(2*zs));
     const average=y=>Math.log1p((2*k/y)**2)/(4*k*k);
     const energy=(size,beta)=>m*alpha**2/4*binding(size,beta,2*mw/(m*alpha));
+    const screened=(average(screen)/4-average(combined)-.09*average(.6*hypot(screen,d*sqrt(2*zs))))/8;
+    const root=solve(x=>{
+        const s=sqrt(x*hypot(m,x)/(2*p));
+        const f=y=>Math.log1p(4*x*x/(y*y));
+        return f(s)/4-f(mw)-.09*f(.6*s);
+    });
+    // Precompute the two reference branches. Common weights cancel from w.
+    const ref=[], moment=[], weight=[];
+    let twist=0;
+    for(let i=0;i<n;i++){
+        const y=(i+.5)/n,e=hypot(m,y),u=hypot(e-.6,2*d),t=hypot(e+.6,2*d);
+        ref.push(u,t);moment.push((e-.6)**2,(e+.6)**2);weight.push(y*y/u,y*y/t);
+        twist+=y*y*(1-y*y/(3*e*e))*(.5/e-(1-(4*d*d+.36-e*e)/(u*t))/(2*(u+t)));
+    }
+    function excess(x){
+        let total=0;
+        for(let i=0;i<ref.length;i++)total+=weight[i]*(sqrt(moment[i]+4*x*x)-ref[i])**2;
+        return total;
+    }
+    function pressure(a){
+        const h=excess(a), b=d+solve(y=>h-excess(y+d)), count=n===16384?64:128;
+        let num=0,den=0;
+        for(let i=0;i<count;i++){
+            const t=PI*(i+.5)/count, x=(b+a)/2+Math.cos(t)*(b-a)/2;
+            const y=1-excess(x)/h, w=Math.sin(t)/sqrt(y);
+            num+=(2*y-1)*w;den+=w;
+        }
+        return num/den;
+    }
     return [m,v,sqrt(.36-m*m),mw,d,2*d,om,zt,sqrt(zs/zt),.6*d*sqrt(2*zs),
         d*sqrt(2*zs),alpha,-m*alpha*alpha/4,all,2.2404/(-v)**.25,2.2404/(-all)**.25,4*d,screen,combined,
         average(screen)/4-average(combined)-.09*average(.6*d*sqrt(2*zs)),
-        energy(8,6.25),energy(12,6.25),energy(16,6.25),energy(16,3.125)];
+        energy(8,6.25),energy(12,6.25),energy(16,6.25),energy(16,3.125),screened,root,pressure(.95*d),pressure(.5*d),twist/(2*n*p*d*d)];
 }
 for(const n of [16384,65536]) console.log(n,...verify(n));

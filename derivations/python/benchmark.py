@@ -33,6 +33,11 @@ NAMES = [
     "binding12",
     "binding16",
     "weaker16",
+    "screened_exchange",
+    "crossing",
+    "pressure95",
+    "pressure50",
+    "twist",
 ]
 
 
@@ -95,6 +100,44 @@ def verify(n):
         - average(combined)
         - 0.09 * average(0.6 * d * math.sqrt(2 * zs))
     )
+    # Trial momentum-dependent masses for two different media.
+    screened = (
+        average(screen) / 4
+        - average(combined)
+        - 0.09 * average(math.hypot(0.6 * screen, 0.6 * d * math.sqrt(2 * zs)))
+    ) / 8
+
+    def crossing(x):
+        s = math.sqrt(x * math.hypot(x, m) / (2 * math.pi**2))
+
+        def f(t):
+            return math.log1p(4 * x * x / t**2)
+
+        return f(s) / 4 - f(mw) - 0.09 * f(0.6 * s)
+
+    root = solve(crossing)
+
+    # Compute the time average by a change of variable between turning points.
+    # Subtract the tangent at the stationary point to avoid cancellation.
+    def excess(y):
+        return sum(
+            np.sum(weight * (v - u) ** 2 / u)
+            for u, v in zip((lower, upper), branches(y), strict=True)
+        )
+
+    def pressure(a):
+        h = excess(a)
+        b = d + solve(lambda x: h - excess(d + x))
+        count = 64 if n == 16384 else 128
+        t = (np.arange(count) + 0.5) * math.pi / count
+        speed2 = np.array(
+            [h - excess(y) for y in (b + a) / 2 + (b - a) / 2 * np.cos(t)]
+        )
+        return np.average(2 * speed2 / h - 1, weights=np.sin(t) / np.sqrt(speed2))
+
+    angular = 1 - (k / eps) ** 2 / 3
+    mix = (1 - (4 * d * d + 0.36 - eps**2) / (lower * upper)) / 2
+    twist = np.sum(weight * angular * (0.5 / eps - mix / (lower + upper))) / d**2
     scale = m * alpha**2 / 4
     return [
         m,
@@ -121,6 +164,11 @@ def verify(n):
             scale * binding(size, beta, 2 * mw / (m * alpha))
             for size, beta in [(8, 6.25), (12, 6.25), (16, 6.25), (16, 3.125)]
         ],
+        screened,
+        root,
+        pressure(0.95 * d),
+        pressure(0.50 * d),
+        twist,
     ]
 
 

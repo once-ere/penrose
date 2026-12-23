@@ -16,7 +16,7 @@ binding[size_,beta_,range_]:=Module[{t,s,b,ham},
   N[Min[Re[Eigenvalues[{ham,b}]]]]];
 avg[y_]:=(Log[y^2+4 kf^2]-Log[y^2])/(4 kf^2);
 If[!TrueQ[Simplify[D[-Log[w^2+2 k^2(1-t)]/(4 k^2),t]==1/(2(w^2+2 k^2(1-t))) ]],Exit[5]];
-verify[n_]:=Module[{k,weights,eps,energies,eq,gap,eg,ztime,zspace=.539903,alpha=.04/Pi,all,screen,combined,bound},
+verify[n_]:=Module[{k,weights,eps,energies,eq,gap,eg,ztime,zspace=.539903,alpha=.04/Pi,all,screen,combined,bound,screened,zero,r0,excess,pressure,twist},
   k=N[(Range[n]-.5)/n]; weights=k^2/(2 n Pi^2);
   eps=Sqrt[k^2+mass^2];
   energies[d_?NumericQ]:=Sqrt[(eps+#)^2+4 d^2]&/@{-.6,.6};
@@ -27,13 +27,27 @@ verify[n_]:=Module[{k,weights,eps,energies,eq,gap,eg,ztime,zspace=.539903,alpha=
   all=vac-62/(16 Pi^2);
   screen=Sqrt[.6 kf/(2 Pi^2)];combined=Sqrt[vec^2+2 gap^2 zspace];
   bound[size_,beta_]:=mass alpha^2/4 binding[size,beta,2 vec/(mass alpha)];
+  screened=(avg[screen]/4-avg[combined]-.09 avg[.6 Sqrt[screen^2+2 gap^2 zspace]])/8;
+  zero[x_?NumericQ]:=Module[{s=Sqrt[x Sqrt[x^2+mass^2]/(2 Pi^2)],f},
+    f[y_]:=Log[1+4 x^2/y^2];f[s]/4-f[vec]-.09 f[.6 s]];
+  r0=energies[gap];
+  (* Energy differences from a rationalized square root. Invert the
+     turning point condition by a two-point secant iteration. *)
+  excess[y_?NumericQ]:=weights.Total[(4(y^2-gap^2)/(energies[y]+r0))^2/r0];
+  pressure[a_]:=Module[{h=excess[a],b,t,p,w,nodes=If[n==16384,64,128]},
+    b=y/.FindRoot[excess[y]/h==1,{y,2 gap-a,2 gap-a+.0001},AccuracyGoal->14,PrecisionGoal->14];
+    t=N[Pi (Range[nodes]-.5)/nodes];
+    p=1-(excess/@((a+b+(a-b)Cos[t])/2))/h;
+    w=Sin[t]/Sqrt[p];(2 p-1).w/Total[w]];
+  twist=weights.((1-k^2/(3 eps^2))(.5/eps-(1-(4 gap^2+.36-eps^2)/(Times@@r0))/(2 Total[r0])))/gap^2;
   {n,mass,vac,kf,vec,gap,2 gap,eg,ztime,Sqrt[zspace/ztime],
     .6 gap Sqrt[2 zspace],gap Sqrt[2 zspace],alpha,-mass alpha^2/4,
     all,2.2404/(-vac)^.25,2.2404/(-all)^.25,4 gap,screen,combined,
     avg[screen]/4-avg[combined]-.09 avg[.6 gap Sqrt[2 zspace]],
-    bound[8,25/4],bound[12,25/4],bound[16,25/4],bound[16,25/8]}];
+    bound[8,25/4],bound[12,25/4],bound[16,25/4],bound[16,25/8],screened,x/.FindRoot[zero[x]==0,{x,.01,.02}],
+    pressure[.95 gap],pressure[.5 gap],twist}];
 data=verify/@{16384,65536};
-If[!MatrixQ[data,NumericQ]||Dimensions[data]!={2,25},Exit[2]];
+If[!MatrixQ[data,NumericQ]||Dimensions[data]!={2,30},Exit[2]];
 Export["build/values-wolfram.txt",data,"Table"];
 (* Integrate the elementary stationary conditions by symbolic differentiation.
    This is a check of antiderivatives. No evolution equation is solved. *)
