@@ -1,0 +1,3 @@
+VD12 sublevel bounds, stationary velocities, spatial kernel and phase rotation passed
+VD12 cost difference and four faces passed
+VD12 Laguerre recurrence and oscillator action passed for 0 through 159

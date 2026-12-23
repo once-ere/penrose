@@ -1,0 +1,2 @@
+VD12 phase rotation residual 0 0, cost and stationary residuals 0
+VD12 oscillator and coordinate recurrences passed for 0 through 159
