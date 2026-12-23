@@ -1,0 +1,8 @@
+TRIPLET eigenvalues -3/4 once and 1/4 three times, conditional repulsion ratios 25/8 and 25/4
+COMPONENTS eight central kernel elements, two in the second identity component, two image components at each stage, both third variations zero
+SHELLMASS temporal then spatial contributions {{0.09942330474331325, 0.09942330474331325, 0., 0.14913495711496988}, {0.04647155566878711, 0.04647155566878711, 0., 0.06970733350318066}}
+THRESHOLD positive integrand for every real frequency of magnitude less than twice the gap
+BOUND Coulomb energy unit, dimensionless decay rates and fractional trial correction {2.3747152416172915*^-10, {1665.8534601451313, 2498.780190217697}, 8.630008919880956*^-6}
+SHELLMASS independent quadrature, temporal then spatial 0.09942330474331343 0.09942330474331343 0.0 0.14913495711497013 0.04647155566878725 0.04647155566878725 0.0 0.06970733350318087
+THRESHOLD minimum on 200 frequency samples 0.1473803378811822
+BOUND Coulomb energy unit, two dimensionless decay rates and correction 2.3747152416172915e-10 1665.8534601451345 2498.780190217701 8.630008919880907e-06
