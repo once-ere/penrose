@@ -1,0 +1,245 @@
+[
+  {
+    "key": "01-evidence",
+    "title": "Testing a reported count",
+    "x": "Count observed",
+    "y": "Difference",
+    "condition": "Reference count 104",
+    "samples": 13,
+    "frames": 120
+  },
+  {
+    "key": "02-events",
+    "title": "What can a light signal reach?",
+    "x": "Distance",
+    "y": "Interval squared",
+    "condition": "Elapsed time 5",
+    "samples": 141,
+    "frames": 120
+  },
+  {
+    "key": "03-quaternions",
+    "title": "A product in one quaternion plane",
+    "x": "Coefficient a",
+    "y": "Squared norm",
+    "condition": "Multiply a + 2i by 3 + 4i",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "04-octonions",
+    "title": "Changing the parentheses",
+    "x": "Coefficient c",
+    "y": "Difference along e7",
+    "condition": "First two coefficients 1",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "05-division",
+    "title": "A component of the inverse",
+    "x": "Real part",
+    "y": "Inverse real part",
+    "condition": "Imaginary coefficient 1",
+    "samples": 161,
+    "frames": 120
+  },
+  {
+    "key": "06-rotations",
+    "title": "A spinor returns after two turns",
+    "x": "Turns",
+    "y": "Real amplitude",
+    "condition": "Angle equals turns times two pi",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "07-boosts",
+    "title": "Changing the observer",
+    "x": "Relative speed",
+    "y": "Transformed time",
+    "condition": "Event at time 5 and position 3",
+    "samples": 161,
+    "frames": 120
+  },
+  {
+    "key": "08-spinors",
+    "title": "Two signs of the energy",
+    "x": "Energy",
+    "y": "Mass shell residual",
+    "condition": "Mass 3 and momentum 4",
+    "samples": 145,
+    "frames": 120
+  },
+  {
+    "key": "09-bosons",
+    "title": "The last state changes the trace",
+    "x": "Level",
+    "y": "Diagonal entry",
+    "condition": "Eight retained levels",
+    "samples": 8,
+    "frames": 120
+  },
+  {
+    "key": "10-dark-spinor",
+    "title": "Four occupations and one contact term",
+    "x": "Binary state as integer",
+    "y": "Energy shift",
+    "condition": "Scale and coupling 1",
+    "samples": 16,
+    "frames": 120
+  },
+  {
+    "key": "11-connection",
+    "title": "The sign in the connection law",
+    "x": "Derivative term",
+    "y": "Residual",
+    "condition": "Reversed sign",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "12-collapse",
+    "title": "A marginal sphere during contraction",
+    "x": "Sphere radius",
+    "y": "Outer expansion",
+    "condition": "Remaining time 1",
+    "samples": 161,
+    "frames": 120
+  },
+  {
+    "key": "13-twistors",
+    "title": "When do two incidence lines meet?",
+    "x": "Depth difference",
+    "y": "Incidence determinant",
+    "condition": "Time difference 1",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "14-curvature",
+    "title": "Tidal curvature near a mass",
+    "x": "Areal radius",
+    "y": "Curvature invariant",
+    "condition": "Mass parameter 1",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "15-trapping",
+    "title": "A change of sign at the horizon",
+    "x": "Areal radius",
+    "y": "Outgoing expansion",
+    "condition": "Mass parameter 1",
+    "samples": 161,
+    "frames": 120
+  },
+  {
+    "key": "16-focusing",
+    "title": "Light rays approach a focal point",
+    "x": "Affine parameter",
+    "y": "Expansion",
+    "condition": "Initial expansion -1",
+    "samples": 157,
+    "frames": 120
+  },
+  {
+    "key": "17-kasner",
+    "title": "One direction expands as time decreases",
+    "x": "Kasner parameter",
+    "y": "First exponent",
+    "condition": "One vacuum epoch",
+    "samples": 145,
+    "frames": 120
+  },
+  {
+    "key": "18-volume",
+    "title": "The homogeneous cell contracts",
+    "x": "Evolution parameter s",
+    "y": "Physical volume",
+    "condition": "Bianchi IX \u2022 IDA",
+    "samples": 801,
+    "frames": 120
+  },
+  {
+    "key": "19-gauge",
+    "title": "Six rotations of a dark spinor",
+    "x": "Group power",
+    "y": "Real part of phase",
+    "condition": "Weight pair (1,-1)",
+    "samples": 7,
+    "frames": 120
+  },
+  {
+    "key": "20-exchange",
+    "title": "Exchange weakens with distance",
+    "x": "Separation",
+    "y": "Static kernel",
+    "condition": "Mediator mass 1",
+    "samples": 151,
+    "frames": 120
+  },
+  {
+    "key": "21-link",
+    "title": "The allowed flux on one link",
+    "x": "Flux",
+    "y": "Gauss residual",
+    "condition": "Weight -1 and occupation 2",
+    "samples": 9,
+    "frames": 120
+  },
+  {
+    "key": "22-minimum",
+    "title": "A section through the two minima",
+    "x": "Signed first amplitude",
+    "y": "Potential density",
+    "condition": "Second amplitude 1",
+    "samples": 181,
+    "frames": 120
+  },
+  {
+    "key": "23-selection",
+    "title": "Does the second field lower the energy?",
+    "x": "Mixed coupling",
+    "y": "Boundary slope",
+    "condition": "Active squared radius and drive 1",
+    "samples": 121,
+    "frames": 120
+  },
+  {
+    "key": "24-dynamics",
+    "title": "Damping removes mechanical energy",
+    "x": "Time",
+    "y": "Energy density",
+    "condition": "Damped solution \u2022 IDA",
+    "samples": 601,
+    "frames": 120
+  },
+  {
+    "key": "25-quantum",
+    "title": "A limit on radial fluctuations",
+    "x": "Volume",
+    "y": "Upper bound",
+    "condition": "Coupled uniform model",
+    "samples": 127,
+    "frames": 120
+  },
+  {
+    "key": "26-spectrum",
+    "title": "Where is the squared radius concentrated?",
+    "x": "Squared radius",
+    "y": "Probability density",
+    "condition": "Volume 64 \u2022 fixed connections",
+    "samples": 160,
+    "frames": 120
+  },
+  {
+    "key": "27-audit",
+    "title": "Energy balance is one accuracy test",
+    "x": "Time",
+    "y": "Balance error times 10^12",
+    "condition": "Damped solution \u2022 IDA",
+    "samples": 1921,
+    "frames": 120
+  }
+]
