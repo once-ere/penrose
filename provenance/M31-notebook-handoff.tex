@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.82in,bottom=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{sea}{HTML}{076968}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Notebook provenance\hfill 01\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Jupyter kernel verification and handoff\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Stage boundary\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Activity history, 23 December 2026, coordinated universal time. Rule A5 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The notebook request began at 01:44:19. The source download and kernel tests ended before 01:49:20. The complete request requires more than 360 seconds. This stage stopped after the three kernel tests. No kernel command was still running. The remaining stages create and verify the lessons, original videos, instructions, and platform editions.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Purpose of the calculation\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / Notebook test N01 at 84e7b2e\par}\nobreak\vspace{3pt}
+The application posim executes rustSolveIt statements in a Rust process. Each of three independent Jupyter sessions ran a comment cell and a user-defined function returning the product of its argument with itself. The test required 9 for input 3 and 16 for input 4. All three passed on Apple Silicon using distinct source trees. This test concerns the notebook interface. It establishes no result about native Windows or Ubuntu execution.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Source identity\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / GitHub source downloads and local Git history, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The two addresses containing rustSolvelt returned repository errors. Matching names with a capital I in rustSolveIt resolved under once-ere. The checked revisions were f656982 for macOS, c5eb83d for Linux and 266393f for Windows 11. All three source repositories were downloaded separately. Their build directories stay outside the published files.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Commands and reason for retaining them\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Local execution record. A saved copy of the test program is included. NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+for d in macos ubuntu windows; do
+  gtimeout 75 python notebooks/lab.py "$d" --check
+done
+gtimeout 65 python build/test-platform.py > build/kernel.txt 2>build/kernel.log
+# Reproduce the last test using the published source
+python notebooks/author/test_platform.py
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Review record\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Independent terminology review, activity history, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The independent reviewer /root/notebook\_language distinguished a notebook cell from a section, which may contain several cells. Compare its creation event and reply in the activity history.\par
+\end{document}
