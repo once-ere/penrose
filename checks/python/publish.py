@@ -130,6 +130,15 @@ def gate():
         verify_gauge()
     if sys.argv[1:] != ["--regenerate-vacuum"]:
         verify_vacuum()
+    if "M31-Windows-provenance" in ledger:
+        # A compatibility result must remain labelled by its actual host.
+        course=root/"notebooks"
+        records11=(course/"results/windows-compatibility.txt").read_text().splitlines()
+        names=sorted(f.name for f in (course/"windows").glob("*.ipynb"))
+        values=[line.split() for line in records11 if ".ipynb" in line]
+        require(len(names)==27 and [v[0] for v in values]==names,"Windows edition coverage")
+        require(sum(int(v[1]) for v in values)==242 and "No native Windows run" in records11[-1],
+                "Windows edition evidence scope")
     if "M31-continuum" in ledger:
         # Bind the publication to the exact evidence of the five evaluators.
         source=root/"physics/continuum"

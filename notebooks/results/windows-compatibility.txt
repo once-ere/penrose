@@ -1,0 +1,40 @@
+W01  Native Windows 11 test refused macOS before preparing the kernel
+W02  Empty, extra, nonfinite and altered results rejected
+W03  Windows source tree on macOS. This is a compatibility test only.
+Batch 1
+01-evidence.ipynb  5 verified values
+02-events.ipynb  6 verified values
+03-quaternions.ipynb  21 verified values
+Batch 2
+04-octonions.ipynb  25 verified values
+05-division.ipynb  14 verified values
+06-rotations.ipynb  22 verified values
+Batch 3
+07-boosts.ipynb  17 verified values
+08-spinors.ipynb  25 verified values
+09-bosons.ipynb  14 verified values
+Batch 4
+10-dark-spinor.ipynb  5 verified values
+11-connection.ipynb  5 verified values
+12-collapse.ipynb  5 verified values
+Batch 5
+13-twistors.ipynb  5 verified values
+14-curvature.ipynb  5 verified values
+15-trapping.ipynb  5 verified values
+Batch 6
+16-focusing.ipynb  5 verified values
+17-kasner.ipynb  5 verified values
+18-volume.ipynb  5 verified values
+Batch 7
+19-gauge.ipynb  6 verified values
+20-exchange.ipynb  5 verified values
+21-link.ipynb  5 verified values
+Batch 8
+22-minimum.ipynb  6 verified values
+23-selection.ipynb  5 verified values
+24-dynamics.ipynb  6 verified values
+Batch 9
+25-quantum.ipynb  5 verified values
+26-spectrum.ipynb  5 verified values
+27-audit.ipynb  5 verified values
+W03  macOS compatibility test complete. 27 notebooks, 242 results. No native Windows run.
