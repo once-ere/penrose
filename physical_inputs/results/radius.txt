@@ -1,0 +1,6 @@
+RADIUS Central potential and maximum residual bound -0.918579774 2.910582262717625e-45
+RADIUS Central potential and maximum residual bound -0.91857977 1.3271346105232302e-45
+RADIUS Product strictly between 9.9457 and 9.9460 for the normalized decaying solution.
+RADIUS Independent rational substitution verified the residual, central bounds, crossing signs, tail inequality and endpoints.
+RADIUS Rejected a displaced mass value.
+RADIUS Maximum difference at the five evaluation points 1.9095836023552692e-14
