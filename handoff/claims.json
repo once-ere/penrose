@@ -1,463 +1,529 @@
 {
   "inputs": {
-    "handoff/tests.txt": "7dc74b1f171805b1c66f7142e11af323b7aa67579ebe4c9ccb522c0a47c33701",
-    "handoff/penrose-windows11.zip": "2db5477af8736b25f133214cba96d859252f101542592eed69e743b7b9b8cec9",
+    "handoff/tests.txt": "7275861160cd650f1b3e49a47872ca43c8733328b6ce841f7a70d1c994504a5f",
+    "handoff/penrose-windows11.zip": "6ebc090169936afc456b26c2b941be010cce568992b853e0cf7444dba79aa5dd",
+    "handoff/package.py": "c4bde21c0cdc2e17e11b2e5b584142d5056ffe06f7eee92b654c97dcac12b484",
+    "handoff/guide.py": "57936324e1165658f19c8e8ade99319dcf909fd8e52c2d21066033c8206a8d94",
+    "handoff/verify_copy.py": "a3aa606cdcb3ce78e04eedc7c1e39fa4de1a1cc7b13a9a5341082eaab394252b",
+    "handoff/Run-Windows.cmd": "edf7210d0efa55f31d0d6bd2c9f19dd83f329ef1034e6be3f472aa3a800ad891",
+    "handoff/Run-Extracted.cmd": "02d79306f810b7bf75a208fb9659bdb9df086331b1350298d50e8edfdab822cc",
+    "handoff/publish_reports.py": "32bf43368571fb5083c3c6e1ca8852a9931e23eec847314f72508a54f5f59f11",
+    "notebooks/author/windows_control.py": "6fb046b20b06bd352f6064ff8ef171ba938795bbf91e2d28b5da3e24c5d098b0",
+    "notebooks/author/finite.py": "79626caf1e4136386395978a7835038513fbf9c64a953033ddd41defb37bc20a",
     "notebooks/results/windows-compatibility.txt": "604eb65bf441c8aee4b021af63e20084978c6f4adc0ecaed0473f9b22f69d38a",
-    "notebooks/transfer.py": "0e637ffc9e2512871de5916942fa3845006481235837ea84e545ce9d99084627",
-    "notebooks/windows11.py": "c37220dcbbf3dddd90f1044aa3bfc4ef0871a0e782f86d5e11b4fa2690bba456",
-    "notebooks/review_windows.py": "ea4a365c9db81c561c3159275a8a1dcfd9511a6b64f03194e075616a936eedc9"
+    "notebooks/transfer.py": "08de7ac68f9bddba20639fdaa5daf087c09430d5b3a8bfcf0f79d68ebc3d579b",
+    "notebooks/windows11.py": "d8874bc103042c0135c216629aa783c686037a29f3f7996ba9315fc74f412559",
+    "notebooks/review_windows.py": "58fd2797c345d1ce68f229c296709128d9a38cb2d6f36f60d036a264d253962f"
   },
   "reports": {
     "handoff/Windows-11": {
       "paragraphs": [
         {
-          "text": "---\ntitle: \"Run all 27 Penrose notebooks on Windows 11\"\nauthor: \"Local handoff for the Windows x64 edition\"\n---",
+          "text": "---\ntitle: \"Run and verify all 27 notebooks on Windows 11\"\nauthor: \"Penrose project   /   Local execution on the owner’s computer\"\n---",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "# What you will run",
+          "text": "# What to copy",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "This procedure uses your Windows computer directly. You do not need a GitHub Actions runner, remote access, a GitHub token or a Mac environment. Copy the archive penrose-windows11.zip from the handoff folder. It contains the 27 Windows notebooks, reference values, local figures, movies, fonts and verification programs. The installer downloads the Python packages and the fixed Rust source revision. Use an Internet connection and a trusted local folder.",
+          "text": "Use the two files Run-Windows.cmd and penrose-windows11.zip together in handoff. You can copy the whole project. You do not have to register a GitHub Actions runner or share credentials. Choose either the student or the research procedure. Both include installation, execution and recovery.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**W10 at 8a9f1e4.** Two programs read the same reference data and agreed on all 242 expected values. Native Windows execution is NOT COMPUTED until the workstation completes the procedure.",
+          "text": "**W10 at f4e6980.** The release contains 27 Windows notebooks. The opening comments give the complete procedure twice, for students and for researchers. The remaining notebook data agree with Git revision 63749df. Two programs agreed on the 242 targets, comprising 138 examples and 104 counts of comparisons passed in finite checks.",
           "status": "computed",
           "check": "W10",
-          "commit": "8a9f1e4",
-          "reference": "handoff/tests.txt lines 1-5, handoff/package.py check and notebooks/review_windows.py expected"
+          "commit": "f4e6980",
+          "reference": "handoff/tests.txt lines 1-7,10. handoff/package.py package and check, handoff/verify_copy.py test_release, notebooks/author/finite.py program. ZIP and manifest SHA-256 in handoff/Run-Windows.cmd lines 6 and 7."
         },
         {
-          "text": "## Choose a procedure",
+          "text": "**W03 at f4e6980.** The Windows edition ran on macOS with all 242 results verified. Native Windows execution remains NOT COMPUTED here. Only the run on your PC can provide that evidence.",
+          "status": "computed",
+          "check": "W03",
+          "commit": "f4e6980",
+          "reference": "notebooks/results/windows-compatibility.txt lines 1-40 and notebooks/author/windows_control.py main. Compared with the freshly extracted handoff archive on macOS."
+        },
+        {
+          "text": "## Check the copy before execution",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "The student procedure and the research procedure are complete alternatives. Each includes the installation steps, the execution commands, the test for success and recovery from failure. You can run all nine groups automatically or enter one command per group. The verification procedure is designed to use temporary notebook copies.",
+          "text": "In File Explorer open the copied handoff folder. Enter powershell in the address bar. Check both files after copying. Compare both 64-digit results with the second box in the same order, first the launcher and then the ZIP. Uppercase and lowercase letters are equivalent. Stop if either command fails or either result differs. The SHA-256 digest identifies the archive bytes. Obtain the launcher and ZIP from a trusted project copy. Matching a digest alone cannot authenticate their origin.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "## Before starting",
+          "text": "```powershell\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\Run-Windows.cmd).Hash.ToLowerInvariant()\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\penrose-windows11.zip).Hash.ToLowerInvariant()\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "```text\nedf7210d0efa55f31d0d6bd2c9f19dd83f329ef1034e6be3f472aa3a800ad891\n6ebc090169936afc456b26c2b941be010cce568992b853e0cf7444dba79aa5dd\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "**W12 at f4e6980.** PowerShell on macOS checked extraction into a directory with spaces, reuse and refusal of three damaged or mismatched inputs. The Windows command interpreter and the native Windows installation procedure were unavailable for testing here.",
+          "status": "computed",
+          "check": "W12",
+          "commit": "f4e6980",
+          "reference": "handoff/tests.txt line 8 and handoff/verify_copy.py powershell. PowerShell on macOS, no native command interpreter test."
+        },
+        {
+          "text": "# Student 1. Install the programs",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "Use an x64 Windows 11 PC with a processor that supports fused multiply-add. The check command tests this requirement. Use native Windows PowerShell. ARM emulation, Windows Subsystem for Linux, Windows Server and macOS are outside the supported configuration. Install software only on a computer where you have permission.",
+          "text": "Your computer will do the calculations. A notebook contains cells. Each cell holds text or a small program. JupyterLab displays them in a browser. A kernel is the program that evaluates each code cell. Here the posim kernel sends expressions to the posim executable, a Rust program built from rustSolveIt. You can run every test without using the browser. A GitHub Actions runner would receive jobs from GitHub. This procedure starts the work locally.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "Keep the original ZIP file. Windows Explorer can display a ZIP like a folder. Verify the archive digest before extracting it. Run the launcher only in the extracted folder. Keep the folder name short. Do not copy a Mac virtual environment, a Mac build folder, Git credentials or private project notes.",
+          "text": "1. Press Windows + I. In System, About, check for Windows 11 and an x64-based processor. Use a local disk and Internet access. The program checks whether the processor supports the required fused multiply-add operation. Use native Windows PowerShell. Do not use Linux, an ARM processor or a server edition.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "## What to bring back",
-          "status": "assumed",
-          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
-        },
-        {
-          "text": "After success, copy build\\Windows-evidence.zip to the Mac. It holds numerical results, the software versions, Windows build, input and executable digests and preparation time. Review the contents before sharing them. Keep this archive private until you decide to share it.",
+          "text": "2. At https://visualstudio.microsoft.com/downloads/ select Tools for Visual Studio and download Build Tools for Visual Studio. Run the installer, select Desktop development with C++, include the current x64 Microsoft C++ tools and Windows SDK (Software Development Kit), then Install. Restart if prompted. These tools link the compiled program. Omit components already installed.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "# Student procedure 1. Prepare Windows",
-          "status": "assumed",
-          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
-        },
-        {
-          "text": "A notebook is a document with text and instructions that a program runs. Rust builds the program called posim. Jupyter starts a new copy of that program for every notebook. The verification program compares its answers with the expected answers.",
+          "text": "3. Open Start, type Windows PowerShell and open it. Enter each command on its own line. Press Enter and wait for the prompt each time. Git downloads the Rust source. The program uv installs Python and the notebook software. Accept the installer terms if you agree. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**1. Check the computer.** Open Start, Settings, System, About. Under Windows specifications check Windows 11. Under System type check for an x64-based processor and a 64-bit operating system. Keep an Internet connection. Use an account authorized to install development tools.",
+          "text": "```powershell\nwinget install --id Git.Git -e --source winget\nwinget install --id astral-sh.uv -e --source winget\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**2. Install the linker.** Visit https://visualstudio.microsoft.com/downloads/ and choose Build Tools for Visual Studio under Tools for Visual Studio. Run the installer. Select Desktop development with C++, the x64/x86 Microsoft C++ build tools and a Windows SDK. Choose Install. For an existing installation use Modify. Restart if requested.",
+          "text": "4. At https://rust-lang.org/tools/install/ download the x64 Windows rustup-init.exe, run it and choose the default installation. If rustup is already installed, keep it. Close PowerShell. Open a new Windows PowerShell and run these commands. Require version output and the host x86_64-pc-windows-msvc.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
-        },
-        {
-          "text": "**3. Install Git and uv.** Open Start, type PowerShell and open Windows PowerShell. Enter each command and press Enter. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell. Skip a package already installed and working.",
-          "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
-        },
-        {
-          "text": "```powershell\nwinget install --id Git.Git -e --source winget\nwinget install --id astral-sh.uv -e\n```",
-          "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
-        },
-        {
-          "text": "**4. Install Rust.** Visit https://rust-lang.org/tools/install/ and select the x64 rustup-init.exe installer. Run it and accept the standard installation. If rustup already works you can omit this installer. Close all terminal windows. Open a new Windows PowerShell and run these lines one at a time. A missing command means the installation needs attention before continuing.",
-          "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
           "text": "```powershell\ngit --version\nuv --version\nrustup toolchain install stable-x86_64-pc-windows-msvc\nrustup run stable-x86_64-pc-windows-msvc rustc -vV\nrustup run stable-x86_64-pc-windows-msvc cargo --version\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**5. Copy and check the archive.** Copy handoff\\penrose-windows11.zip from the project to Downloads on the PC. Give it the exact filename shown. Open PowerShell. If your Downloads folder is elsewhere, use its actual location in each command. Run the first two lines. Compare the output with the 64 characters on the last line, ignoring letter case. Stop and recopy if they differ.",
-          "status": "cited",
-          "reference": "8a9f1e4, handoff/tests.txt line 7 and ledger inputs entry handoff/penrose-windows11.zip."
-        },
-        {
-          "text": "```powershell\nSet-Location \"$HOME\\Downloads\"\n(Get-FileHash -Algorithm SHA256 .\\penrose-windows11.zip).Hash\n  # 2db5477af8736b25f133214cba96d859252f101542592eed69e743b7b9b8cec9\n```",
-          "status": "cited",
-          "reference": "8a9f1e4, handoff/tests.txt line 7 and ledger inputs entry handoff/penrose-windows11.zip."
-        },
-        {
-          "text": "# Student procedure 2. Execute and verify",
+          "text": "# Student 2. Copy and execute",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "**6. Extract the archive.** In Windows PowerShell use an unused folder. If M31 already exists, replace M31 with M31new in every folder command. Use a local path. Stop if extraction fails. The extracted folder should contain Run-Windows.cmd.",
+          "text": "5. Before copying, record both SHA-256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\Downloads\"\nExpand-Archive -LiteralPath .\\penrose-windows11.zip -DestinationPath \"$HOME\\M31\"\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd check\n$LASTEXITCODE\n```",
+          "text": "```bash\ncd /Users/nsh/Developer/github/penrose &&\nshasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "Wait for the Windows and input checks to pass and the number 0. A nonzero exit code means failure. The first run installs Python 3.12 and the pinned Jupyter packages in build\\m31-env. This step checks the Windows build, x64 processor, Rust configuration and transfer contents. It does not run the notebooks.",
+          "text": "Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run-Windows.cmd and penrose-windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**7. Run automatically.** In a new PowerShell window or the one already open, use the following commands. Leave the window open. The first preparation downloads rustSolveIt and builds posim. Expect nine groups of three notebooks. The computer runs the cells in order. There is no need to click them yourself.",
+          "text": "```powershell\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\Run-Windows.cmd).Hash.ToLowerInvariant()\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\penrose-windows11.zip).Hash.ToLowerInvariant()\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\nTest-Path .\\build\\Windows-evidence.zip\n```",
+          "text": "Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**8. Confirm success.** Require a final PASS line naming Windows-evidence.zip, exit code 0 and True. The first PASS line about 27 notebooks and 242 results precedes a second reading of the results. Wait for the final archive. An old archive alone proves nothing about a later command.",
+          "text": "```powershell\n.\\Run-Windows.cmd check\n$LASTEXITCODE\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**9. Save the evidence.** Open File Explorer. Enter the following command in PowerShell to display the result folder. Copy Windows-evidence.zip to removable storage or your chosen transfer location. Preserve the entire extracted directory until the evidence has been reviewed.",
+          "text": "6. After each launcher command, enter $LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31-Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nexplorer.exe \"$HOME\\M31\\build\"\n```",
+          "text": "7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "For a separate verification from the extracted directory, run the commands below. They should report consistent evidence for 27 notebooks and 242 values. Keep the original ZIP and evidence together. The evidence describes a local run. Its contents do not authenticate a remote sender.",
+          "text": "```powershell\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\build\\m31-env\\Scripts\\python.exe notebooks\\review_windows.py build\\Windows-evidence.zip\n$LASTEXITCODE\n```",
+          "text": "For manual execution of a new session, run one line at a time. Check $LASTEXITCODE after each line. Use prepare only to start a new session. It moves earlier records aside. The program downloads the specified rustSolveIt source and compiles it before the kernel test.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "# Student procedure 3. Individual stages and recovery",
+          "text": "```powershell\n.\\Run-Windows.cmd prepare\n.\\Run-Windows.cmd 1\n.\\Run-Windows.cmd 2\n.\\Run-Windows.cmd 3\n.\\Run-Windows.cmd 4\n.\\Run-Windows.cmd 5\n.\\Run-Windows.cmd 6\n.\\Run-Windows.cmd 7\n.\\Run-Windows.cmd 8\n.\\Run-Windows.cmd 9\n.\\Run-Windows.cmd collect\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "Each numbered command runs three notebooks. Group 1 runs files 01 through 03. Group 9 runs files 25 through 27. The program saves each completed group. A number printed in an old notebook is insufficient evidence. The computer has to produce the number again.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "# Student 3. Verify and preserve the results",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "**Manual execution.** After installing the tools and extracting the ZIP into an unused M31 directory, open Windows PowerShell. Enter one line at a time. Each launcher command includes an exit code test. If you see an error, stop and keep the message. Use the numbered commands in place of an automatic run. Use prepare only to start a new session. It moves an existing session into a separate folder.",
+          "text": "8. Require “PASS. Preserve” followed by a path and exit code 0 from resume or collect. Check the archive again and locate it. Require “Consistent Windows evidence for 27 notebooks and 242 values.” and exit code 0. Copy Windows-evidence.zip to a separate folder or the Mac. Keep it private. It contains numerical results, times, system and compiler information and file identifiers.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd check; if ($LASTEXITCODE -ne 0) { throw \"Stage check failed\" }\n.\\Run-Windows.cmd prepare; if ($LASTEXITCODE -ne 0) { throw \"Stage prepare failed\" }\n.\\Run-Windows.cmd 1; if ($LASTEXITCODE -ne 0) { throw \"Stage 1 failed\" }\n.\\Run-Windows.cmd 2; if ($LASTEXITCODE -ne 0) { throw \"Stage 2 failed\" }\n.\\Run-Windows.cmd 3; if ($LASTEXITCODE -ne 0) { throw \"Stage 3 failed\" }\n.\\Run-Windows.cmd 4; if ($LASTEXITCODE -ne 0) { throw \"Stage 4 failed\" }\n.\\Run-Windows.cmd 5; if ($LASTEXITCODE -ne 0) { throw \"Stage 5 failed\" }\n.\\Run-Windows.cmd 6; if ($LASTEXITCODE -ne 0) { throw \"Stage 6 failed\" }\n.\\Run-Windows.cmd 7; if ($LASTEXITCODE -ne 0) { throw \"Stage 7 failed\" }\n.\\Run-Windows.cmd 8; if ($LASTEXITCODE -ne 0) { throw \"Stage 8 failed\" }\n.\\Run-Windows.cmd 9; if ($LASTEXITCODE -ne 0) { throw \"Stage 9 failed\" }\n.\\Run-Windows.cmd collect; if ($LASTEXITCODE -ne 0) { throw \"Stage collect failed\" }\n$LASTEXITCODE\nTest-Path .\\build\\Windows-evidence.zip\n```",
+          "text": "```powershell\n.\\Run-Windows.cmd review\n$LASTEXITCODE\nGet-Item -LiteralPath \"$HOME\\M31-Windows11\\build\\Windows-evidence.zip\"\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**Interrupted run.** Keep the same computer and extracted folder. Close any old instance of the launcher before continuing. Run these lines. The program skips recorded groups. Collection rechecks their membership, session, file digests and values. The controller starts a separate Python process for each preparation check, each group of three notebooks and final collection. It waits up to 270 seconds for each process. Initial installation, downloading and the first Rust compilation occur outside these limits. An incomplete group has no successful status.",
+          "text": "9. After an interruption, reopen the copied handoff folder in File Explorer. Type powershell in its address bar and press Enter. Save the first error. Check the Internet connection and free space. The status command lists records without checking the results. Resume runs missing groups and repeats collection. Require a new success message and check the archive.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\nTest-Path .\\build\\Windows-evidence.zip\n```",
+          "text": "```powershell\n.\\Run-Windows.cmd status\n$LASTEXITCODE\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n.\\Run-Windows.cmd review\n$LASTEXITCODE\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**Failure.** Keep the command, the first error, the last lines of output and any numbered records. A linker error calls for the x64 C++ tools and Windows SDK. For download errors check Internet access and retry resume. For a changed notebook, corrupted record, changed compiler or mixed sessions, keep the old folder and extract the original ZIP into a new folder. Repeat the check and resume there. If the processor check fails, use a compatible Windows PC. Never edit an answer or a digest to obtain a pass.",
+          "text": "10. A separate process prepares the kernel, runs one group or collects the results. Each such process has 270 seconds. If it times out, close other applications and retry resume. If the compiler, release, files or records changed, close JupyterLab, preserve the entire M31-Windows11 folder under a new name and start a fresh check and resume. For a missing linker, repair the C++ workload. For an unsupported processor use a compatible PC. Keep the first error if the problem persists. Never report a failed run as successful.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**Optional viewing.** After collecting evidence, launch JupyterLab from the extracted folder. Select posim if prompted. Use Shift+Enter to run a cell. Make a separate copy before editing. Stop JupyterLab with Ctrl+C in PowerShell and confirm shutdown. Keep the displayed access token private.",
+          "text": "11. Optional interactive work after verification uses practice copies. Run this command, keep PowerShell open and use the local browser address printed there. Keep its access token private.",
           "status": "cited",
-          "reference": "63749df notebooks/lab.py main, prepare and test_bridge."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\build\\m31-env\\Scripts\\python.exe notebooks\\lab.py windows 01-evidence.ipynb\n```",
+          "text": "```powershell\n.\\Run-Windows.cmd open\n```",
           "status": "cited",
-          "reference": "63749df notebooks/lab.py main, prepare and test_bridge."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "# Research procedure 1. Prepare Windows",
+          "text": "Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "# Researcher 1. Install the programs",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "The release uses a native x86-64 Microsoft Rust target with fused multiply-add, a private Python 3.12 environment and a posim kernel. The controller launches one kernel per notebook, discards saved output and compares finite numerical values to two sets of targets.",
+          "text": "Run the Windows edition locally on the workstation. The controller starts a separate Jupyter kernel for each of 27 temporary notebook copies and evaluates the cells in order. The posim kernel sends expressions to the posim executable built from the rustSolveIt Rust source. No GitHub Actions runner, personal access token, remote login or background service is required.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**1. Check the computer.** Open Start, Settings, System, About. Under Windows specifications check Windows 11. Under System type check for an x64-based processor and a 64-bit operating system. Keep an Internet connection. Use an account authorized to install development tools.",
+          "text": "1. Press Windows + I. In System, About, check for Windows 11 and an x64-based processor. Use a local disk and Internet access. The program checks whether the processor supports the required fused multiply-add operation. Use native Windows PowerShell. Do not use Linux, an ARM processor or a server edition.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**2. Install the linker.** Visit https://visualstudio.microsoft.com/downloads/ and choose Build Tools for Visual Studio under Tools for Visual Studio. Run the installer. Select Desktop development with C++, the x64/x86 Microsoft C++ build tools and a Windows SDK. Choose Install. For an existing installation use Modify. Restart if requested.",
+          "text": "2. At https://visualstudio.microsoft.com/downloads/ select Tools for Visual Studio and download Build Tools for Visual Studio. Run the installer, select Desktop development with C++, include the current x64 Microsoft C++ tools and Windows SDK (Software Development Kit), then Install. Restart if prompted. These tools link the compiled program. Omit components already installed.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**3. Install Git and uv.** Open Start, type PowerShell and open Windows PowerShell. Enter each command and press Enter. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell. Skip a package already installed and working.",
+          "text": "3. Open Start, type Windows PowerShell and open it. Enter each command on its own line. Press Enter and wait for the prompt each time. Git downloads the Rust source. The program uv installs Python and the notebook software. Accept the installer terms if you agree. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nwinget install --id Git.Git -e --source winget\nwinget install --id astral-sh.uv -e\n```",
+          "text": "```powershell\nwinget install --id Git.Git -e --source winget\nwinget install --id astral-sh.uv -e --source winget\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**4. Install Rust.** Visit https://rust-lang.org/tools/install/ and select the x64 rustup-init.exe installer. Run it and accept the standard installation. If rustup already works you can omit this installer. Close all terminal windows. Open a new Windows PowerShell and run these lines one at a time. A missing command means the installation needs attention before continuing.",
+          "text": "4. At https://rust-lang.org/tools/install/ download the x64 Windows rustup-init.exe, run it and choose the default installation. If rustup is already installed, keep it. Close PowerShell. Open a new Windows PowerShell and run these commands. Require version output and the host x86_64-pc-windows-msvc.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
           "text": "```powershell\ngit --version\nuv --version\nrustup toolchain install stable-x86_64-pc-windows-msvc\nrustup run stable-x86_64-pc-windows-msvc rustc -vV\nrustup run stable-x86_64-pc-windows-msvc cargo --version\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**5. Copy and check the archive.** Copy handoff\\penrose-windows11.zip from the project to Downloads on the PC. Give it the exact filename shown. Open PowerShell. If your Downloads folder is elsewhere, use its actual location in each command. Run the first two lines. Compare the output with the 64 characters on the last line, ignoring letter case. Stop and recopy if they differ.",
-          "status": "cited",
-          "reference": "8a9f1e4, handoff/tests.txt line 7 and ledger inputs entry handoff/penrose-windows11.zip."
-        },
-        {
-          "text": "```powershell\nSet-Location \"$HOME\\Downloads\"\n(Get-FileHash -Algorithm SHA256 .\\penrose-windows11.zip).Hash\n  # 2db5477af8736b25f133214cba96d859252f101542592eed69e743b7b9b8cec9\n```",
-          "status": "cited",
-          "reference": "8a9f1e4, handoff/tests.txt line 7 and ledger inputs entry handoff/penrose-windows11.zip."
-        },
-        {
-          "text": "# Research procedure 2. Execute and verify",
+          "text": "# Researcher 2. Copy and execute",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "**6. Extract the archive.** In Windows PowerShell use an unused folder. If M31 already exists, replace M31 with M31new in every folder command. Use a local path. Stop if extraction fails. The extracted folder should contain Run-Windows.cmd.",
+          "text": "5. Before copying, record both SHA-256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\Downloads\"\nExpand-Archive -LiteralPath .\\penrose-windows11.zip -DestinationPath \"$HOME\\M31\"\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd check\n$LASTEXITCODE\n```",
+          "text": "```bash\ncd /Users/nsh/Developer/github/penrose &&\nshasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "Wait for the Windows and input checks to pass and the number 0. A nonzero exit code means failure. The first run installs Python 3.12 and the pinned Jupyter packages in build\\m31-env. This step checks the Windows build, x64 processor, Rust configuration and transfer contents. It does not run the notebooks.",
+          "text": "Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run-Windows.cmd and penrose-windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**7. Run automatically.** In a new PowerShell window or the one already open, use the following commands. Leave the window open. The first preparation downloads rustSolveIt and builds posim. Expect nine groups of three notebooks. Each group runs in a separate worker process. Only successful groups produce a numbered result record.",
+          "text": "```powershell\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\Run-Windows.cmd).Hash.ToLowerInvariant()\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\penrose-windows11.zip).Hash.ToLowerInvariant()\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\nTest-Path .\\build\\Windows-evidence.zip\n```",
+          "text": "Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**8. Confirm success.** Require a final PASS line naming Windows-evidence.zip, exit code 0 and True. The first PASS line about 27 notebooks and 242 results precedes a second reading of the results. Wait for the final archive. An old archive alone proves nothing about a later command.",
+          "text": "```powershell\n.\\Run-Windows.cmd check\n$LASTEXITCODE\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**9. Save the evidence.** Open File Explorer. Enter the following command in PowerShell to display the result folder. Copy Windows-evidence.zip to removable storage or your chosen transfer location. Preserve the entire extracted directory until the evidence has been reviewed.",
+          "text": "6. After each launcher command, enter $LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31-Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nexplorer.exe \"$HOME\\M31\\build\"\n```",
+          "text": "7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "For a separate verification from the extracted directory, run the commands below. They should report consistent evidence for 27 notebooks and 242 values. Keep the original ZIP and evidence together. The evidence describes a local run. Its contents do not authenticate a remote sender.",
+          "text": "```powershell\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\build\\m31-env\\Scripts\\python.exe notebooks\\review_windows.py build\\Windows-evidence.zip\n$LASTEXITCODE\n```",
+          "text": "For manual execution of a new session, run one line at a time. Check $LASTEXITCODE after each line. Use prepare only to start a new session. It moves earlier records aside. The program downloads the specified rustSolveIt source and compiles it before the kernel test.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "# Research procedure 3. Individual stages and recovery",
+          "text": "```powershell\n.\\Run-Windows.cmd prepare\n.\\Run-Windows.cmd 1\n.\\Run-Windows.cmd 2\n.\\Run-Windows.cmd 3\n.\\Run-Windows.cmd 4\n.\\Run-Windows.cmd 5\n.\\Run-Windows.cmd 6\n.\\Run-Windows.cmd 7\n.\\Run-Windows.cmd 8\n.\\Run-Windows.cmd 9\n.\\Run-Windows.cmd collect\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "Group number n selects positions 3n minus 2 through 3n inclusive in filename order. The program clears stored outputs. It compares the computed values with the examples and the expected counts of comparisons in the finite checks. A second program checks the notebook metadata, the complete group records and the assembled archive.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "# Researcher 3. Verify and preserve the results",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "**Manual execution.** After installing the tools and extracting the ZIP into an unused M31 directory, open Windows PowerShell. Enter one line at a time. Each launcher command includes an exit code test. If you see an error, stop and keep the message. Use the numbered commands in place of an automatic run. Use prepare only to start a new session. It moves an existing session into a separate folder.",
+          "text": "8. Require “PASS. Preserve” followed by a path and exit code 0 from resume or collect. Check the archive again and locate it. Require “Consistent Windows evidence for 27 notebooks and 242 values.” and exit code 0. Copy Windows-evidence.zip to a separate folder or the Mac. Keep it private. It contains numerical results, times, system and compiler information and file identifiers.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd check; if ($LASTEXITCODE -ne 0) { throw \"Stage check failed\" }\n.\\Run-Windows.cmd prepare; if ($LASTEXITCODE -ne 0) { throw \"Stage prepare failed\" }\n.\\Run-Windows.cmd 1; if ($LASTEXITCODE -ne 0) { throw \"Stage 1 failed\" }\n.\\Run-Windows.cmd 2; if ($LASTEXITCODE -ne 0) { throw \"Stage 2 failed\" }\n.\\Run-Windows.cmd 3; if ($LASTEXITCODE -ne 0) { throw \"Stage 3 failed\" }\n.\\Run-Windows.cmd 4; if ($LASTEXITCODE -ne 0) { throw \"Stage 4 failed\" }\n.\\Run-Windows.cmd 5; if ($LASTEXITCODE -ne 0) { throw \"Stage 5 failed\" }\n.\\Run-Windows.cmd 6; if ($LASTEXITCODE -ne 0) { throw \"Stage 6 failed\" }\n.\\Run-Windows.cmd 7; if ($LASTEXITCODE -ne 0) { throw \"Stage 7 failed\" }\n.\\Run-Windows.cmd 8; if ($LASTEXITCODE -ne 0) { throw \"Stage 8 failed\" }\n.\\Run-Windows.cmd 9; if ($LASTEXITCODE -ne 0) { throw \"Stage 9 failed\" }\n.\\Run-Windows.cmd collect; if ($LASTEXITCODE -ne 0) { throw \"Stage collect failed\" }\n$LASTEXITCODE\nTest-Path .\\build\\Windows-evidence.zip\n```",
+          "text": "```powershell\n.\\Run-Windows.cmd review\n$LASTEXITCODE\nGet-Item -LiteralPath \"$HOME\\M31-Windows11\\build\\Windows-evidence.zip\"\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**Interrupted run.** Keep the same computer and extracted folder. Close any old instance of the launcher before continuing. Run these lines. The program skips recorded groups. Collection rechecks their membership, session, file digests and values. The controller starts a separate Python process for each preparation check, each group of three notebooks and final collection. It waits up to 270 seconds for each process. Initial installation, downloading and the first Rust compilation occur outside these limits. An incomplete group has no successful status.",
+          "text": "9. After an interruption, reopen the copied handoff folder in File Explorer. Type powershell in its address bar and press Enter. Save the first error. Check the Internet connection and free space. The status command lists records without checking the results. Resume runs missing groups and repeats collection. Require a new success message and check the archive.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\nTest-Path .\\build\\Windows-evidence.zip\n```",
+          "text": "```powershell\n.\\Run-Windows.cmd status\n$LASTEXITCODE\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n.\\Run-Windows.cmd review\n$LASTEXITCODE\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**Failure.** Keep the command, the first error, the last lines of output and any numbered records. A linker error calls for the x64 C++ tools and Windows SDK. For download errors check Internet access and retry resume. For a changed notebook, corrupted record, changed compiler or mixed sessions, keep the old folder and extract the original ZIP into a new folder. Repeat the check and resume there. If the processor check fails, use a compatible Windows PC. Never edit an answer or a digest to obtain a pass.",
+          "text": "10. A separate process prepares the kernel, runs one group or collects the results. Each such process has 270 seconds. If it times out, close other applications and retry resume. If the compiler, release, files or records changed, close JupyterLab, preserve the entire M31-Windows11 folder under a new name and start a fresh check and resume. For a missing linker, repair the C++ workload. For an unsupported processor use a compatible PC. Keep the first error if the problem persists. Never report a failed run as successful.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "**Optional viewing.** After collecting evidence, launch JupyterLab from the extracted folder. Select posim if prompted. Use Shift+Enter to run a cell. Make a separate copy before editing. Stop JupyterLab with Ctrl+C in PowerShell and confirm shutdown. Keep the displayed access token private.",
+          "text": "11. Optional interactive work after verification uses practice copies. Run this command, keep PowerShell open and use the local browser address printed there. Keep its access token private.",
           "status": "cited",
-          "reference": "63749df notebooks/lab.py main, prepare and test_bridge."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         },
         {
-          "text": "```powershell\nSet-Location \"$HOME\\M31\"\n.\\build\\m31-env\\Scripts\\python.exe notebooks\\lab.py windows 01-evidence.ipynb\n```",
+          "text": "```powershell\n.\\Run-Windows.cmd open\n```",
           "status": "cited",
-          "reference": "63749df notebooks/lab.py main, prepare and test_bridge."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
+        },
+        {
+          "text": "Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations."
         }
       ],
-      "markdown": "e829ca1026cb5a949bdfed96bbccd0eb2c0a0c8b90c6ff9d253d8caa67398982",
-      "latex": "02ee4621df7cc1022b3ff74cd205505e95f4551f7457611244ee164e48503591"
+      "markdown": "de2051916a8d7d02e41ba7e546eb753434029f581654e44d9ab24596bcde8129",
+      "latex": "210807d0d9c575c82dccc7614ceae7329905344bd66394cda97bcc863f4277d2"
     },
     "provenance/M31-Windows-transfer": {
       "paragraphs": [
         {
-          "text": "---\ntitle: \"Evidence for the Windows 11 handoff\"\nauthor: \"Penrose project / Transfer release 8a9f1e4\"\n---",
+          "text": "---\ntitle: \"Windows 11 transfer and verification record\"\nauthor: \"Penrose project   /   Evidence for the local procedure\"\n---",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "# Inputs and limits of the verification",
+          "text": "# What has been tested",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "**Record.** Git revision 63749df supplies the original notebooks, media, fonts, examples, finite checks, Python dependencies, kernel installer and notebook executor. Revision 8a9f1e4 supplies the controller for copied files, command launcher, second reader and packager. Release identity uses the SHA-256 digest of the file inventory. The Rust kernel uses the Windows rustSolveIt repository at revision 266393f94aeae2f2bdc30c1062e0d3b69052a5ae.",
-          "status": "cited",
-          "reference": "Git 63749df and 8a9f1e4, handoff/package.py function package, notebooks/lab.py SOURCES."
-        },
-        {
-          "text": "**W10 at 8a9f1e4.** A fresh extraction into a temporary path containing spaces passed the file comparison. Two readers agreed on all 242 targets. The second reader used the example table, the counts of finite checks and the expected values in the notebook cells. There were 138 examples and 104 finite check counts. A count is a comparison target. Repeating it in a notebook provides no independent proof of the underlying theorem.",
+          "text": "**W10 at f4e6980.** The release contains 27 Windows notebooks. The opening comments give the complete procedure twice, for students and for researchers. The remaining notebook data agree with Git revision 63749df. Two programs agreed on the 242 targets, comprising 138 examples and 104 counts of comparisons passed in finite checks.",
           "status": "computed",
           "check": "W10",
-          "commit": "8a9f1e4",
-          "reference": "handoff/tests.txt lines 1-5, handoff/package.py check and notebooks/review_windows.py expected"
+          "commit": "f4e6980",
+          "reference": "handoff/tests.txt lines 1-7,10. handoff/package.py package and check, handoff/verify_copy.py test_release, notebooks/author/finite.py program. ZIP and manifest SHA-256 in handoff/Run-Windows.cmd lines 6 and 7."
         },
         {
-          "text": "**W11 at 8a9f1e4.** The transfer test rejected a missing notebook, an altered notebook and an extra notebook. The numerical reader rejected an empty result, an extra result, a Boolean, a value that was not a number, positive infinity and a changed answer. The native check refused macOS.",
-          "status": "computed",
-          "check": "W11",
-          "commit": "8a9f1e4",
-          "reference": "handoff/tests.txt lines 2-6, handoff/package.py check"
-        },
-        {
-          "text": "**W03 at e8b6a29.** The local replay reproduced the retained compatibility output for nine groups of three notebooks, including 242 values. It used the Windows source revision compiled on the Mac. The fresh execution clears stored outputs. Each test uses a new Jupyter kernel. Native Windows execution remains NOT COMPUTED.",
+          "text": "**W03 at f4e6980.** The Windows edition ran on macOS with all 242 results verified. Native Windows execution remains NOT COMPUTED here. Only the run on your PC can provide that evidence.",
           "status": "computed",
           "check": "W03",
-          "commit": "e8b6a29",
-          "reference": "notebooks/results/windows-compatibility.txt lines 1-40, notebooks/author/windows_control.py main"
+          "commit": "f4e6980",
+          "reference": "notebooks/results/windows-compatibility.txt lines 1-40 and notebooks/author/windows_control.py main. Compared with the freshly extracted handoff archive on macOS."
         },
         {
-          "text": "## Acceptance rule on the destination PC",
+          "text": "## Check the copy before execution",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "Use Windows 11 x64 with fused multiply-add, stable x64 Microsoft-target Rust and Python 3.12. In the extracted release run .\\Run-Windows.cmd check and .\\Run-Windows.cmd resume in Windows PowerShell. Only preparation creates a new session. Batches save results in ascending lesson order. Collection requires nine matching batch numbers and one preparation identity, executable digest and set of input digests. A second implementation checks the complete collection a second time.",
+          "text": "In File Explorer open the copied handoff folder. Enter powershell in the address bar. Check both files after copying. Compare both 64-digit results with the second box in the same order, first the launcher and then the ZIP. Uppercase and lowercase letters are equivalent. Stop if either command fails or either result differs. The SHA-256 digest identifies the archive bytes. Obtain the launcher and ZIP from a trusted project copy. Matching a digest alone cannot authenticate their origin.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
-          "text": "A value passes only if it is finite and the absolute difference from its target is at most the larger of an absolute tolerance of two billionths and a relative tolerance of two billionths times the larger magnitude. Any failed stage remains unverified. The evidence archive is local. It cannot establish the authenticity of an untrusted sender.",
+          "text": "```powershell\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\Run-Windows.cmd).Hash.ToLowerInvariant()\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\penrose-windows11.zip).Hash.ToLowerInvariant()\n```",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
-          "text": "# Reproduction and independent review",
+          "text": "```text\nedf7210d0efa55f31d0d6bd2c9f19dd83f329ef1034e6be3f472aa3a800ad891\n6ebc090169936afc456b26c2b941be010cce568992b853e0cf7444dba79aa5dd\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "**W12 at f4e6980.** PowerShell on macOS checked extraction into a directory with spaces, reuse and refusal of three damaged or mismatched inputs. The Windows command interpreter and the native Windows installation procedure were unavailable for testing here.",
+          "status": "computed",
+          "check": "W12",
+          "commit": "f4e6980",
+          "reference": "handoff/tests.txt line 8 and handoff/verify_copy.py powershell. PowerShell on macOS, no native command interpreter test."
+        },
+        {
+          "text": "# Release identity and rejection tests",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "## Repeat the transfer tests on the Mac",
+          "text": "**Record.** The owner elected to execute the Windows stages on a separate computer and suspended the six-minute limit. The computer used for this preparation was a Mac. Git revision f4e6980 supplies the launcher, verification programs, release builder and ZIP. The native Rust source is once-ere/rustSolveIt_Win11_SUNDIALS_7_8_0 at the full revision below. The installer uses a separate checkout and builds the posim package using Cargo with the locked dependencies available in the source.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```text\n266393f94aeae2f2bdc30c1062e0d3b69052a5ae\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "**W11 at f4e6980.** The inventory check rejected changed, missing and additional notebooks. The second comparison program rejected a missing value, an extra value, a Boolean value, NaN (not a number), infinity and an altered number. The native test refused the Mac.",
+          "status": "computed",
+          "check": "W11",
+          "commit": "f4e6980",
+          "reference": "handoff/tests.txt lines 2-6. handoff/package.py check and notebooks/review_windows.py compare"
+        },
+        {
+          "text": "**W13 at f4e6980.** A temporary directory held artificial records for groups 1, 4 and 8 and an incomplete write for group 3. With native execution replaced by a test function, resume selected 2, 3, 5, 6, 7 and 9 and then collected. The independent reader rejected a changed session identifier, a Boolean group number, an altered value, missing and extra files, a mismatched inventory, a duplicate field and a wrong collection. Starting a session moved the earlier records and archive together. No artificial record is offered as execution evidence.",
+          "status": "computed",
+          "check": "W13",
+          "commit": "f4e6980",
+          "reference": "handoff/tests.txt line 9 and handoff/verify_copy.py test_release. Temporary artificial data only."
+        },
+        {
+          "text": "## Decision rule",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "Start in a fresh terminal with the original project history and the installed Python environment. The package test reads the retained transfer archive. The tests use a temporary directory. The Mac compatibility control requires permission to use local Jupyter kernel ports. The two comparison commands should finish silently with exit code zero.",
+          "text": "The native launcher checks the operating system, processor, compiler and input files. Each record includes the preparation time, compiler version, operating system, engine revision, release identifier and executable digest. The windows11.py program assembles one collection containing all nine groups. Both it and the independent review_windows.py program require finite numbers. For a computed value x and reference y, the maximum permitted absolute error is 0.000000002 times the largest of 1, the absolute value of x and the absolute value of y. The second reader checks the reference tables against notebook metadata, then checks group order, membership, file digests, numerical results and the collection. It checks internal consistency. It cannot establish who ran the tests.",
           "status": "cited",
-          "reference": "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
-          "text": "```bash\ncd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\nmkdir -p build/transfer\npython handoff/package.py > build/transfer/tests.txt\ncmp handoff/tests.txt build/transfer/tests.txt\npython notebooks/author/windows_control.py > build/transfer/mac-control.txt\ncmp notebooks/results/windows-compatibility.txt build/transfer/mac-control.txt\npython handoff/publish_reports.py windows test\npython handoff/publish_reports.py windows build\n```",
-          "status": "cited",
-          "reference": "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
-        },
-        {
-          "text": "The last two commands test unregistered changes in memory and recheck the report inventory before each XeLaTeX pass. Only intentional editing uses the register action. This check must precede the publication of any new source.",
-          "status": "cited",
-          "reference": "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
-        },
-        {
-          "text": "## Check the returned evidence independently on the Mac",
+          "text": "# Reproduce the checks on this Mac",
           "status": "assumed",
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "Use the trusted original transfer archive retained on the Mac. Copy back only Windows-evidence.zip. In the commands below the release is in the project handoff directory and the returned file is in Downloads. Use a new temporary folder to keep earlier runs. The final command reads the returned numerical data without launching a Windows program.",
+          "text": "Use a fresh terminal with the installed local Python environment, Git history, PowerShell, the Rust toolchain and local Jupyter support. The archive test uses a temporary directory and discards its artificial data. The build argument regenerates the ZIP and the two digest entries in the launcher. Without that argument the test uses the published ZIP.",
           "status": "cited",
-          "reference": "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
-          "text": "```bash\ncd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\nfolder=$(mktemp -d)\nunzip -q handoff/penrose-windows11.zip -d \"$folder\"\npython \"$folder/notebooks/review_windows.py\" \"$HOME/Downloads/Windows-evidence.zip\"\n```",
+          "text": "```bash\n(\nset -e\ncd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\nmkdir -p build/transfer\npython handoff/package.py > build/transfer/check.txt\ncmp handoff/tests.txt build/transfer/check.txt\nroot=\"$PWD\"\ntrial=\"$(mktemp -d \"$root/build/transfer/verification copy.XXXXXX\")\"\npython -m zipfile -e handoff/penrose-windows11.zip \"$trial\"\nmkdir -p \"$trial/notebooks/author\"\ncp notebooks/author/windows_control.py \"$trial/notebooks/author/\"\ncd \"$trial\"\npython notebooks/author/windows_control.py > \"$root/build/transfer/replay.txt\"\ncd \"$root\"\ncmp notebooks/results/windows-compatibility.txt build/transfer/replay.txt\n)\n```",
           "status": "cited",
-          "reference": "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
-          "text": "**Record.** The project owner requested manual execution on the destination PC and suspended A5. The B4 stop at 57cb9c0 identified an undefined description of the time limit. The owner authorized a new review. The controller waits at most 270 seconds for each child process that checks preparation, executes three notebooks or collects the results. This limit excludes the initial download and first compilation. The activity history records the assignment of windows_resumption to check terminology. Match its creation event and independent reply to verify participation. Assignment and text review cannot certify a Windows execution.",
+          "text": "Use a new directory for each run. An existing clean source checkout at the specified Rust revision may be reused by linking the project’s build/solveit-sources directory into the temporary build directory before execution, if available. A successful comparison gives exit code zero. Paste each entire parenthesized group together. A failure terminates that group. Resolve the error before continuing. If Jupyter warns that local communications are unencrypted, use a trusted computer.",
           "status": "cited",
-          "reference": "57cb9c0 page 2. Session authorization to resume and creation event for windows_resumption. 8a9f1e4 notebooks/windows11.py lines 155-180, notebooks/transfer.py lines 98-130."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "## Check a returned archive on the Mac",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "In a fresh terminal put the returned Windows-evidence.zip in Downloads. Run the following commands only after checking both release digests. Require the consistency message for 27 notebooks and 242 values and a successful exit. Keep the original archive.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```bash\n(\nset -e\ncd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\ntestdir=\"$(mktemp -d)\"\npython -m zipfile -e handoff/penrose-windows11.zip \"$testdir\"\npython \"$testdir/notebooks/review_windows.py\" \"$HOME/Downloads/Windows-evidence.zip\"\n)\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Review, publication and installation sources",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The independent terminology reviewer for this stage is handoff_physics_terms. The separate reviewers assigned to the instructions and transfer record are windows_instruction_audit and windows_provenance_audit. Compare the agent creation events with their individual messages, including their stated reading restrictions. Those events are separate from the author’s account here.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "The registration program records every paragraph, the generated TeX and the input digests. Use register only for an intentional editorial revision before independent review. Check the existing registration before each compilation. The test commands simulate unregistered changes without editing the originals. Use a fresh terminal with XeLaTeX, Poppler and the installed Python environment.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```bash\n(\nset -e\ncd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\npython handoff/publish_reports.py windows test\npython handoff/publish_reports.py windows build\npython handoff/publish_reports.py windows check\n)\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
           "text": "## Installation sources",
@@ -465,18 +531,333 @@
           "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
         },
         {
-          "text": "The installation procedure uses Microsoft’s Desktop development with C++ workload and Windows SDK, Git for Windows, Astral’s uv package manager and the Rust project’s x64 installer. The package identifiers are Git.Git and astral-sh.uv. Installation addresses are included for reproducibility.",
+          "text": "The Windows instructions use the following installation pages, identified by publisher and topic. The procedures for both audiences are included here in full.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         },
         {
-          "text": "```text\nhttps://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation\nhttps://git-scm.com/install/windows\nhttps://docs.astral.sh/uv/getting-started/installation/\nhttps://rust-lang.org/tools/install/\n```",
+          "text": "Microsoft Learn, Install C++ support in Visual Studio, section on the Desktop development with C++ workload.",
           "status": "cited",
-          "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation."
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```text\nhttps://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Git for Windows, installation using Windows Package Manager. Astral, installation of uv on Windows. Rust Project, installation with rustup on Windows.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```text\nhttps://git-scm.com/install/windows\nhttps://docs.astral.sh/uv/getting-started/installation/\nhttps://rust-lang.org/tools/install/\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Student 1. Install the programs",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "Your computer will do the calculations. A notebook contains cells. Each cell holds text or a small program. JupyterLab displays them in a browser. A kernel is the program that evaluates each code cell. Here the posim kernel sends expressions to the posim executable, a Rust program built from rustSolveIt. You can run every test without using the browser. A GitHub Actions runner would receive jobs from GitHub. This procedure starts the work locally.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "1. Press Windows + I. In System, About, check for Windows 11 and an x64-based processor. Use a local disk and Internet access. The program checks whether the processor supports the required fused multiply-add operation. Use native Windows PowerShell. Do not use Linux, an ARM processor or a server edition.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "2. At https://visualstudio.microsoft.com/downloads/ select Tools for Visual Studio and download Build Tools for Visual Studio. Run the installer, select Desktop development with C++, include the current x64 Microsoft C++ tools and Windows SDK (Software Development Kit), then Install. Restart if prompted. These tools link the compiled program. Omit components already installed.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "3. Open Start, type Windows PowerShell and open it. Enter each command on its own line. Press Enter and wait for the prompt each time. Git downloads the Rust source. The program uv installs Python and the notebook software. Accept the installer terms if you agree. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\nwinget install --id Git.Git -e --source winget\nwinget install --id astral-sh.uv -e --source winget\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "4. At https://rust-lang.org/tools/install/ download the x64 Windows rustup-init.exe, run it and choose the default installation. If rustup is already installed, keep it. Close PowerShell. Open a new Windows PowerShell and run these commands. Require version output and the host x86_64-pc-windows-msvc.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\ngit --version\nuv --version\nrustup toolchain install stable-x86_64-pc-windows-msvc\nrustup run stable-x86_64-pc-windows-msvc rustc -vV\nrustup run stable-x86_64-pc-windows-msvc cargo --version\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Student 2. Copy and execute",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "5. Before copying, record both SHA-256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```bash\ncd /Users/nsh/Developer/github/penrose &&\nshasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run-Windows.cmd and penrose-windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\Run-Windows.cmd).Hash.ToLowerInvariant()\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\penrose-windows11.zip).Hash.ToLowerInvariant()\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd check\n$LASTEXITCODE\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "6. After each launcher command, enter $LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31-Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "For manual execution of a new session, run one line at a time. Check $LASTEXITCODE after each line. Use prepare only to start a new session. It moves earlier records aside. The program downloads the specified rustSolveIt source and compiles it before the kernel test.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd prepare\n.\\Run-Windows.cmd 1\n.\\Run-Windows.cmd 2\n.\\Run-Windows.cmd 3\n.\\Run-Windows.cmd 4\n.\\Run-Windows.cmd 5\n.\\Run-Windows.cmd 6\n.\\Run-Windows.cmd 7\n.\\Run-Windows.cmd 8\n.\\Run-Windows.cmd 9\n.\\Run-Windows.cmd collect\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Each numbered command runs three notebooks. Group 1 runs files 01 through 03. Group 9 runs files 25 through 27. The program saves each completed group. A number printed in an old notebook is insufficient evidence. The computer has to produce the number again.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Student 3. Verify and preserve the results",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "8. Require “PASS. Preserve” followed by a path and exit code 0 from resume or collect. Check the archive again and locate it. Require “Consistent Windows evidence for 27 notebooks and 242 values.” and exit code 0. Copy Windows-evidence.zip to a separate folder or the Mac. Keep it private. It contains numerical results, times, system and compiler information and file identifiers.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd review\n$LASTEXITCODE\nGet-Item -LiteralPath \"$HOME\\M31-Windows11\\build\\Windows-evidence.zip\"\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "9. After an interruption, reopen the copied handoff folder in File Explorer. Type powershell in its address bar and press Enter. Save the first error. Check the Internet connection and free space. The status command lists records without checking the results. Resume runs missing groups and repeats collection. Require a new success message and check the archive.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd status\n$LASTEXITCODE\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n.\\Run-Windows.cmd review\n$LASTEXITCODE\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "10. A separate process prepares the kernel, runs one group or collects the results. Each such process has 270 seconds. If it times out, close other applications and retry resume. If the compiler, release, files or records changed, close JupyterLab, preserve the entire M31-Windows11 folder under a new name and start a fresh check and resume. For a missing linker, repair the C++ workload. For an unsupported processor use a compatible PC. Keep the first error if the problem persists. Never report a failed run as successful.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "11. Optional interactive work after verification uses practice copies. Run this command, keep PowerShell open and use the local browser address printed there. Keep its access token private.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd open\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Researcher 1. Install the programs",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "Run the Windows edition locally on the workstation. The controller starts a separate Jupyter kernel for each of 27 temporary notebook copies and evaluates the cells in order. The posim kernel sends expressions to the posim executable built from the rustSolveIt Rust source. No GitHub Actions runner, personal access token, remote login or background service is required.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "1. Press Windows + I. In System, About, check for Windows 11 and an x64-based processor. Use a local disk and Internet access. The program checks whether the processor supports the required fused multiply-add operation. Use native Windows PowerShell. Do not use Linux, an ARM processor or a server edition.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "2. At https://visualstudio.microsoft.com/downloads/ select Tools for Visual Studio and download Build Tools for Visual Studio. Run the installer, select Desktop development with C++, include the current x64 Microsoft C++ tools and Windows SDK (Software Development Kit), then Install. Restart if prompted. These tools link the compiled program. Omit components already installed.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "3. Open Start, type Windows PowerShell and open it. Enter each command on its own line. Press Enter and wait for the prompt each time. Git downloads the Rust source. The program uv installs Python and the notebook software. Accept the installer terms if you agree. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\nwinget install --id Git.Git -e --source winget\nwinget install --id astral-sh.uv -e --source winget\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "4. At https://rust-lang.org/tools/install/ download the x64 Windows rustup-init.exe, run it and choose the default installation. If rustup is already installed, keep it. Close PowerShell. Open a new Windows PowerShell and run these commands. Require version output and the host x86_64-pc-windows-msvc.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\ngit --version\nuv --version\nrustup toolchain install stable-x86_64-pc-windows-msvc\nrustup run stable-x86_64-pc-windows-msvc rustc -vV\nrustup run stable-x86_64-pc-windows-msvc cargo --version\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Researcher 2. Copy and execute",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "5. Before copying, record both SHA-256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```bash\ncd /Users/nsh/Developer/github/penrose &&\nshasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run-Windows.cmd and penrose-windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\Run-Windows.cmd).Hash.ToLowerInvariant()\n(Get-FileHash -Algorithm SHA256 -LiteralPath .\\penrose-windows11.zip).Hash.ToLowerInvariant()\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd check\n$LASTEXITCODE\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "6. After each launcher command, enter $LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31-Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "For manual execution of a new session, run one line at a time. Check $LASTEXITCODE after each line. Use prepare only to start a new session. It moves earlier records aside. The program downloads the specified rustSolveIt source and compiles it before the kernel test.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd prepare\n.\\Run-Windows.cmd 1\n.\\Run-Windows.cmd 2\n.\\Run-Windows.cmd 3\n.\\Run-Windows.cmd 4\n.\\Run-Windows.cmd 5\n.\\Run-Windows.cmd 6\n.\\Run-Windows.cmd 7\n.\\Run-Windows.cmd 8\n.\\Run-Windows.cmd 9\n.\\Run-Windows.cmd collect\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Group number n selects positions 3n minus 2 through 3n inclusive in filename order. The program clears stored outputs. It compares the computed values with the examples and the expected counts of comparisons in the finite checks. A second program checks the notebook metadata, the complete group records and the assembled archive.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "# Researcher 3. Verify and preserve the results",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "8. Require “PASS. Preserve” followed by a path and exit code 0 from resume or collect. Check the archive again and locate it. Require “Consistent Windows evidence for 27 notebooks and 242 values.” and exit code 0. Copy Windows-evidence.zip to a separate folder or the Mac. Keep it private. It contains numerical results, times, system and compiler information and file identifiers.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd review\n$LASTEXITCODE\nGet-Item -LiteralPath \"$HOME\\M31-Windows11\\build\\Windows-evidence.zip\"\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "9. After an interruption, reopen the copied handoff folder in File Explorer. Type powershell in its address bar and press Enter. Save the first error. Check the Internet connection and free space. The status command lists records without checking the results. Resume runs missing groups and repeats collection. Require a new success message and check the archive.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd status\n$LASTEXITCODE\n.\\Run-Windows.cmd resume\n$LASTEXITCODE\n.\\Run-Windows.cmd review\n$LASTEXITCODE\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "10. A separate process prepares the kernel, runs one group or collects the results. Each such process has 270 seconds. If it times out, close other applications and retry resume. If the compiler, release, files or records changed, close JupyterLab, preserve the entire M31-Windows11 folder under a new name and start a fresh check and resume. For a missing linker, repair the C++ workload. For an unsupported processor use a compatible PC. Keep the first error if the problem persists. Never report a failed run as successful.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "11. Optional interactive work after verification uses practice copies. Run this command, keep PowerShell open and use the local browser address printed there. Keep its access token private.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "```powershell\n.\\Run-Windows.cmd open\n```",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
+        },
+        {
+          "text": "Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.",
+          "status": "cited",
+          "reference": "f4e6980 handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations. handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
         }
       ],
-      "markdown": "9c08901278bf81737c5008e382d9db2a8e3593fc4e0294e70a2cea23c9d254a8",
-      "latex": "41f37710c6891f2e26794638fc23831b4da5916e08b8024ae9a581800565ed3e"
+      "markdown": "b3b71305f937e5c85d2f7b14e7bbd868fcbccc54448e25889aec47b82757d071",
+      "latex": "3b4d08e4d142e51545682b30a5878f76be03d2bcc60aa6111dd34fcf800b3ef1"
     }
   }
 }

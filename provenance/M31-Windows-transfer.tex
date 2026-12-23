@@ -35,56 +35,307 @@
 \begin{document}
 \color{ink}\fontsize{9.6}{12.6}\selectfont
 {\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
-{\fontsize{18}{22}\selectfont\bfseries Evidence for the Windows 11 handoff\par}\vspace{8pt}
-Penrose project / Transfer release 8a9f1e4\par
+{\fontsize{18}{22}\selectfont\bfseries Windows 11 transfer and verification record\par}\vspace{8pt}
+Penrose project   /   Evidence for the local procedure\par
 \vspace{14pt}
-\hyperref[unit0]{\color{sea}\fontsize{8.7}{10}\selectfont Inputs and limits of the verification\hfill\pageref*{unit0}}\par\vspace{6pt}
-\hyperref[unit1]{\color{sea}\fontsize{8.7}{10}\selectfont Reproduction and independent review\hfill\pageref*{unit1}}\par\vspace{6pt}
-\major{Inputs and limits of the verification}{unit0}\pdfbookmark[0]{Inputs and limits of the verification}{navunit0}
-\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Git revision 63749df supplies the original notebooks, media, fonts, examples, finite checks, Python dependencies, kernel installer and notebook executor. Revision 8a9f1e4 supplies the controller for copied files, command launcher, second reader and packager. Release identity uses the SHA\char45{}256 digest of the file inventory. The Rust kernel uses the Windows rustSolveIt repository at revision 266393f94aeae2f2bdc30c1062e0d3b69052a5ae.\par\vspace{5pt}
-\Needspace{4\baselineskip}{\bfseries\color{sea} W10 at 8a9f1e4.} A fresh extraction into a temporary path containing spaces passed the file comparison. Two readers agreed on all 242 targets. The second reader used the example table, the counts of finite checks and the expected values in the notebook cells. There were 138 examples and 104 finite check counts. A count is a comparison target. Repeating it in a notebook provides no independent proof of the underlying theorem.\par\vspace{5pt}
-\Needspace{4\baselineskip}{\bfseries\color{sea} W11 at 8a9f1e4.} The transfer test rejected a missing notebook, an altered notebook and an extra notebook. The numerical reader rejected an empty result, an extra result, a Boolean, a value that was not a number, positive infinity and a changed answer. The native check refused macOS.\par\vspace{5pt}
-\Needspace{4\baselineskip}{\bfseries\color{sea} W03 at e8b6a29.} The local replay reproduced the retained compatibility output for nine groups of three notebooks, including 242 values. It used the Windows source revision compiled on the Mac. The fresh execution clears stored outputs. Each test uses a new Jupyter kernel. Native Windows execution remains NOT COMPUTED.\par\vspace{5pt}
-\minor{Acceptance rule on the destination PC}
-Use Windows 11 x64 with fused multiply\char45{}add, stable x64 Microsoft\char45{}target Rust and Python 3.12. In the extracted release run .\textbackslash{}Run\char45{}Windows.cmd check and .\textbackslash{}Run\char45{}Windows.cmd resume in Windows PowerShell. Only preparation creates a new session. Batches save results in ascending lesson order. Collection requires nine matching batch numbers and one preparation identity, executable digest and set of input digests. A second implementation checks the complete collection a second time.\par\vspace{5pt}
-A value passes only if it is finite and the absolute difference from its target is at most the larger of an absolute tolerance of two billionths and a relative tolerance of two billionths times the larger magnitude. Any failed stage remains unverified. The evidence archive is local. It cannot establish the authenticity of an untrusted sender.\par\vspace{5pt}
-\major{Reproduction and independent review}{unit1}\pdfbookmark[0]{Reproduction and independent review}{navunit1}
-\minor{Repeat the transfer tests on the Mac}
-Start in a fresh terminal with the original project history and the installed Python environment. The package test reads the retained transfer archive. The tests use a temporary directory. The Mac compatibility control requires permission to use local Jupyter kernel ports. The two comparison commands should finish silently with exit code zero.\par\vspace{5pt}
+\hyperref[unit0]{\color{sea}\fontsize{8.7}{10}\selectfont What has been tested\hfill\pageref*{unit0}}\par\vspace{6pt}
+\hyperref[unit1]{\color{sea}\fontsize{8.7}{10}\selectfont Release identity and rejection tests\hfill\pageref*{unit1}}\par\vspace{6pt}
+\hyperref[unit2]{\color{sea}\fontsize{8.7}{10}\selectfont Reproduce the checks on this Mac\hfill\pageref*{unit2}}\par\vspace{6pt}
+\hyperref[unit3]{\color{sea}\fontsize{8.7}{10}\selectfont Review, publication and installation sources\hfill\pageref*{unit3}}\par\vspace{6pt}
+\hyperref[unit4]{\color{sea}\fontsize{8.7}{10}\selectfont Student 1. Install the programs\hfill\pageref*{unit4}}\par\vspace{6pt}
+\hyperref[unit5]{\color{sea}\fontsize{8.7}{10}\selectfont Student 2. Copy and execute\hfill\pageref*{unit5}}\par\vspace{6pt}
+\hyperref[unit6]{\color{sea}\fontsize{8.7}{10}\selectfont Student 3. Verify and preserve the results\hfill\pageref*{unit6}}\par\vspace{6pt}
+\hyperref[unit7]{\color{sea}\fontsize{8.7}{10}\selectfont Researcher 1. Install the programs\hfill\pageref*{unit7}}\par\vspace{6pt}
+\hyperref[unit8]{\color{sea}\fontsize{8.7}{10}\selectfont Researcher 2. Copy and execute\hfill\pageref*{unit8}}\par\vspace{6pt}
+\hyperref[unit9]{\color{sea}\fontsize{8.7}{10}\selectfont Researcher 3. Verify and preserve the results\hfill\pageref*{unit9}}\par\vspace{6pt}
+\major{What has been tested}{unit0}\pdfbookmark[0]{What has been tested}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W10 at f4e6980.} The release contains 27 Windows notebooks. The opening comments give the complete procedure twice, for students and for researchers. The remaining notebook data agree with Git revision 63749df. Two programs agreed on the 242 targets, comprising 138 examples and 104 counts of comparisons passed in finite checks.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W03 at f4e6980.} The Windows edition ran on macOS with all 242 results verified. Native Windows execution remains NOT COMPUTED here. Only the run on your PC can provide that evidence.\par\vspace{5pt}
+\minor{Check the copy before execution}
+In File Explorer open the copied handoff folder. Enter powershell in the address bar. Check both files after copying. Compare both 64\char45{}digit results with the second box in the same order, first the launcher and then the ZIP. Uppercase and lowercase letters are equivalent. Stop if either command fails or either result differs. The SHA\char45{}256 digest identifies the archive bytes. Obtain the launcher and ZIP from a trusted project copy. Matching a digest alone cannot authenticate their origin.\par\vspace{5pt}
 {\fontsize{7.15}{9}\selectfont
 \begin{verbatim}
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\Run-Windows.cmd).Hash.ToLowerInvariant()
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\penrose-windows11.zip).Hash.ToLowerInvariant()
+\end{verbatim}
+}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+edf7210d0efa55f31d0d6bd2c9f19dd83f329ef1034e6be3f472aa3a800ad891
+6ebc090169936afc456b26c2b941be010cce568992b853e0cf7444dba79aa5dd
+\end{verbatim}
+}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W12 at f4e6980.} PowerShell on macOS checked extraction into a directory with spaces, reuse and refusal of three damaged or mismatched inputs. The Windows command interpreter and the native Windows installation procedure were unavailable for testing here.\par\vspace{5pt}
+\major{Release identity and rejection tests}{unit1}\pdfbookmark[0]{Release identity and rejection tests}{navunit1}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The owner elected to execute the Windows stages on a separate computer and suspended the six\char45{}minute limit. The computer used for this preparation was a Mac. Git revision f4e6980 supplies the launcher, verification programs, release builder and ZIP. The native Rust source is once\char45{}ere/rustSolveIt\_Win11\_SUNDIALS\_7\_8\_0 at the full revision below. The installer uses a separate checkout and builds the posim package using Cargo with the locked dependencies available in the source.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+\end{verbatim}
+}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W11 at f4e6980.} The inventory check rejected changed, missing and additional notebooks. The second comparison program rejected a missing value, an extra value, a Boolean value, NaN (not a number), infinity and an altered number. The native test refused the Mac.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W13 at f4e6980.} A temporary directory held artificial records for groups 1, 4 and 8 and an incomplete write for group 3. With native execution replaced by a test function, resume selected 2, 3, 5, 6, 7 and 9 and then collected. The independent reader rejected a changed session identifier, a Boolean group number, an altered value, missing and extra files, a mismatched inventory, a duplicate field and a wrong collection. Starting a session moved the earlier records and archive together. No artificial record is offered as execution evidence.\par\vspace{5pt}
+\minor{Decision rule}
+The native launcher checks the operating system, processor, compiler and input files. Each record includes the preparation time, compiler version, operating system, engine revision, release identifier and executable digest. The windows11.py program assembles one collection containing all nine groups. Both it and the independent review\_windows.py program require finite numbers. For a computed value x and reference y, the maximum permitted absolute error is 0.000000002 times the largest of 1, the absolute value of x and the absolute value of y. The second reader checks the reference tables against notebook metadata, then checks group order, membership, file digests, numerical results and the collection. It checks internal consistency. It cannot establish who ran the tests.\par\vspace{5pt}
+\major{Reproduce the checks on this Mac}{unit2}\pdfbookmark[0]{Reproduce the checks on this Mac}{navunit2}
+Use a fresh terminal with the installed local Python environment, Git history, PowerShell, the Rust toolchain and local Jupyter support. The archive test uses a temporary directory and discards its artificial data. The build argument regenerates the ZIP and the two digest entries in the launcher. Without that argument the test uses the published ZIP.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+(
+set -e
 cd /Users/nsh/Developer/github/penrose
 source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
 mkdir -p build/transfer
-python handoff/package.py > build/transfer/tests.txt
-cmp handoff/tests.txt build/transfer/tests.txt
-python notebooks/author/windows_control.py > build/transfer/mac-control.txt
-cmp notebooks/results/windows-compatibility.txt build/transfer/mac-control.txt
-python handoff/publish_reports.py windows test
-python handoff/publish_reports.py windows build
+python handoff/package.py > build/transfer/check.txt
+cmp handoff/tests.txt build/transfer/check.txt
+root="$PWD"
+trial="$(mktemp -d "$root/build/transfer/verification copy.XXXXXX")"
+python -m zipfile -e handoff/penrose-windows11.zip "$trial"
+mkdir -p "$trial/notebooks/author"
+cp notebooks/author/windows_control.py "$trial/notebooks/author/"
+cd "$trial"
+python notebooks/author/windows_control.py > "$root/build/transfer/replay.txt"
+cd "$root"
+cmp notebooks/results/windows-compatibility.txt build/transfer/replay.txt
+)
 \end{verbatim}
 }
-The last two commands test unregistered changes in memory and recheck the report inventory before each XeLaTeX pass. Only intentional editing uses the register action. This check must precede the publication of any new source.\par\vspace{5pt}
-\minor{Check the returned evidence independently on the Mac}
-Use the trusted original transfer archive retained on the Mac. Copy back only Windows\char45{}evidence.zip. In the commands below the release is in the project handoff directory and the returned file is in Downloads. Use a new temporary folder to keep earlier runs. The final command reads the returned numerical data without launching a Windows program.\par\vspace{5pt}
+Use a new directory for each run. An existing clean source checkout at the specified Rust revision may be reused by linking the project’s build/solveit\char45{}sources directory into the temporary build directory before execution, if available. A successful comparison gives exit code zero. Paste each entire parenthesized group together. A failure terminates that group. Resolve the error before continuing. If Jupyter warns that local communications are unencrypted, use a trusted computer.\par\vspace{5pt}
+\minor{Check a returned archive on the Mac}
+In a fresh terminal put the returned Windows\char45{}evidence.zip in Downloads. Run the following commands only after checking both release digests. Require the consistency message for 27 notebooks and 242 values and a successful exit. Keep the original archive.\par\vspace{5pt}
 {\fontsize{7.15}{9}\selectfont
 \begin{verbatim}
+(
+set -e
 cd /Users/nsh/Developer/github/penrose
 source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
-folder=$(mktemp -d)
-unzip -q handoff/penrose-windows11.zip -d "$folder"
-python "$folder/notebooks/review_windows.py" "$HOME/Downloads/Windows-evidence.zip"
+testdir="$(mktemp -d)"
+python -m zipfile -e handoff/penrose-windows11.zip "$testdir"
+python "$testdir/notebooks/review_windows.py" "$HOME/Downloads/Windows-evidence.zip"
+)
 \end{verbatim}
 }
-\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The project owner requested manual execution on the destination PC and suspended A5. The B4 stop at 57cb9c0 identified an undefined description of the time limit. The owner authorized a new review. The controller waits at most 270 seconds for each child process that checks preparation, executes three notebooks or collects the results. This limit excludes the initial download and first compilation. The activity history records the assignment of windows\_resumption to check terminology. Match its creation event and independent reply to verify participation. Assignment and text review cannot certify a Windows execution.\par\vspace{5pt}
+\major{Review, publication and installation sources}{unit3}\pdfbookmark[0]{Review, publication and installation sources}{navunit3}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The independent terminology reviewer for this stage is handoff\_physics\_terms. The separate reviewers assigned to the instructions and transfer record are windows\_instruction\_audit and windows\_provenance\_audit. Compare the agent creation events with their individual messages, including their stated reading restrictions. Those events are separate from the author’s account here.\par\vspace{5pt}
+The registration program records every paragraph, the generated TeX and the input digests. Use register only for an intentional editorial revision before independent review. Check the existing registration before each compilation. The test commands simulate unregistered changes without editing the originals. Use a fresh terminal with XeLaTeX, Poppler and the installed Python environment.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+(
+set -e
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+python handoff/publish_reports.py windows test
+python handoff/publish_reports.py windows build
+python handoff/publish_reports.py windows check
+)
+\end{verbatim}
+}
 \minor{Installation sources}
-The installation procedure uses Microsoft’s Desktop development with C++ workload and Windows SDK, Git for Windows, Astral’s uv package manager and the Rust project’s x64 installer. The package identifiers are Git.Git and astral\char45{}sh.uv. Installation addresses are included for reproducibility.\par\vspace{5pt}
+The Windows instructions use the following installation pages, identified by publisher and topic. The procedures for both audiences are included here in full.\par\vspace{5pt}
+Microsoft Learn, Install C++ support in Visual Studio, section on the Desktop development with C++ workload.\par\vspace{5pt}
 {\fontsize{7.15}{9}\selectfont
 \begin{verbatim}
 https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation
+\end{verbatim}
+}
+Git for Windows, installation using Windows Package Manager. Astral, installation of uv on Windows. Rust Project, installation with rustup on Windows.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
 https://git-scm.com/install/windows
 https://docs.astral.sh/uv/getting-started/installation/
 https://rust-lang.org/tools/install/
 \end{verbatim}
 }
+\major{Student 1. Install the programs}{unit4}\pdfbookmark[0]{Student 1. Install the programs}{navunit4}
+Your computer will do the calculations. A notebook contains cells. Each cell holds text or a small program. JupyterLab displays them in a browser. A kernel is the program that evaluates each code cell. Here the posim kernel sends expressions to the posim executable, a Rust program built from rustSolveIt. You can run every test without using the browser. A GitHub Actions runner would receive jobs from GitHub. This procedure starts the work locally.\par\vspace{5pt}
+1. Press Windows + I. In System, About, check for Windows 11 and an x64\char45{}based processor. Use a local disk and Internet access. The program checks whether the processor supports the required fused multiply\char45{}add operation. Use native Windows PowerShell. Do not use Linux, an ARM processor or a server edition.\par\vspace{5pt}
+2. At https://visualstudio.microsoft.com/downloads/ select Tools for Visual Studio and download Build Tools for Visual Studio. Run the installer, select Desktop development with C++, include the current x64 Microsoft C++ tools and Windows SDK (Software Development Kit), then Install. Restart if prompted. These tools link the compiled program. Omit components already installed.\par\vspace{5pt}
+3. Open Start, type Windows PowerShell and open it. Enter each command on its own line. Press Enter and wait for the prompt each time. Git downloads the Rust source. The program uv installs Python and the notebook software. Accept the installer terms if you agree. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+winget install --id Git.Git -e --source winget
+winget install --id astral-sh.uv -e --source winget
+\end{verbatim}
+}
+4. At https://rust\char45{}lang.org/tools/install/ download the x64 Windows rustup\char45{}init.exe, run it and choose the default installation. If rustup is already installed, keep it. Close PowerShell. Open a new Windows PowerShell and run these commands. Require version output and the host x86\_64\char45{}pc\char45{}windows\char45{}msvc.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+git --version
+uv --version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+rustup run stable-x86_64-pc-windows-msvc rustc -vV
+rustup run stable-x86_64-pc-windows-msvc cargo --version
+\end{verbatim}
+}
+\major{Student 2. Copy and execute}{unit5}\pdfbookmark[0]{Student 2. Copy and execute}{navunit5}
+5. Before copying, record both SHA\char45{}256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose &&
+shasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip
+\end{verbatim}
+}
+Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run\char45{}Windows.cmd and penrose\char45{}windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\Run-Windows.cmd).Hash.ToLowerInvariant()
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\penrose-windows11.zip).Hash.ToLowerInvariant()
+\end{verbatim}
+}
+Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd check
+$LASTEXITCODE
+\end{verbatim}
+}
+6. After each launcher command, enter \$LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31\char45{}Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.\par\vspace{5pt}
+7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd resume
+$LASTEXITCODE
+\end{verbatim}
+}
+For manual execution of a new session, run one line at a time. Check \$LASTEXITCODE after each line. Use prepare only to start a new session. It moves earlier records aside. The program downloads the specified rustSolveIt source and compiles it before the kernel test.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd prepare
+.\Run-Windows.cmd 1
+.\Run-Windows.cmd 2
+.\Run-Windows.cmd 3
+.\Run-Windows.cmd 4
+.\Run-Windows.cmd 5
+.\Run-Windows.cmd 6
+.\Run-Windows.cmd 7
+.\Run-Windows.cmd 8
+.\Run-Windows.cmd 9
+.\Run-Windows.cmd collect
+\end{verbatim}
+}
+Each numbered command runs three notebooks. Group 1 runs files 01 through 03. Group 9 runs files 25 through 27. The program saves each completed group. A number printed in an old notebook is insufficient evidence. The computer has to produce the number again.\par\vspace{5pt}
+\major{Student 3. Verify and preserve the results}{unit6}\pdfbookmark[0]{Student 3. Verify and preserve the results}{navunit6}
+8. Require “PASS. Preserve” followed by a path and exit code 0 from resume or collect. Check the archive again and locate it. Require “Consistent Windows evidence for 27 notebooks and 242 values.” and exit code 0. Copy Windows\char45{}evidence.zip to a separate folder or the Mac. Keep it private. It contains numerical results, times, system and compiler information and file identifiers.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd review
+$LASTEXITCODE
+Get-Item -LiteralPath "$HOME\M31-Windows11\build\Windows-evidence.zip"
+\end{verbatim}
+}
+9. After an interruption, reopen the copied handoff folder in File Explorer. Type powershell in its address bar and press Enter. Save the first error. Check the Internet connection and free space. The status command lists records without checking the results. Resume runs missing groups and repeats collection. Require a new success message and check the archive.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd status
+$LASTEXITCODE
+.\Run-Windows.cmd resume
+$LASTEXITCODE
+.\Run-Windows.cmd review
+$LASTEXITCODE
+\end{verbatim}
+}
+10. A separate process prepares the kernel, runs one group or collects the results. Each such process has 270 seconds. If it times out, close other applications and retry resume. If the compiler, release, files or records changed, close JupyterLab, preserve the entire M31\char45{}Windows11 folder under a new name and start a fresh check and resume. For a missing linker, repair the C++ workload. For an unsupported processor use a compatible PC. Keep the first error if the problem persists. Never report a failed run as successful.\par\vspace{5pt}
+11. Optional interactive work after verification uses practice copies. Run this command, keep PowerShell open and use the local browser address printed there. Keep its access token private.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd open
+\end{verbatim}
+}
+Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.\par\vspace{5pt}
+\major{Researcher 1. Install the programs}{unit7}\pdfbookmark[0]{Researcher 1. Install the programs}{navunit7}
+Run the Windows edition locally on the workstation. The controller starts a separate Jupyter kernel for each of 27 temporary notebook copies and evaluates the cells in order. The posim kernel sends expressions to the posim executable built from the rustSolveIt Rust source. No GitHub Actions runner, personal access token, remote login or background service is required.\par\vspace{5pt}
+1. Press Windows + I. In System, About, check for Windows 11 and an x64\char45{}based processor. Use a local disk and Internet access. The program checks whether the processor supports the required fused multiply\char45{}add operation. Use native Windows PowerShell. Do not use Linux, an ARM processor or a server edition.\par\vspace{5pt}
+2. At https://visualstudio.microsoft.com/downloads/ select Tools for Visual Studio and download Build Tools for Visual Studio. Run the installer, select Desktop development with C++, include the current x64 Microsoft C++ tools and Windows SDK (Software Development Kit), then Install. Restart if prompted. These tools link the compiled program. Omit components already installed.\par\vspace{5pt}
+3. Open Start, type Windows PowerShell and open it. Enter each command on its own line. Press Enter and wait for the prompt each time. Git downloads the Rust source. The program uv installs Python and the notebook software. Accept the installer terms if you agree. If winget is missing, install or update App Installer from Microsoft Store and reopen PowerShell.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+winget install --id Git.Git -e --source winget
+winget install --id astral-sh.uv -e --source winget
+\end{verbatim}
+}
+4. At https://rust\char45{}lang.org/tools/install/ download the x64 Windows rustup\char45{}init.exe, run it and choose the default installation. If rustup is already installed, keep it. Close PowerShell. Open a new Windows PowerShell and run these commands. Require version output and the host x86\_64\char45{}pc\char45{}windows\char45{}msvc.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+git --version
+uv --version
+rustup toolchain install stable-x86_64-pc-windows-msvc
+rustup run stable-x86_64-pc-windows-msvc rustc -vV
+rustup run stable-x86_64-pc-windows-msvc cargo --version
+\end{verbatim}
+}
+\major{Researcher 2. Copy and execute}{unit8}\pdfbookmark[0]{Researcher 2. Copy and execute}{navunit8}
+5. Before copying, record both SHA\char45{}256 file digests on the trusted Mac. These strings identify the exact bytes. In Terminal run\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose &&
+shasum -a 256 handoff/Run-Windows.cmd handoff/penrose-windows11.zip
+\end{verbatim}
+}
+Copy the penrose folder or just its handoff folder to a local Windows folder you trust. Only Run\char45{}Windows.cmd and penrose\char45{}windows11.zip from the same handoff folder are needed together. Keep the ZIP closed. Ignore Mac environments and build directories. In File Explorer open handoff. Click the address bar, type powershell and press Enter. Use just one window. Check the final copy.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\Run-Windows.cmd).Hash.ToLowerInvariant()
+(Get-FileHash -Algorithm SHA256 -LiteralPath .\penrose-windows11.zip).Hash.ToLowerInvariant()
+\end{verbatim}
+}
+Compare all 64 digits for each name with the Mac result. Uppercase and lowercase letters are equivalent. Stop on any error or difference. Keep the checked files unchanged. Only after both match run\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd check
+$LASTEXITCODE
+\end{verbatim}
+}
+6. After each launcher command, enter \$LASTEXITCODE immediately. Continue only with 0. The launcher checks the ZIP, extracts it once into M31\char45{}Windows11 in your user folder, checks the files, installs Python 3.12 and the required packages in a separate environment and checks Windows and Rust. Require “Windows and input checks passed”. If a file is missing, open the correct folder and copy both files again.\par\vspace{5pt}
+7. Choose exactly one method. For automatic execution, run these commands. Wait for the prompt.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd resume
+$LASTEXITCODE
+\end{verbatim}
+}
+For manual execution of a new session, run one line at a time. Check \$LASTEXITCODE after each line. Use prepare only to start a new session. It moves earlier records aside. The program downloads the specified rustSolveIt source and compiles it before the kernel test.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd prepare
+.\Run-Windows.cmd 1
+.\Run-Windows.cmd 2
+.\Run-Windows.cmd 3
+.\Run-Windows.cmd 4
+.\Run-Windows.cmd 5
+.\Run-Windows.cmd 6
+.\Run-Windows.cmd 7
+.\Run-Windows.cmd 8
+.\Run-Windows.cmd 9
+.\Run-Windows.cmd collect
+\end{verbatim}
+}
+Group number n selects positions 3n minus 2 through 3n inclusive in filename order. The program clears stored outputs. It compares the computed values with the examples and the expected counts of comparisons in the finite checks. A second program checks the notebook metadata, the complete group records and the assembled archive.\par\vspace{5pt}
+\major{Researcher 3. Verify and preserve the results}{unit9}\pdfbookmark[0]{Researcher 3. Verify and preserve the results}{navunit9}
+8. Require “PASS. Preserve” followed by a path and exit code 0 from resume or collect. Check the archive again and locate it. Require “Consistent Windows evidence for 27 notebooks and 242 values.” and exit code 0. Copy Windows\char45{}evidence.zip to a separate folder or the Mac. Keep it private. It contains numerical results, times, system and compiler information and file identifiers.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd review
+$LASTEXITCODE
+Get-Item -LiteralPath "$HOME\M31-Windows11\build\Windows-evidence.zip"
+\end{verbatim}
+}
+9. After an interruption, reopen the copied handoff folder in File Explorer. Type powershell in its address bar and press Enter. Save the first error. Check the Internet connection and free space. The status command lists records without checking the results. Resume runs missing groups and repeats collection. Require a new success message and check the archive.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd status
+$LASTEXITCODE
+.\Run-Windows.cmd resume
+$LASTEXITCODE
+.\Run-Windows.cmd review
+$LASTEXITCODE
+\end{verbatim}
+}
+10. A separate process prepares the kernel, runs one group or collects the results. Each such process has 270 seconds. If it times out, close other applications and retry resume. If the compiler, release, files or records changed, close JupyterLab, preserve the entire M31\char45{}Windows11 folder under a new name and start a fresh check and resume. For a missing linker, repair the C++ workload. For an unsupported processor use a compatible PC. Keep the first error if the problem persists. Never report a failed run as successful.\par\vspace{5pt}
+11. Optional interactive work after verification uses practice copies. Run this command, keep PowerShell open and use the local browser address printed there. Keep its access token private.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+.\Run-Windows.cmd open
+\end{verbatim}
+}
+Menu names may vary by version. In JupyterLab open a file in notebooks/practice. Choose posim if prompted. Read the first cell. Use Shift + Enter to execute one cell or Run, Run All Cells to execute in order. Save only practice copies. Close JupyterLab with File, Shut Down or press Ctrl + C in PowerShell and confirm shutdown.\par\vspace{5pt}
 \end{document}

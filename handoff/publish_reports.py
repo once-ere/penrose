@@ -36,6 +36,19 @@ elif KIND == "windows":
     INPUTS = [
         HOME / "tests.txt",
         HOME / "penrose-windows11.zip",
+        *[
+            HOME / n
+            for n in (
+                "package.py",
+                "guide.py",
+                "verify_copy.py",
+                "Run-Windows.cmd",
+                "Run-Extracted.cmd",
+                "publish_reports.py",
+            )
+        ],
+        ROOT / "notebooks/author/windows_control.py",
+        ROOT / "notebooks/author/finite.py",
         ROOT / "notebooks/results/windows-compatibility.txt",
         *(
             ROOT / "notebooks" / name
@@ -476,6 +489,12 @@ def scientific_row(row, text, local_id):
 
 def register():
     evidence = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in INPUTS}
+    if KIND == "stop":
+        # Earlier stop records describe an immutable version of the programs.
+        for name in ("notebooks/windows11.py", "handoff/tests.txt"):
+            evidence[name] = digest(
+                subprocess.check_output(["git", "show", "57cb9c0:" + name], cwd=ROOT)
+            )
     report = {}
     for doc in DOCS:
         md = (ROOT / (doc + ".md")).read_text()
@@ -506,37 +525,26 @@ def register():
                     "reference": text.partition("**Record.** ")[2],
                 }
             if KIND == "windows":
-                if text.startswith("**Record.**"):
-                    row["reference"] = (
-                        "Git 63749df and 8a9f1e4, handoff/package.py function package, notebooks/lab.py SOURCES."
-                        if "Git revision" in text
-                        else "57cb9c0 page 2. Session authorization to resume and creation event for windows_resumption. 8a9f1e4 notebooks/windows11.py lines 155-180, notebooks/transfer.py lines 98-130."
-                    )
-                elif row["status"] == "computed":
+                release = "f4e6980"
+                if row["status"] == "computed":
+                    check(found[2] == release, "Incorrect Windows revision")
                     row["reference"] = {
-                        "W10": "handoff/tests.txt lines 1-5, handoff/package.py check and notebooks/review_windows.py expected",
-                        "W11": "handoff/tests.txt lines 2-6, handoff/package.py check",
-                        "W03": "notebooks/results/windows-compatibility.txt lines 1-40, notebooks/author/windows_control.py main",
+                        "W10": "handoff/tests.txt lines 1-7,10. handoff/package.py package and check, handoff/verify_copy.py test_release, notebooks/author/finite.py program. ZIP and manifest SHA-256 in handoff/Run-Windows.cmd lines 6 and 7.",
+                        "W11": "handoff/tests.txt lines 2-6. handoff/package.py check and notebooks/review_windows.py compare",
+                        "W03": "notebooks/results/windows-compatibility.txt lines 1-40 and notebooks/author/windows_control.py main. Compared with the freshly extracted handoff archive on macOS.",
+                        "W12": "handoff/tests.txt line 8 and handoff/verify_copy.py powershell. PowerShell on macOS, no native command interpreter test.",
+                        "W13": "handoff/tests.txt line 9 and handoff/verify_copy.py test_release. Temporary artificial data only.",
                     }[found[1]]
                 elif not text.startswith(("#", "---")):
                     row = {
                         "text": text,
                         "status": "cited",
-                        "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation.",
+                        "reference": release
+                        + " handoff/Run-Windows.cmd and Run-Extracted.cmd, handoff/guide.py procedure, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Git 63749df notebooks/lab.py prepare and test_bridge. Windows installation instructions on git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation. Procedures, not native observations.",
                     }
-                    if "Get-FileHash" in text or "Copy and check the archive" in text:
-                        row["reference"] = (
-                            "8a9f1e4, handoff/tests.txt line 7 and ledger inputs entry handoff/penrose-windows11.zip."
-                        )
-                    if "JupyterLab" in text or "notebooks\\lab.py" in text:
-                        row["reference"] = (
-                            "63749df notebooks/lab.py main, prepare and test_bridge."
-                        )
-                    if doc.startswith("provenance/") and (
-                        "Mac" in text or "handoff/" in text or "XeLaTeX" in text
-                    ):
-                        row["reference"] = (
-                            "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
+                    if doc.startswith("provenance/"):
+                        row["reference"] += (
+                            " handoff/package.py and verify_copy.py, handoff/publish_reports.py register, gate, test, compile_all. Session 23 December 2026, user Windows handoff authorization, appointment and reports of handoff_physics_terms, windows_instruction_audit and windows_provenance_audit."
                         )
             if KIND == "stop":
                 source = {
