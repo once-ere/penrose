@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.82in,bottom=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{sea}{HTML}{076968}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Vacuum calculation provenance\hfill 01\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Real-time calculation handoff\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Purpose and stopping point\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Project rule A5, page 1. Activity history, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The request began at 00:14:53 coordinated universal time. The trajectory commands finished before 00:19:40. The published result is commit 0b40a94 on main. At 00:21:12 the aggregate task had passed 360 seconds. Each trajectory command had already exited. The next calculations are the classification of minima, a comparison in five languages and a quantum test in a finite volume.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}What the programs model\par}\nobreak{\sffamily\footnotesize\color{sea}Assumed / Model assumption or research question. NOT COMPUTED\par}\nobreak\vspace{3pt}
+M31 is flat space-time with three spatial dimensions and one time dimension. The calculation retains two spatially constant real scalar amplitudes and two spatial gauge potentials. The isolated system and a comparison with linear damping start from the same data. In the comparison we assume a force proportional to the negative of each velocity.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Why two commands are needed\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD04 through VD06 at 0b40a94\par}\nobreak\vspace{3pt}
+The local Wolfram kernel differentiated the potential and solved the equations with the implicit differential-algebraic solver IDA. The first isolated trajectory failed a refinement tolerance of $10^{-4}$ when both solver goals were 9 in one run and 11 in the other. Setting both goals to 11 and then to 12 gave a maximum absolute difference across sampled amplitudes, potentials, velocities and accumulated energy loss of $3.38\times10^{-5}$ to three significant digits. Python estimated derivatives from retained samples at interior times and tested all nine equations. Over eight runs the largest absolute residual was below $2\times10^{-8}$.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Reproduce from the project directory\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Local execution on 23 December 2026. NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+cd physics/vacuum
+gtimeout 100 /Applications/WolframScript.app/Contents/MacOS/wolframscript \
+  -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
+  -file mathematica/evolution.wls
+python python/trajectory.py | tee results/trajectory.txt
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Independent language review\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Activity history, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The reviewer /root/vacuum\_language distinguished the symmetry of a fixed scalar representative from a quantum expectation value. Compare the creation event and the reviewer's reply in the activity history.\par
+\end{document}

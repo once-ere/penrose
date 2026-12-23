@@ -2723,5 +2723,50 @@
         ]
       ]
     ]
+  },
+  "M31-vacuum-handoff": {
+    "title": "M31  /  Vacuum calculation provenance",
+    "pages": [
+      [
+        "Real-time calculation handoff",
+        [
+          [
+            "cited",
+            "Project rule A5, page 1. Activity history, 23 December 2026 / NOT COMPUTED",
+            "Purpose and stopping point",
+            "The request began at 00:14:53 coordinated universal time. The trajectory commands finished before 00:19:40. The published result is commit 0b40a94 on main. At 00:21:12 the aggregate task had passed 360 seconds. Each trajectory command had already exited. The next calculations are the classification of minima, a comparison in five languages and a quantum test in a finite volume.",
+            "prose"
+          ],
+          [
+            "assumed",
+            "Model assumption or research question. NOT COMPUTED",
+            "What the programs model",
+            "M31 is flat space-time with three spatial dimensions and one time dimension. The calculation retains two spatially constant real scalar amplitudes and two spatial gauge potentials. The isolated system and a comparison with linear damping start from the same data. In the comparison we assume a force proportional to the negative of each velocity.",
+            "prose"
+          ],
+          [
+            "computed",
+            "VD04 through VD06 at 0b40a94",
+            "Why two commands are needed",
+            "The local Wolfram kernel differentiated the potential and solved the equations with the implicit differential-algebraic solver IDA. The first isolated trajectory failed a refinement tolerance of $10^{-4}$ when both solver goals were 9 in one run and 11 in the other. Setting both goals to 11 and then to 12 gave a maximum absolute difference across sampled amplitudes, potentials, velocities and accumulated energy loss of $3.38\\times10^{-5}$ to three significant digits. Python estimated derivatives from retained samples at interior times and tested all nine equations. Over eight runs the largest absolute residual was below $2\\times10^{-8}$.",
+            "prose"
+          ],
+          [
+            "cited",
+            "Local execution on 23 December 2026. NOT COMPUTED",
+            "Reproduce from the project directory",
+            "cd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\ncd physics/vacuum\ngtimeout 100 /Applications/WolframScript.app/Contents/MacOS/wolframscript \\\n  -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \\\n  -file mathematica/evolution.wls\npython python/trajectory.py | tee results/trajectory.txt",
+            "command"
+          ],
+          [
+            "cited",
+            "Activity history, 23 December 2026 / NOT COMPUTED",
+            "Independent language review",
+            "The reviewer /root/vacuum_language distinguished the symmetry of a fixed scalar representative from a quantum expectation value. Compare the creation event and the reviewer's reply in the activity history.",
+            "prose"
+          ]
+        ]
+      ]
+    ]
   }
 }
