@@ -1,6 +1,16 @@
 SPIN2 real domain 40, ranks of spin equation, divergence, cyclic sum and combined system = 16 16 16 16
 SPIN1 real domain 24, ranks of spin equation, divergence, cyclic sum and combined system = 8 4 4 8
 TRACEFORM dilation pairing 1, trace norm 2, rotation pairing -1, current coefficient 1/4
+PAIRING two-mode energies 0,1,1,2-U and invariant pair average zero. Pair number is one on the doubly occupied state.
+FLUX exact independent-face expectations (t/(1+t))^area for t=0,1,3 and areas 1,2,3
+POLAR unitary congruence and infinitesimal Gram matrix diag(2,2,0,8)
+WARD transverse projector is idempotent of trace three. Regular and singular form factors scale differently.
+FREEDOM stationary axial contact coefficient -b^2/(4a), vacuum offset and free initial comoving abundance
 TRACEFORM trace pairing 1 and singular value sum 2
 SPIN2 real nullity 24, tensor equations verified
 SPIN1 real nullity 16, tensor equations verified
+PAIRING independent exterior-algebra action and finite group average
+FLUX symbolic cyclic convolution at areas 1,2,3
+POLAR symbolic quadratic form in four generator coefficients
+WARD tensor identity for four independent momentum components
+FREEDOM symbolic auxiliary equation, vacuum stress and continuity law

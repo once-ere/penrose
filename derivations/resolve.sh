@@ -21,11 +21,11 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 cp results/witness-mathematica.txt build/mathematica.txt
 for lang in c rust python javascript mathematica; do
   cmp build/python.txt "build/$lang.txt"
-  awk 'NF!=2 || $1!=NR || $2<1 {exit 1} END{if(NR!=3)exit 1}' "build/$lang.txt"
+  awk 'NF!=2 || $1!=NR || $2<1 {exit 1} END{if(NR!=8)exit 1}' "build/$lang.txt"
 done
 "$wolfram" -local "$kernel" -file "$root/derivations/mathematica/resolve.wls" >build/symbolic.txt
-grep '^SPIN1 real nullity 16' build/symbolic.txt
-test "$(wc -l <build/symbolic.txt)" -eq 3
+grep '^FREEDOM symbolic' build/symbolic.txt
+test "$(wc -l <build/symbolic.txt)" -eq 8
 dest="$root/derivations/results"
 for lang in c rust python javascript mathematica; do
    cp "build/$lang.txt" "$dest/resolve-$lang.txt"
