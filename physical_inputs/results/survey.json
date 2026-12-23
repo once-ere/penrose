@@ -1,0 +1,460 @@
+{
+  "baseline": "5f8b6df",
+  "sources": [
+    {
+      "file": "NASH/context_M31.md",
+      "line": 8,
+      "text": "**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.",
+      "subject": "coverage",
+      "related_checks": [
+        "SURVEY"
+      ],
+      "scope": "Inherited claims require individual proofs. No global certification."
+    },
+    {
+      "file": "NASH/context_M31.md",
+      "line": 18,
+      "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
+      "subject": "pair",
+      "related_checks": [
+        "LINK"
+      ],
+      "scope": "Renormalized action, state, tuning with regulator, phase observable and order of limits."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity rev2.md",
+      "line": 28,
+      "text": "**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.",
+      "subject": "coverage",
+      "related_checks": [
+        "SURVEY"
+      ],
+      "scope": "Inherited claims require individual proofs. No global certification."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity rev2.md",
+      "line": 38,
+      "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
+      "subject": "pair",
+      "related_checks": [
+        "LINK"
+      ],
+      "scope": "Renormalized action, state, tuning with regulator, phase observable and order of limits."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity rev2.md",
+      "line": 1332,
+      "text": "**PAIR at 6444612.** On the normalized symmetric combination of the two opposite internal labels, the three products of the generators $\\tau_\\iota/2$ have expectation values $1/4,1/4,-1/4$, respectively. The product of the two unit number generators gives 1. These are internal matrix elements. Vector masses, screening and binding energies are NOT COMPUTED by this test.",
+      "subject": "matching",
+      "related_checks": [
+        "CHARGE",
+        "AXIAL",
+        "MEDIUM"
+      ],
+      "scope": "Microscopic vertices, scattering and screening parameters, density, neutralization and regulator."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 5,
+      "text": "abstract: \"We examine a proposed hidden Dirac doublet on M31. Its direct product gauge group has hidden isospin, hidden number and a noncompact factor. We study a proposed pseudoscalar condensate, pairing at finite density, a candidate gravitational connection and cosmological estimates. The calculation of the pairing gap assumes a specified regulator and background. The exchange estimate depends on screening. The quoted vacuum energy estimate has the opposite sign to the observed positive density. These are manuscript hypotheses and historical results, NOT COMPUTED in this edition except for the explicitly identified algebraic checks.\"",
+      "subject": "summary",
+      "related_checks": [
+        "LINK",
+        "MASS",
+        "SPECTRUM",
+        "AXIAL",
+        "STAR",
+        "RADIUS",
+        "OFFSET",
+        "RELIC"
+      ],
+      "scope": "Different models under explicit assumptions. A common continuum theory and its matching data remain open."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 10,
+      "text": "**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.",
+      "subject": "coverage",
+      "related_checks": [
+        "SURVEY"
+      ],
+      "scope": "Inherited claims require individual proofs. No global certification."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 20,
+      "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
+      "subject": "pair",
+      "related_checks": [
+        "LINK"
+      ],
+      "scope": "Renormalized action, state, tuning with regulator, phase observable and order of limits."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 192,
+      "text": "where UNK is the original placeholder for an incompletely specified stabilizer factor. The proposed dimension nine and global group are NOT COMPUTED. In the **Higgs mechanism**, a gauge field of a broken",
+      "subject": "global",
+      "related_checks": [
+        "CENTRE"
+      ],
+      "scope": "All matter representations, including their action on central elements."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 205,
+      "text": "**PAIR at 6444612.** On the normalized symmetric combination of the two opposite internal labels, the three products of the generators $\\tau_\\iota/2$ have expectation values $1/4,1/4,-1/4$, respectively. The product of the two unit number generators gives 1. These are internal matrix elements. Vector masses, screening and binding energies are NOT COMPUTED by this test.",
+      "subject": "matching",
+      "related_checks": [
+        "CHARGE",
+        "AXIAL",
+        "MEDIUM"
+      ],
+      "scope": "Microscopic vertices, scattering and screening parameters, density, neutralization and regulator."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 230,
+      "text": "$\\varepsilon_k=\\sqrt{k^2+M_{\\rm background}^2}$, each four times. The quoted degeneracy is NOT COMPUTED here.",
+      "subject": "count",
+      "related_checks": [
+        "FERMION"
+      ],
+      "scope": "Multiplicity in the paired matrix at specified background only."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 292,
+      "text": "Here brackets denote commutators. A decomposition using $a_{{\\rm Lord},\\hat a\\hat b}{}^{\\hat e}$ requires a specified bivector normalization. The proposed auxiliary term, the Yang-Mills coefficients in 4-16 and 4-32 and the coefficient of curvature in 4-48 are NOT COMPUTED. No verification of the remaining equations is implied.",
+      "subject": "connection",
+      "related_checks": [
+        "LORD",
+        "FORMS"
+      ],
+      "scope": "Local normalization for the specified frame and spin conventions. Global integrability needs separate hypotheses."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 299,
+      "text": "Its compatibility with the chosen normalization is NOT COMPUTED. In the proposed group this Lorentz factor lies in SU(2,2). The gauge fields of the",
+      "subject": "connection",
+      "related_checks": [
+        "LORD",
+        "FORMS"
+      ],
+      "scope": "Local normalization for the specified frame and spin conventions. Global integrability needs separate hypotheses."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 347,
+      "text": "The source reports the following proposals and estimates, NOT COMPUTED here except where explicitly marked. They include a two-stage breaking to the Lorentz factor and a hidden circle,",
+      "subject": "summary",
+      "related_checks": [
+        "LINK",
+        "MASS",
+        "SPECTRUM",
+        "AXIAL",
+        "STAR",
+        "RADIUS",
+        "OFFSET",
+        "RELIC"
+      ],
+      "scope": "Different models under explicit assumptions. A common continuum theory and its matching data remain open."
+    },
+    {
+      "file": "definitions/toward_quantum_gravity.md",
+      "line": 409,
+      "text": "**Custodial symmetry.** The surviving hidden circle generated by $T_{{\\rm hidden},3}$. The proposed protection of the third vector mass is NOT COMPUTED.",
+      "subject": "pole",
+      "related_checks": [
+        "CHARGE",
+        "SPECTRUM",
+        "MEDIUM"
+      ],
+      "scope": "Momentum and frequency dependence, state, vertices, interactions and continuation of the response."
+    }
+  ],
+  "prior_report": [
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 9,
+      "text": "**INDEX at 00e1eab.** Three editions at revision 63749df contain fifteen explicit occurrences of NOT COMPUTED. The context contributes two, 28 November contributes three and 30 November contributes ten. Each edition also qualifies all inherited assertions lacking a project check. The inventory contains 970 blocks, including headings, definitions and bibliographies. Twenty-one blocks carried a computed designation. The other 949 blocks include both assumptions and unverified claims.",
+      "subject": "coverage",
+      "related_checks": [
+        "SURVEY"
+      ],
+      "scope": "Inherited claims require individual proofs. No global certification."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 19,
+      "text": "**Interpretation.** Each bold identifier names a calculation and its Git revision. A calculation with an assumed coupling tests the consequences of that coupling. A proof from finite matrices applies to the specified representations. Statements outside these scopes remain NOT COMPUTED. Numerical agreement is reported at finite resolution.",
+      "subject": "coverage",
+      "related_checks": [
+        "SURVEY"
+      ],
+      "scope": "Inherited claims require individual proofs. No global certification."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 31,
+      "text": "**NOT COMPUTED.** Which coefficients a particular interacting quantum continuum theory generates requires its renormalized dynamics and a state. A gauge-invariant phase diagnostic, a regulator removal prescription and evidence for the limit are missing. Fixing classical field values alone does not decide this question. The same limitation applies to the context at line 18 and to the 28 and 30 November editions at lines 38 and 20 respectively.",
+      "subject": "pair",
+      "related_checks": [
+        "LINK"
+      ],
+      "scope": "Renormalized action, state, tuning with regulator, phase observable and order of limits."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 43,
+      "text": "**NOT COMPUTED.** The higher interactions of an underlying theory and a gauge-invariant determination of its phase remain open.",
+      "subject": "pair",
+      "related_checks": [
+        "LINK"
+      ],
+      "scope": "Renormalized action, state, tuning with regulator, phase observable and order of limits."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 65,
+      "text": "**NOT COMPUTED.** A determination of the full interacting continuum phase would require a specified ultraviolet completion or controlled limiting prescription, followed by evidence about long-distance correlations. Neither a local charged expectation nor the finite flux model provides that limit.",
+      "subject": "pair",
+      "related_checks": [
+        "LINK"
+      ],
+      "scope": "Renormalized action, state, tuning with regulator, phase observable and order of limits."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 77,
+      "text": "**RESPONSE at fe11915.** The transverse matrices $\\sigma_3\\pm i\\sigma_1$ acquire factors $(\\cos\\theta\\mp i\\sin\\theta)^2$ under a spatial rotation through $\\theta$. These are the two angular weights of magnitude two. Unrestricted nonlinear stability and the quantum gravitational spectrum remain NOT COMPUTED.",
+      "subject": "gravity",
+      "related_checks": [
+        "METRIC",
+        "OFFSET",
+        "FORMS",
+        "STAR"
+      ],
+      "scope": "Gravity action, matter sources, connection constraints and data for a stability problem."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 89,
+      "text": "**LOCAL at 8b64dd1.** NP01 through NP08 address a dilute model including a mobile compensating species. NE01 through NE06 and LV01 through LV05 check finite systems, including charge and flux evolution. The independent comparisons use stored trajectory samples. Matching these models to each other, the many-body ground state and an observed abundance remain NOT COMPUTED.",
+      "subject": "history",
+      "related_checks": [
+        "RELIC",
+        "OFFSET",
+        "LINK",
+        "CHARGE"
+      ],
+      "scope": "Mass and temperature scales, production history, reaction rates and observational likelihood."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 153,
+      "text": "**NOT COMPUTED.** Which potential, if either, describes the interacting medium depends on its full static response. The two-body bounds establish the consequences of explicit choices. The energy of a bound pair in an occupied Fermi sea requires the response and the allowed intermediate states at the specified density.",
+      "subject": "matching",
+      "related_checks": [
+        "CHARGE",
+        "AXIAL",
+        "MEDIUM"
+      ],
+      "scope": "Microscopic vertices, scattering and screening parameters, density, neutralization and regulator."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 175,
+      "text": "**NOT COMPUTED.** No additional matter representation is assumed here. The common kernel and global group for an enlarged theory remain undetermined.",
+      "subject": "global",
+      "related_checks": [
+        "CENTRE"
+      ],
+      "scope": "All matter representations, including their action on central elements."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 187,
+      "text": "**VARIATION at f0bcae4.** Add these derivatives to $(i\\gamma^\\mu D_\\mu-m_{\\rm bare})\\psi$ and set the sum to zero for the indicated terms. Here $D_\\mu$ is the covariant derivative on the doublet and $m_{\\rm bare}$ its bare mass. For a constant example $4I_8+3iQ$, multiplication on both sides by $(3I_8-iQ)/\\sqrt{10}$ gives $5I_8$. This checks the scalar and pseudoscalar mass rotation. The later gravitational action and its missing field equations remain NOT COMPUTED.",
+      "subject": "gravity",
+      "related_checks": [
+        "METRIC",
+        "OFFSET",
+        "FORMS",
+        "STAR"
+      ],
+      "scope": "Gravity action, matter sources, connection constraints and data for a stability problem."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 197,
+      "text": "**FERMION at 7102c43.** The rotation $(I_8-iQ)/\\sqrt2$ preserves $B$ and maps the three internal Pauli matrices by unitary conjugation to $-\\gamma_5\\otimes\\tau_2$, $\\gamma_5\\otimes\\tau_1$ and $I_4\\otimes\\tau_3$. For unpolarized occupations depending only on $h$, the spin traces of $\\gamma^0\\gamma^\\mu\\gamma_5$ against the identity and each Hamiltonian coefficient vanish in both the Python and Wolfram bases. This yields zero axial one-point function in that ensemble. Axial correlations and the later torsion contact coefficient are NOT COMPUTED.",
+      "subject": "gravity",
+      "related_checks": [
+        "METRIC",
+        "OFFSET",
+        "FORMS",
+        "STAR"
+      ],
+      "scope": "Gravity action, matter sources, connection constraints and data for a stability problem."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 205,
+      "text": "**Assumption.** Hold $M$ fixed at this result. Use $\\mu=0.60$ and attraction $G=3.155906$. This includes an assumed contribution of 0.155906 above a contact coefficient of three. Its microscopic derivation remains NOT COMPUTED.",
+      "subject": "matching",
+      "related_checks": [
+        "CHARGE",
+        "AXIAL",
+        "MEDIUM"
+      ],
+      "scope": "Microscopic vertices, scattering and screening parameters, density, neutralization and regulator."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 221,
+      "text": "**NOT COMPUTED.** A common stationary point for these specified expressions does not establish equivalence of the unrestricted quantum effective actions. Determining the physical value of the additional quartic coupling would require a microscopic calculation.",
+      "subject": "functional",
+      "related_checks": [
+        "BRANCH",
+        "MASS",
+        "MEDIUM"
+      ],
+      "scope": "Finite-density subtraction, fields to be varied and higher interaction coefficients."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 227,
+      "text": "**NUM at 227669a.** The resulting frequency is 0.2560822068 and $Z_t=1.802051404$. The value 0.256079 on page 10 of the 30 November edition, line 255, lies outside rounding to six decimals. Twice the printed gap 0.12804111 on that page, line 243, would give 0.25608222. The relation between frequency and gap concerns this local derivative expansion. A discrete pole of the full frequency-dependent response remains NOT COMPUTED.",
+      "subject": "pole",
+      "related_checks": [
+        "CHARGE",
+        "SPECTRUM",
+        "MEDIUM"
+      ],
+      "scope": "Momentum and frequency dependence, state, vertices, interactions and continuation of the response."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 235,
+      "text": "**NUM at 227669a.** Use the energy denominator $E_-+E_+$ for the transition and $2\\varepsilon$ for the subtraction. The resulting estimate $\\langle A[1/(2\\varepsilon)-L/(E_-+E_+)]\\rangle/d_0^2$ is 0.5398196451. This prescription does not reproduce 0.539903. Using the quoted coefficient as input gives $\\sqrt{Z_s/Z_t}=0.5473615450$ for an ungauged phase. The original subtraction and finite twist prescription remain NOT COMPUTED.",
+      "subject": "twist",
+      "related_checks": [
+        "TWIST",
+        "MEDIUM"
+      ],
+      "scope": "Prescription for applying the cutoff during the twist and finite terms in the energy."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 247,
+      "text": "**NUM at 227669a.** Assume the static susceptibility of a free unpaired doublet. For one label the density is $k^3/(3\\pi^2)$ at Fermi momentum $k$. Differentiating with respect to $\\sqrt{k^2+M^2}$ and summing two squared weights of $1/4$ gives screening scale $s_D^2=k\\sqrt{k^2+M^2}/(2\\pi^2)$. At the stated Fermi surface $s_D=0.12025356$. The zero contribution from the two fixed tensors in COMPONENTS at f0c4b4a concerns a different quantity. The interacting pole mass and the response of a paired medium remain NOT COMPUTED.",
+      "subject": "pole",
+      "related_checks": [
+        "CHARGE",
+        "SPECTRUM",
+        "MEDIUM"
+      ],
+      "scope": "Momentum and frequency dependence, state, vertices, interactions and continuation of the response."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 259,
+      "text": "**NOT COMPUTED.** A physical pole would require the full response, its analytic behavior and a state. The unpaired static susceptibility test, the polar medium and the Lorentz-invariant tensor ansatz have different domains. An exact interacting pole mass remains undetermined.",
+      "subject": "pole",
+      "related_checks": [
+        "CHARGE",
+        "SPECTRUM",
+        "MEDIUM"
+      ],
+      "scope": "Momentum and frequency dependence, state, vertices, interactions and continuation of the response."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 315,
+      "text": "**NOT COMPUTED.** These two bounds assume particular static potentials. They do not establish the microscopic exchange weight, in-medium screening or a binding energy in the full interacting field theory.",
+      "subject": "matching",
+      "related_checks": [
+        "CHARGE",
+        "AXIAL",
+        "MEDIUM"
+      ],
+      "scope": "Microscopic vertices, scattering and screening parameters, density, neutralization and regulator."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 355,
+      "text": "**NOT COMPUTED.** Deriving the total exchange from a microscopic action requires a propagator, vertex normalization, subtraction and a prescription for separating induced contact interactions from the fitted attraction. The fitted gap, static screening example and dilute zero use distinct inputs. Combining them as one solution would require a new self-consistent calculation.",
+      "subject": "matching",
+      "related_checks": [
+        "CHARGE",
+        "AXIAL",
+        "MEDIUM"
+      ],
+      "scope": "Microscopic vertices, scattering and screening parameters, density, neutralization and regulator."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 379,
+      "text": "**Interpretation.** These are pointwise identities for compatible covariant derivatives. Existence of global potentials and integrability of a higher-spin evolution system remain NOT COMPUTED.",
+      "subject": "geometry",
+      "related_checks": [
+        "FORMS"
+      ],
+      "scope": "Topology, boundary and curvature constraints for covariant potentials."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 424,
+      "text": "**RADIUS at 1b5561a.** For $R=18$ the two products are 9.94582736 and 9.94582758. The largest difference across all five outer radii is below $2.3\\times10^{-7}$. The change from 16 to 18 is below $4\\times10^{-6}$. These calculations favor 9.946 at three decimal places. The 30 November edition gives 9.948 on page 12, line 309. The difference exceeds rounding at three decimal places. An infinite-domain error bound, stability theorem and relativistic solution remain NOT COMPUTED.",
+      "subject": "sphere",
+      "related_checks": [
+        "RADIUS",
+        "TAIL",
+        "METRIC",
+        "STAR"
+      ],
+      "scope": "Radius bounded for the Newtonian equations. Relativistic fluid needs its equation of state. Stability under general perturbations remains open."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 434,
+      "text": "**NOT COMPUTED.** Four questions require additional physical information. The Penrose continuum phase requires a renormalized action and a gauge-invariant observable with controlled limits. The later doublet's full gravitational dynamics requires the action represented by its gravitational placeholder. The absolute vacuum density requires a normalization condition that fixes the additive constant. Particle abundances require an initial state, production and decay rates, and an expansion history.",
+      "subject": "summary",
+      "related_checks": [
+        "LINK",
+        "MASS",
+        "SPECTRUM",
+        "AXIAL",
+        "STAR",
+        "RADIUS",
+        "OFFSET",
+        "RELIC"
+      ],
+      "scope": "Different models under explicit assumptions. A common continuum theory and its matching data remain open."
+    },
+    {
+      "file": "provenance/M31-derivations.md",
+      "line": 436,
+      "text": "**NOT COMPUTED.** This calculation leaves these four questions unresolved. Repeating a finite calculation cannot fix an omitted physical input or turn a counterexample into a confirmation. The finite derivations here leave the source editions and their historical qualifications unchanged.",
+      "subject": "summary",
+      "related_checks": [
+        "LINK",
+        "MASS",
+        "SPECTRUM",
+        "AXIAL",
+        "STAR",
+        "RADIUS",
+        "OFFSET",
+        "RELIC"
+      ],
+      "scope": "Different models under explicit assumptions. A common continuum theory and its matching data remain open."
+    }
+  ],
+  "blocks": {
+    "Context": 383,
+    "28": 365,
+    "30": 222
+  }
+}
