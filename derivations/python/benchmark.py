@@ -26,6 +26,13 @@ NAMES = [
     "cutDark",
     "cutAll",
     "twiceGap",
+    "screen",
+    "combined",
+    "angular",
+    "binding8",
+    "binding12",
+    "binding16",
+    "weaker16",
 ]
 
 
@@ -40,6 +47,16 @@ def solve(f):
         else:
             hi = x
     return (lo + hi) / 2
+
+
+def binding(size, ratio, mass):
+    # Reduce the overlap to the identity before diagonalizing the Hamiltonian.
+    exps = np.geomspace(1, 250, size)
+    sums = exps[:, None] + exps
+    overlap = 2 / sums**3
+    h = np.outer(exps, exps) * overlap - 2 / sums**2 + 2 * ratio / (sums + mass) ** 2
+    inverse = np.linalg.inv(np.linalg.cholesky(overlap))
+    return np.linalg.eigvalsh(inverse @ h @ inverse.T)[0]
 
 
 def verify(n):
@@ -66,6 +83,19 @@ def verify(n):
     zs = 0.539903
     alpha = (0.25 - 0.3**2) / (4 * math.pi)
     all_sectors = v - 62 / (16 * math.pi**2)
+    kf = math.sqrt(0.36 - m * m)
+    screen = math.sqrt(0.6 * kf / (2 * math.pi**2))
+    combined = math.hypot(mw, d * math.sqrt(2 * zs))
+
+    def average(mass):
+        return math.log1p((2 * kf / mass) ** 2) / (4 * kf * kf)
+
+    exchange = (
+        average(screen) / 4
+        - average(combined)
+        - 0.09 * average(0.6 * d * math.sqrt(2 * zs))
+    )
+    scale = m * alpha**2 / 4
     return [
         m,
         v,
@@ -84,6 +114,13 @@ def verify(n):
         2.2404 / abs(v) ** 0.25,
         2.2404 / abs(all_sectors) ** 0.25,
         4 * d,
+        screen,
+        combined,
+        exchange,
+        *[
+            scale * binding(size, beta, 2 * mw / (m * alpha))
+            for size, beta in [(8, 6.25), (12, 6.25), (16, 6.25), (16, 3.125)]
+        ],
     ]
 
 

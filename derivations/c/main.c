@@ -2,6 +2,26 @@
    by nested brackets, using long doubles for the accumulated sums. */
 #include <stdio.h>
 #include <math.h>
+/* The smallest generalized eigenvalue is the first value at which
+   H - energy S ceases to be positive definite. Test by symmetric elimination. */
+static double binding(int size,double beta,double mass){
+    double lo=-1.,hi=0.,t[16],a[16][16];
+    for(int i=0;i<size;i++) t[i]=pow(250.,(double)i/(size-1));
+    for(int step=0;step<49;step++){
+        const double e=(lo+hi)/2;
+        for(int i=0;i<size;i++)for(int j=0;j<size;j++){
+            const double s=t[i]+t[j], r=s+mass;
+            a[i][j]=2*(t[i]*t[j]-e-s)/(s*s*s)+2*beta/(r*r);
+        }
+        int k=0;
+        for(;k<size&&a[k][k]>0.;k++)
+            for(int i=k+1;i<size;i++)for(int j=k+1;j<size;j++)
+                a[i][j]-=a[i][k]*a[k][j]/a[k][k];
+        if(k<size) hi=e; else lo=e;
+    }
+    return (lo+hi)/2;
+}
+static double angular(double k,double m){return log1p(4*k*k/(m*m))/(4*k*k);}
 static void verify(int n) {
     const double pi=acos(-1.), g=3.155906, h=1./n, factor=h/(2*pi*pi);
     double a=0., b=1., m=0.,d=0.;
@@ -35,11 +55,17 @@ static void verify(int n) {
     }
     const double v=m*m/(2.4*pi*pi)-4*factor*vac, all=v-62/(16*pi*pi);
     const double alpha=.04/pi, zs=.539903;
+    const double kf=sqrt(.36-m*m),screen=sqrt(.6*kf/(2*pi*pi));
+    const double mw=m*sqrt(factor*vec),combined=hypot(mw,d*sqrt(2*zs));
+    const double energy=m*alpha*alpha/4, mass=2*mw/(m*alpha);
     const double values[]={m,v,sqrt(.36-m*m),m*sqrt(factor*vec),d,2*d,
         d*d/g-2*factor*omega,factor*zt,sqrt(zs/(factor*zt)),.6*d*sqrt(2*zs),
-        d*sqrt(2*zs),alpha,-m*alpha*alpha/4,all,2.2404/pow(-v,.25),2.2404/pow(-all,.25),4*d};
+        d*sqrt(2*zs),alpha,-m*alpha*alpha/4,all,2.2404/pow(-v,.25),2.2404/pow(-all,.25),4*d,
+        screen,combined,angular(kf,screen)/4-angular(kf,combined)-.09*angular(kf,.6*d*sqrt(2*zs)),
+        energy*binding(8,6.25,mass),energy*binding(12,6.25,mass),
+        energy*binding(16,6.25,mass),energy*binding(16,3.125,mass)};
     printf("%d",n);
-    for(int i=0;i<17;i++) printf(" %.16g",values[i]);
+    for(int i=0;i<24;i++) printf(" %.16g",values[i]);
     puts("");
 }
 int main(void){verify(16384);verify(65536);return 0;}

@@ -7,7 +7,16 @@ mass=m/.FindRoot[Sqrt[1+m^2]-m^2 ArcSinh[1/m]==5/6,{m,0.3,0.4}];
 vac=mass^2/(2.4 Pi^2)-((2+mass^2)Sqrt[1+mass^2]-mass^4 ArcSinh[1/mass]-2)/(4 Pi^2);
 vec=mass Sqrt[(ArcSinh[1/mass]-1/Sqrt[1+mass^2])/(2 Pi^2)];
 kf=Sqrt[.36-mass^2];
-verify[n_]:=Module[{k,weights,eps,energies,eq,gap,eg,ztime,zspace=.539903,alpha=.04/Pi,all},
+(* Independently diagonalize the exponential-basis matrix pencil.
+   Also integrate the angular average by evaluating its primitive. *)
+binding[size_,beta_,range_]:=Module[{t,s,b,ham},
+  t=N[250^(Range[0,size-1]/(size-1)),40];
+  s=Outer[Plus,t,t];b=2/s^3;
+  ham=b Outer[Times,t,t]-2/s^2+2 beta/(s+SetPrecision[range,40])^2;
+  N[Min[Re[Eigenvalues[{ham,b}]]]]];
+avg[y_]:=(Log[y^2+4 kf^2]-Log[y^2])/(4 kf^2);
+If[!TrueQ[Simplify[D[-Log[w^2+2 k^2(1-t)]/(4 k^2),t]==1/(2(w^2+2 k^2(1-t))) ]],Exit[5]];
+verify[n_]:=Module[{k,weights,eps,energies,eq,gap,eg,ztime,zspace=.539903,alpha=.04/Pi,all,screen,combined,bound},
   k=N[(Range[n]-.5)/n]; weights=k^2/(2 n Pi^2);
   eps=Sqrt[k^2+mass^2];
   energies[d_?NumericQ]:=Sqrt[(eps+#)^2+4 d^2]&/@{-.6,.6};
@@ -16,11 +25,15 @@ verify[n_]:=Module[{k,weights,eps,energies,eq,gap,eg,ztime,zspace=.539903,alpha=
   eg=gap^2/coupling-2 weights.(Total[energies[gap]]-Abs[eps-.6]-eps-.6);
   ztime=weights.Total[energies[gap]^(-3)];
   all=vac-62/(16 Pi^2);
+  screen=Sqrt[.6 kf/(2 Pi^2)];combined=Sqrt[vec^2+2 gap^2 zspace];
+  bound[size_,beta_]:=mass alpha^2/4 binding[size,beta,2 vec/(mass alpha)];
   {n,mass,vac,kf,vec,gap,2 gap,eg,ztime,Sqrt[zspace/ztime],
     .6 gap Sqrt[2 zspace],gap Sqrt[2 zspace],alpha,-mass alpha^2/4,
-    all,2.2404/(-vac)^.25,2.2404/(-all)^.25,4 gap}];
+    all,2.2404/(-vac)^.25,2.2404/(-all)^.25,4 gap,screen,combined,
+    avg[screen]/4-avg[combined]-.09 avg[.6 gap Sqrt[2 zspace]],
+    bound[8,25/4],bound[12,25/4],bound[16,25/4],bound[16,25/8]}];
 data=verify/@{16384,65536};
-If[!MatrixQ[data,NumericQ]||Dimensions[data]!={2,18},Exit[2]];
+If[!MatrixQ[data,NumericQ]||Dimensions[data]!={2,25},Exit[2]];
 Export["build/values-wolfram.txt",data,"Table"];
 (* Integrate the elementary stationary conditions by symbolic differentiation.
    This is a check of antiderivatives. No evolution equation is solved. *)
