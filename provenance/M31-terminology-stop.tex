@@ -1,0 +1,62 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 terminology review}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{23 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont TERMINOLOGY REVIEW / B4}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\clearpage\renewcommand{\partnamehere}{#1}\phantomsection\label{#2}\pdfbookmark[0]{#1}{#2}{\color{ink}\fontsize{21}{25}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\LARGE\bfseries M31 manuscript revision\par}
+Provenance of the terminology review and stop\par\vspace{6pt}
+\minor{Reason for stopping}
+The owner suspended A5 for the application of the conventions to Context M31 and both dated versions of Toward Quantum Gravity. Rule B4 remained in effect. The independent terminology reviewer application\_language stopped after finding an undefined expression in my draft of the 30 November manuscript. The scientific revision stopped before publication.\par\vspace{5pt}
+\src{Cited / Project activity, 23 December 2026 UTC. Owner instruction and rule B4.}
+\minor{The replacement changed the wrong word}
+The source reads “half the ground\char45{}state value”. I intended to qualify the parameter w as the ratio of pressure to energy density for nonzero density. My first replacement searched line 300 for a phrase on line 299. My second replaced the word following the hyphen on line 301. The rejected draft consequently read “half the ground\char45{}ratio value”. That phrase has no defined meaning. It is quoted here solely to identify the error. The original description of the quench must be preserved.\par\vspace{5pt}
+\src{Cited / P. L. Nash, Toward Quantum Gravity, 30 November 2026, page 6. Source lines 299 to 301 at 7deebfc. Draft lines 328 to 330. Archived generator revise.py, lines 215 and 216.}
+\minor{Scope of the review}
+The reviewer application\_language also caught a separate sign transcription error in the octonion example, corrected in the draft before the terminology stop. The reviewers application\_context and application\_early reported remaining distinctions involving spinor dimensions, frame indices, the spin cover, scalar species, chirality and curvature duality. The later manuscript also needs a clear distinction between energy changes at finite density and the vacuum contribution. Review of all three editions remains incomplete. No new physical result is asserted. Physics in this record is NOT COMPUTED.\par\vspace{5pt}
+\src{Cited / Independent reviewer replies in the activity record. The archived 30 November draft, line 52, contains the correction.}
+\clearpage
+\minor{What was preserved}
+At the stop, I saved the working drafts, generator, figure and ledger separately in the ignored directory build/application/b4\char45{}drafts. I restored the original root context, the tracked context and both manuscript sets. Commit d701d83 ties the historical extraction and comparison to their input revision 7deebfc. The manuscript files at d701d83 match 7deebfc.\par\vspace{5pt}
+\src{Cited / Author’s account at the stop. Local manifest in build/application/b4\char45{}drafts. File comparison with 7deebfc and Git status at d701d83.}
+\minor{How to verify the record}
+In a fresh terminal, use the commands below. The program checks the original wording and both editions of this record before typesetting. On the author’s computer it can verify all archived draft digests. To verify reviewer participation, match the creation event for each named reviewer to its independent reply in the activity history.\par\vspace{5pt}
+\src{Assumed / Verification procedure for this record.}
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+python definitions/tools/terminology_stop.py check
+python definitions/tools/terminology_stop.py local
+python definitions/tools/terminology_stop.py build
+\end{verbatim}
+SHA-256 of the local manifest\par
+95f306fb72823bf1501d196a59433a73a581715a658c1469b2a1f21fe645b731
+\end{document}
