@@ -664,6 +664,7 @@
               "line": 18,
               "subject": "Penrose pair",
               "related_tests": [
+                "AC05",
                 "AC06",
                 "LIMITS",
                 "PHASE",
@@ -671,6 +672,7 @@
                 "FLUX"
               ],
               "revisions": {
+                "AC05": "947c818",
                 "AC06": "e9a99a3",
                 "LIMITS": "f0bcae4",
                 "PHASE": "f0bcae4",
@@ -5956,6 +5958,7 @@
               "line": 38,
               "subject": "Penrose pair",
               "related_tests": [
+                "AC05",
                 "AC06",
                 "LIMITS",
                 "PHASE",
@@ -5963,6 +5966,7 @@
                 "FLUX"
               ],
               "revisions": {
+                "AC05": "947c818",
                 "AC06": "e9a99a3",
                 "LIMITS": "f0bcae4",
                 "PHASE": "f0bcae4",
@@ -8346,10 +8350,10 @@
                 "POLAR": "fe37f9e",
                 "SHELL": "f0bcae4",
                 "MEDIUM": "52d3cac",
-                "TRIPLET": "79e4d31",
-                "SHELLMASS": "79e4d31",
-                "THRESHOLD": "79e4d31",
-                "BOUND": "79e4d31"
+                "TRIPLET": "f0c4b4a",
+                "SHELLMASS": "f0c4b4a",
+                "THRESHOLD": "f0c4b4a",
+                "BOUND": "f0c4b4a"
               },
               "disposition": "The earlier shell has explicit temporal and spatial response coefficients. The specified inverse radial response is positive below threshold. With the same internal weights there is a bound state for one static potential and none below zero for another. Screening in the interacting medium requires further input."
             }
@@ -10680,7 +10684,7 @@
                 "NUM": "227669a",
                 "LORD": "f0bcae4",
                 "EXPANSION": "98bfef9",
-                "TRIPLET": "79e4d31",
+                "TRIPLET": "f0c4b4a",
                 "BINDING": "eb9bf20"
               },
               "disposition": "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED."
@@ -10801,6 +10805,7 @@
               "line": 20,
               "subject": "Penrose pair",
               "related_tests": [
+                "AC05",
                 "AC06",
                 "LIMITS",
                 "PHASE",
@@ -10808,6 +10813,7 @@
                 "FLUX"
               ],
               "revisions": {
+                "AC05": "947c818",
                 "AC06": "e9a99a3",
                 "LIMITS": "f0bcae4",
                 "PHASE": "f0bcae4",
@@ -11375,7 +11381,7 @@
               "revisions": {
                 "FIX": "f0bcae4",
                 "GLOBAL": "f0bcae4",
-                "COMPONENTS": "79e4d31"
+                "COMPONENTS": "f0c4b4a"
               },
               "disposition": "Dimensions nine and seven for two specified tensors. Four and eight connected components in the respective direct product stabilizers. Two in each image on the doublet. Physical vacuum selection remains NOT COMPUTED."
             }
@@ -11424,9 +11430,9 @@
                 "NUM": "227669a",
                 "BINDING": "eb9bf20",
                 "WARD": "fe37f9e",
-                "TRIPLET": "79e4d31"
+                "TRIPLET": "f0c4b4a"
               },
-              "disposition": "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied."
+              "disposition": "Internal products, conditional masses, static screening, variational energies and agreement between finite radial calculations. An infinite-domain error bound and the microscopic potential remain NOT COMPUTED."
             }
           ]
         },
@@ -11851,8 +11857,8 @@
                 "BINDING": "eb9bf20",
                 "MEDIUM": "52d3cac",
                 "EXPANSION": "98bfef9",
-                "TRIPLET": "79e4d31",
-                "COMPONENTS": "79e4d31",
+                "TRIPLET": "f0c4b4a",
+                "COMPONENTS": "f0c4b4a",
                 "FIX": "f0bcae4",
                 "GLOBAL": "f0bcae4",
                 "LORD": "f0bcae4",
@@ -12206,9 +12212,9 @@
                 "NUM": "227669a",
                 "POLAR": "fe37f9e",
                 "WARD": "fe37f9e",
-                "COMPONENTS": "79e4d31"
+                "COMPONENTS": "f0c4b4a"
               },
-              "disposition": "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED."
+              "disposition": "The first variations of the two tensors under the third hidden isospin generator vanish. Their covariant gradients give zero mass contribution in this direction. Protection of the full pole and screening in a physical medium remain NOT COMPUTED."
             }
           ]
         },

@@ -44,7 +44,7 @@ limits = {
         "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED.",
     ),
     "Penrose pair": (
-        "AC06 LIMITS PHASE PAIRING FLUX",
+        "AC05 AC06 LIMITS PHASE PAIRING FLUX",
         "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED.",
     ),
     "Shell exchange": (
@@ -53,7 +53,7 @@ limits = {
     ),
     "Exchange": (
         "PAIR LOCAL NUM BINDING WARD TRIPLET",
-        "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied.",
+        "Internal products, conditional masses, static screening, variational energies and agreement between finite radial calculations. An infinite-domain error bound and the microscopic potential remain NOT COMPUTED.",
     ),
     "Stabilizer": (
         "FIX GLOBAL COMPONENTS",
@@ -77,7 +77,7 @@ limits = {
     ),
     "Third vector": (
         "FIX LIMITS NUM POLAR WARD COMPONENTS",
-        "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED.",
+        "The first variations of the two tensors under the third hidden isospin generator vanish. Their covariant gradients give zero mass contribution in this direction. Protection of the full pole and screening in a physical medium remain NOT COMPUTED.",
     ),
 }
 
@@ -99,7 +99,8 @@ revisions = {
     "eb9bf20": "BINDING",
     "52d3cac": "MEDIUM",
     "98bfef9": "EXPANSION",
-    "79e4d31": "TRIPLET COMPONENTS SHELLMASS THRESHOLD BOUND",
+    "f0c4b4a": "TRIPLET COMPONENTS SHELLMASS THRESHOLD BOUND",
+    "947c818": "AC05",
 }
 commits = {i: h for h, codes in revisions.items() for i in codes.split()}
 
