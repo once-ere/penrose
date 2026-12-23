@@ -1,0 +1,6 @@
+macos f656982a9eed262f5d99a7dba1753f3f19171f87
+test-macos.ipynb  2 verified values
+ubuntu c5eb83d9e27a7b3c7fc98823a87686e001121b2c
+test-ubuntu.ipynb  2 verified values
+windows 266393f94aeae2f2bdc30c1062e0d3b69052a5ae
+test-windows.ipynb  2 verified values
