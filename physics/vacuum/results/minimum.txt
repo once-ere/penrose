@@ -1,0 +1,11 @@
+VD01 0 0 V a*v**4/4 + b*z**4/4 curvatures -a*v**2 -b*z**2
+VD01 0 z V a*v**4/4 curvatures -a*v**2 2*b*z**2
+VD01 v 0 V b*z**4/4 curvatures 2*a*v**2 -b*z**2
+VD01 v z V 0 curvatures 2*a*v**2 2*b*z**2
+VD02 mass matrix Matrix([[g*(9*g*x**2 + 4*g*y**2), 4*g*h*y**2], [4*g*h*y**2, 4*h**2*y**2]]) determinant 36*g**2*h**2*x**2*y**2
+VD02 active [0] circle dimension 1 invariants [3]
+VD02 active [1] circle dimension 1 invariants [2]
+VD02 active [0, 1] circle dimension 0 invariants [1, 6]
+VD02 solutions in sixths [(0, 0), (0, 3), (2, 1), (2, 4), (4, 2), (4, 5)] spinor residues 1 5 pair 2 preserved powers 0 3
+VD03 temporal sources 0 0, transverse force 0 0, energy identity residual 0
+VD03 axis forces 0 0, barriers a*v**4/4 b*z**4/4 separatrix residual 0

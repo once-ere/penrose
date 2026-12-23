@@ -1,0 +1,3 @@
+VD01 minimum 0, stationary axes and curvatures verified
+VD02 sixths {{0, 0}, {0, 3}, {2, 1}, {2, 4}, {4, 2}, {4, 5}} scalar residues 0 0, pair kernel {0,3}
+VD03 temporal sources 0 0, transverse and axis forces 0, energy residual 0
