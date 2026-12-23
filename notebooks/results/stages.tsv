@@ -1,0 +1,45 @@
+lessons	commit	stage
+01	adf55025252942ad751668396295564b873feda0	Initial commit
+01	96c694fea89cbd2428beb05f7bfcc3c6f52a689c	Document penrose rules, proposed revisions and provenance
+01	3826a5e9ced328f2a4fddd2c020e2663aed69753	Add the project hard rules in Markdown, LaTeX and PDF
+01	f5efe7bde257fe9580462912ce6e930b58d06732	Publish the hard rules transcription provenance in three formats
+01	21fc3c10a189f8657c0053f09f5e96c3b73c2257	Remove the obsolete rules drafts from the project
+02-09	5f17a26194ff7fb31c5ec343fab17b9751d2b8eb	Document the M31 context, scientific references and limits of verification
+02-09	f7be3cdd16d5ba142bee0ce874ec95cc7d0dec7b	Reconstruct all 104 M31 identifiers with exact algebra and retain the first complete run
+02-09	b92385b3e040b9a2113bc292d97d5bd4b573fe27	Verify the 104 finite reconstructions with five exact arithmetic evaluators
+02-09	2423d8e7ae2ce28a8e9760ca011c7a93a7ff85fc	Independently test each M31 identifier in the local Wolfram kernel
+01,02-09	a12e3864f91631d5557bf5f2a73037d7ac02b1d0	Record the rule B4 interruption and verify the retained five-language results
+01,02-09	2046f27ccd4485232f0aec101466c50738492c1d	Document the language review and the exact mathematical statements behind six labels
+01,02-09	5d8f8f7e4fef39c1eb67d8ff52f289e7cd77667a	Publish verified provenance for all 104 reconstructed checks and identify inferred definitions
+10-11	f4c40ef7020176b12d9bbae294a146a866b88c60	Model the four-component dark spinor with a gravitationally coupled quartic interaction and verify its finite projection
+13-15	352d55f8ed32a08273696f3acabd8f18dc38ba18	Check twistor incidence, conformal curvature, a complex vacuum wave and trapped spheres independently
+10-15,27	87b699e5e2515b73048d4b7a2a1cf5422e6edc9b	Record the verified geometry and spinor calculations at the time boundary
+16-18	2ba44cce11f42b6ddaaaddbbfbd113c51f8794cb	Integrate focusing and Bianchi IX with local IDA and verify exact Kasner transitions and constraints
+10-18	7cf86898035b75ebd54f26bfc82369642310d76a	Reproduce the projected field and Penrose examples with five evaluators and six scientific figures
+10-12	c3f76881668f7d6febf81ecfdead85146b8cadef	Derive the finite mode equations and test a conditional homogeneous collapse model in five languages
+10-18	34be9da2eeef7649d6853364b05aab863c7b5f0f	Define the dark spinor and teach twistor geometry, trapping and oscillatory cosmology with seven figures
+01,27	fd982a590baa57ece20971d4e066ffc2434e8676	Validate the exact test names, comparison counts, solver records and claims before publication builds
+11,27	ce944aa9a4dd6509c212978476a69fb93b0b7027	Document physical test provenance, symbol conventions, Lord equation coverage and references
+01	f7f97b01a97ad0ea5931a24bdc3e745c57775232	Track the existing exclusions for local inputs and build products
+01	de3e3f71add807a20953dd215543b75165c67f3e	Preserve the selected research, archives and older drafts and exclude macOS metadata
+19-20	6269e3fdb2ad3f7843f5b0c5932782b8d918b754	Introduce two dark gauge connections and verify the order-six residual symmetry and vector interactions
+21	36cf33621fe4e1bc0f02af5bbd5828f5dc522db4	Quantize two dark link fluxes and independently test local Gauss constraints, transport and spectral moments
+19-21,27	e0a93a3c284731a2ff159287f7a283f64f4afb67	Retain the gauge calculation commands and record the independent verification boundary
+19-20	f2c874f7067f94eea4bf543a7c4e250f7ee28dc3	Verify dark charges, surviving phases and propagator coefficients in five native implementations
+20-21	cc709d6e142e599e5e755da55b902e2939546d05	Check both vector vertices and the full link spectrum, compare forces and publish the calculated figures
+19-21	2c6c7ef496ae2eca75b457af5e17d07cc2f3a4eb	Specify the charged four-component field, gauge-invariant action, residual quantum numbers and finite spectrum
+19-21,27	13cf09f806191fe7b29bbc302b50f5b1c49ee530	Record gauge model provenance, independent test contracts, scientific references and reproduction commands
+24,27	0b40a94f7233b6333a512aa00cbf81111207a3fd	Resolve homogeneous scalar and gauge dynamics with local IDA and verify energy and nine differential equations independently
+24,27	ba2149bd1be81c0aa9011eb84e947367a7686842	Record the vacuum dynamics handoff, solver refinement and independent derivative tests
+22-24	cada387b6e6b63ea748296bc68ebc58283b148e5	Derive the full tree minimum, stabilizers, mass matrix and energy identities in two symbolic systems
+23	f1b75d617ee5ab3be7ecf0459f6970df07bc31cf	Compare 294 exact constrained minima and their charge subgroups across five languages
+25-26	1040959a9ccd9e53dd76ccedf9b80d2e69496037	Bound the coupled homogeneous quantum vacuum and cross-check the radial spectrum by two discretizations
+24,27	9cdecc883c643538fae3ba3c38b146030df630f1	Reproduce eight trajectories independently with the local pure Rust CVODE package
+22-26	2dd5b4380f5727ebcecf6ce636d1e21762bf2f5e	Verify the capture criterion, gauge phase solution, constrained costs and radial oscillator identities
+22-26	6cd95cd16b1e0aa773cfbce99ecc6e810f768b16	Plot the gauge orbit, energy loss, tested phases and both quantum calculations
+27	6ac3e9f780530e2f1437b71eb277f7619e960252	Rebuild all vacuum tests and reject altered evidence or unregistered claims before publication
+10,25	bf6d482a13d650059b890de522a623d3ce09482b	Verify both spatial Gauss terms and all normal ordered bilinears and quartics on the four-mode vacuum
+27	695fbcf55d1c3844fb16c80d81eba725ab0b043a	Document the vacuum selection evidence, reproducibility checks and excluded reviewer calculation
+24	c2e77aad7d15a91fdf465823ef5c2bf74dbde995	Identify the plotted scalar radius and keep its legend clear of all trajectories
+22-27	dfb9c29ee6c1a68126ab23f498e9f1720182912b	Publish the independently audited M31 vacuum selection manuscript and its registered claims
+27	5cd455b8b385e4e8a66d7b76d083f7259f74187f	Record the authorized IDA and CVODE rerun and completed independent text audits

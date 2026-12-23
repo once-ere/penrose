@@ -1,0 +1,3 @@
+N07  327 pages, 162 correct index destinations, 324 complete page texts
+3537 verbatim command, value and source lines. 68 distinct PowerShell commands parsed
+81 complete comment cells. 726 saved values agree with registered predictions

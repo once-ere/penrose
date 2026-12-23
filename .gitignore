@@ -26,3 +26,7 @@ General relativity from gauge invariance.pdf
 .DS_Store
 ._*
 __MACOSX/
+
+# Generated public lesson manual and private Jupyter working copies
+!/instructions.pdf
+.ipynb_checkpoints/

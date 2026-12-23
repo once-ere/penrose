@@ -1,0 +1,32 @@
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+aarch64
+ubuntu c5eb83d9e27a7b3c7fc98823a87686e001121b2c
+posim passed the Jupyter test. 2 + 3 = 5
+01-evidence.ipynb  5 verified values
+02-events.ipynb  6 verified values
+03-quaternions.ipynb  21 verified values
+04-octonions.ipynb  25 verified values
+05-division.ipynb  14 verified values
+06-rotations.ipynb  22 verified values
+07-boosts.ipynb  17 verified values
+08-spinors.ipynb  25 verified values
+09-bosons.ipynb  14 verified values
+10-dark-spinor.ipynb  5 verified values
+11-connection.ipynb  5 verified values
+12-collapse.ipynb  5 verified values
+13-twistors.ipynb  5 verified values
+14-curvature.ipynb  5 verified values
+15-trapping.ipynb  5 verified values
+16-focusing.ipynb  5 verified values
+17-kasner.ipynb  5 verified values
+18-volume.ipynb  5 verified values
+19-gauge.ipynb  6 verified values
+20-exchange.ipynb  5 verified values
+21-link.ipynb  5 verified values
+22-minimum.ipynb  6 verified values
+23-selection.ipynb  5 verified values
+24-dynamics.ipynb  6 verified values
+25-quantum.ipynb  5 verified values
+26-spectrum.ipynb  5 verified values
+27-audit.ipynb  5 verified values
+PASS  27 notebooks
