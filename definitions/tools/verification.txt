@@ -1,0 +1,14 @@
+Rejected unregistered text in definitions.tex
+Rejected unregistered text in definitions.md
+Rejected unregistered text in definitions-provenance.tex
+Rejected unregistered text in definitions-provenance.md
+Registered originals accepted.
+Distinct glossary headings after normalization: 68
+Lowercase spinor occurrences: [57, 57, 27, 27]
+Four source digests and line counts agree. Glossary labels in both formats: [55, 36]
+Four independent counts: [19730, 20164, 6148, 6395] Distinct forms: 2678
+Matched source spans and citations for 237 quotations. 91 glossary entries, 103 passages, 42 symbol groups and one check description.
+Markdown, LaTeX and PDF agree for all 2022 prose forms and 2678 four-column frequency rows.
+Checked 233 index rows, 376 Markdown links, 348 PDF links and 338 printed page references.
+Provenance PDF text agrees with the registered Markdown.
+Verified 116 pages. Scientific conclusions were not tested.
