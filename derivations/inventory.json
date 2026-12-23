@@ -585,6 +585,12 @@
                 "NUM",
                 "ALG"
               ],
+              "revisions": {
+                "CONTEXT": "00e1eab",
+                "LOCAL": "8b64dd1",
+                "NUM": "227669a",
+                "ALG": "f0bcae4"
+              },
               "disposition": "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED."
             }
           ]
@@ -660,8 +666,17 @@
               "related_tests": [
                 "AC06",
                 "LIMITS",
-                "PHASE"
+                "PHASE",
+                "PAIRING",
+                "FLUX"
               ],
+              "revisions": {
+                "AC06": "e9a99a3",
+                "LIMITS": "f0bcae4",
+                "PHASE": "f0bcae4",
+                "PAIRING": "fe37f9e",
+                "FLUX": "fe37f9e"
+              },
               "disposition": "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED."
             }
           ]
@@ -5862,6 +5877,12 @@
                 "NUM",
                 "ALG"
               ],
+              "revisions": {
+                "CONTEXT": "00e1eab",
+                "LOCAL": "8b64dd1",
+                "NUM": "227669a",
+                "ALG": "f0bcae4"
+              },
               "disposition": "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED."
             }
           ]
@@ -5937,8 +5958,17 @@
               "related_tests": [
                 "AC06",
                 "LIMITS",
-                "PHASE"
+                "PHASE",
+                "PAIRING",
+                "FLUX"
               ],
+              "revisions": {
+                "AC06": "e9a99a3",
+                "LIMITS": "f0bcae4",
+                "PHASE": "f0bcae4",
+                "PAIRING": "fe37f9e",
+                "FLUX": "fe37f9e"
+              },
               "disposition": "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED."
             }
           ]
@@ -8298,13 +8328,22 @@
           "explicit": [
             {
               "line": 1332,
-              "subject": "Exchange",
+              "subject": "Shell exchange",
               "related_tests": [
                 "PAIR",
                 "LOCAL",
-                "NUM"
+                "POLAR",
+                "SHELL",
+                "MEDIUM"
               ],
-              "disposition": "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied."
+              "revisions": {
+                "PAIR": "6444612",
+                "LOCAL": "8b64dd1",
+                "POLAR": "fe37f9e",
+                "SHELL": "f0bcae4",
+                "MEDIUM": "52d3cac"
+              },
+              "disposition": "Polar Higgs response for the earlier shell. Unique screening and binding require an additional interaction model and state. The later exchange model is distinct."
             }
           ]
         },
@@ -10624,6 +10663,12 @@
                 "NUM",
                 "LORD"
               ],
+              "revisions": {
+                "FIX": "f0bcae4",
+                "FERMION": "f0bcae4",
+                "NUM": "227669a",
+                "LORD": "f0bcae4"
+              },
               "disposition": "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED."
             }
           ]
@@ -10663,6 +10708,12 @@
                 "NUM",
                 "ALG"
               ],
+              "revisions": {
+                "CONTEXT": "00e1eab",
+                "LOCAL": "8b64dd1",
+                "NUM": "227669a",
+                "ALG": "f0bcae4"
+              },
               "disposition": "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED."
             }
           ]
@@ -10738,8 +10789,17 @@
               "related_tests": [
                 "AC06",
                 "LIMITS",
-                "PHASE"
+                "PHASE",
+                "PAIRING",
+                "FLUX"
               ],
+              "revisions": {
+                "AC06": "e9a99a3",
+                "LIMITS": "f0bcae4",
+                "PHASE": "f0bcae4",
+                "PAIRING": "fe37f9e",
+                "FLUX": "fe37f9e"
+              },
               "disposition": "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED."
             }
           ]
@@ -11297,6 +11357,10 @@
                 "FIX",
                 "GLOBAL"
               ],
+              "revisions": {
+                "FIX": "f0bcae4",
+                "GLOBAL": "f0bcae4"
+              },
               "disposition": "Dimensions nine and seven for two specified tensors. Full preimages in the stated direct product. Physical vacuum selection remains NOT COMPUTED."
             }
           ]
@@ -11333,8 +11397,17 @@
               "related_tests": [
                 "PAIR",
                 "LOCAL",
-                "NUM"
+                "NUM",
+                "BINDING",
+                "WARD"
               ],
+              "revisions": {
+                "PAIR": "6444612",
+                "LOCAL": "8b64dd1",
+                "NUM": "227669a",
+                "BINDING": "eb9bf20",
+                "WARD": "fe37f9e"
+              },
               "disposition": "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied."
             }
           ]
@@ -11423,6 +11496,9 @@
               "related_tests": [
                 "FERMION"
               ],
+              "revisions": {
+                "FERMION": "f0bcae4"
+              },
               "disposition": "Four per distinct positive branch at nonzero excitation energy, with a separate coincident-root qualification."
             }
           ]
@@ -11588,9 +11664,17 @@
               "subject": "Lord",
               "related_tests": [
                 "LORD",
-                "LOCAL"
+                "LOCAL",
+                "SPIN1",
+                "SPIN2"
               ],
-              "disposition": "Four-component trace, active sign and full antisymmetric summation. Equations 4-26 through 4-29 beyond the derivative test remain NOT COMPUTED."
+              "revisions": {
+                "LORD": "f0bcae4",
+                "LOCAL": "8b64dd1",
+                "SPIN1": "bf183fa",
+                "SPIN2": "bf183fa"
+              },
+              "disposition": "Four-component trace, active sign and full antisymmetric summation. Equations 4-26 through 4-29 verified as pointwise equations on symmetric chiral derivatives. Global integrability remains NOT COMPUTED."
             }
           ]
         },
@@ -11614,6 +11698,10 @@
                 "LORD",
                 "LOCAL"
               ],
+              "revisions": {
+                "LORD": "f0bcae4",
+                "LOCAL": "8b64dd1"
+              },
               "disposition": "The negative one-quarter connection coefficient follows with the selected sign of the derivative and the vector connection."
             }
           ]
@@ -11718,8 +11806,24 @@
                 "FERMION",
                 "NUM",
                 "RADIUS",
-                "LIMITS"
+                "LIMITS",
+                "WARD",
+                "FREEDOM",
+                "BINDING",
+                "MEDIUM"
               ],
+              "revisions": {
+                "LOCAL": "8b64dd1",
+                "VARIATION": "f0bcae4",
+                "FERMION": "f0bcae4",
+                "NUM": "227669a",
+                "RADIUS": "1b5561a",
+                "LIMITS": "f0bcae4",
+                "WARD": "fe37f9e",
+                "FREEDOM": "fe37f9e",
+                "BINDING": "eb9bf20",
+                "MEDIUM": "52d3cac"
+              },
               "disposition": "Finite models and specified examples. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED."
             }
           ]
@@ -12055,8 +12159,17 @@
               "related_tests": [
                 "FIX",
                 "LIMITS",
-                "NUM"
+                "NUM",
+                "POLAR",
+                "WARD"
               ],
+              "revisions": {
+                "FIX": "f0bcae4",
+                "LIMITS": "f0bcae4",
+                "NUM": "227669a",
+                "POLAR": "fe37f9e",
+                "WARD": "fe37f9e"
+              },
               "disposition": "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED."
             }
           ]

@@ -20,7 +20,7 @@ SOURCES = {
 # The line numbers below refer exclusively to the immutable source edition.
 issues = {
     "Context": {8: "General qualification", 18: "Penrose pair"},
-    "28": {28: "General qualification", 38: "Penrose pair", 1332: "Exchange"},
+    "28": {28: "General qualification", 38: "Penrose pair", 1332: "Shell exchange"},
     "30": {
         5: "Abstract",
         10: "General qualification",
@@ -44,11 +44,15 @@ limits = {
         "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED.",
     ),
     "Penrose pair": (
-        "AC06 LIMITS PHASE",
+        "AC06 LIMITS PHASE PAIRING FLUX",
         "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED.",
     ),
+    "Shell exchange": (
+        "PAIR LOCAL POLAR SHELL MEDIUM",
+        "Polar Higgs response for the earlier shell. Unique screening and binding require an additional interaction model and state. The later exchange model is distinct.",
+    ),
     "Exchange": (
-        "PAIR LOCAL NUM",
+        "PAIR LOCAL NUM BINDING WARD",
         "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied.",
     ),
     "Stabilizer": (
@@ -60,22 +64,40 @@ limits = {
         "Four per distinct positive branch at nonzero excitation energy, with a separate coincident-root qualification.",
     ),
     "Lord": (
-        "LORD LOCAL",
-        "Four-component trace, active sign and full antisymmetric summation. Equations 4-26 through 4-29 beyond the derivative test remain NOT COMPUTED.",
+        "LORD LOCAL SPIN1 SPIN2",
+        "Four-component trace, active sign and full antisymmetric summation. Equations 4-26 through 4-29 verified as pointwise equations on symmetric chiral derivatives. Global integrability remains NOT COMPUTED.",
     ),
     "Spin connection": (
         "LORD LOCAL",
         "The negative one-quarter connection coefficient follows with the selected sign of the derivative and the vector connection.",
     ),
     "Summary": (
-        "LOCAL VARIATION FERMION NUM RADIUS LIMITS",
+        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM",
         "Finite models and specified examples. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED.",
     ),
     "Third vector": (
-        "FIX LIMITS NUM",
+        "FIX LIMITS NUM POLAR WARD",
         "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED.",
     ),
 }
+
+
+# Preserve the historical coverage and add check revisions for each
+# explicit question. A revision identifies evidence, never a whole paragraph.
+revisions = {
+    "00e1eab": "CONTEXT",
+    "8b64dd1": "LOCAL",
+    "227669a": "NUM",
+    "e9a99a3": "AC06",
+    "6444612": "PAIR",
+    "f0bcae4": "ALG LIMITS PHASE SHELL FIX GLOBAL FERMION LORD VARIATION",
+    "bf183fa": "SPIN1 SPIN2 TRACEFORM",
+    "fe37f9e": "PAIRING FLUX POLAR WARD FREEDOM",
+    "1b5561a": "RADIUS",
+    "eb9bf20": "BINDING",
+    "52d3cac": "MEDIUM",
+}
+commits = {i: h for h, codes in revisions.items() for i in codes.split()}
 
 
 def run():
@@ -147,6 +169,10 @@ def run():
                             "line": i,
                             "subject": subject,
                             "related_tests": limits[subject][0].split(),
+                            "revisions": {
+                                code: commits[code]
+                                for code in limits[subject][0].split()
+                            },
                             "disposition": limits[subject][1],
                         }
                     )
