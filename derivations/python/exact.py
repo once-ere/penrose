@@ -219,6 +219,14 @@ for d in [-2, 0, 3]:
             eq(z(d * d) / G + 2 * d * F + G * F * F, z((d + G * F) ** 2) / G)
 
 
+# Independently test both first partial derivatives of the difference
+# on the entire sampled stationary set, with G nonzero.
+for F in [-4, 0, 1]:
+    for G in [1, 2, 3]:
+        d = -G * F
+        eq(z(2 * d) / G + 2 * F, 0)
+        eq(2 * z(d) + 2 * z(G) * F, 0)
+
 case("GLOBAL")
 # For any two by two matrix A, A^T epsilon A = det(A) epsilon.
 # Both sides are quadratic. Test all basis vectors and their pairwise sums.

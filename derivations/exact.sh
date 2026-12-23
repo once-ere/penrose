@@ -24,6 +24,9 @@ for lang in python rust c javascript mathematica; do
 done
 paste build/order.txt build/python.txt >results/exact.tsv
 "$runner" -local "$kernel" -file mathematica/exact.wls >build/symbolic.txt
+# Reject diagnostics as well as incomplete execution of symbolic tests.
+test "$(wc -l <build/symbolic.txt)" -eq 8
+if grep -q '::' build/symbolic.txt; then exit 1; fi
 grep '^RESPONSE' build/symbolic.txt
 cp build/symbolic.txt results/symbolic.txt
 cat results/exact.tsv

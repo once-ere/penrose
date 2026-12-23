@@ -18,7 +18,10 @@ algebra=(#.biv)&/@NullSpace[Transpose[defect/@biv]];
 need[Length[algebra]==15];
 ev=Eigenvalues[Table[Tr[x.y],{x,algebra},{y,algebra}]];
 need[{Count[ev,_?Positive],Count[ev,_?Negative]}=={8,7}];
-Print["ALG 15 generators, trace inertia 8 and 7"];
+(* Explicit independent zero tests for all ordered products. *)
+Do[translations=(I #.(id[4]+sign chi)/2)&/@dirac;
+   Do[need[zero[l.r]],{l,translations},{r,translations}],{sign,{-1,1}}];
+Print["ALG 15 generators, trace inertia 8 and 7, all 16 P-P and 16 K-K matrix products zero"];
 spin=Join[{charge,charge.chi},(charge.#.chi)&/@dirac];
 rep[x_]:=Table[Tr[ct[v].(Transpose[x].u+u.x)]/4,{u,spin},{v,spin}];
 rr=rep/@algebra;
@@ -39,7 +42,17 @@ mat=ArrayFlatten[{{h0[k],2 d ct[b]},{2 d b,-Transpose[h0[-k]]}}];
 target=((x^2-k^2-m^2-mu^2-4 d^2)^2-4 mu^2(k^2+m^2))^4;
 need[Expand[CharacteristicPolynomial[mat,x]-target]===0];
 Do[need[zero[Tr[metric.a.chi.u]]],{a,dirac},{u,Join[{id[4],metric},(metric.#)&/@Rest[dirac]]}];
-Print["FERMION full characteristic polynomial and axial traces"];
+(* Compare the polar kernel, all momentum coefficients, and rotated
+   internal generators in the independent diagonal time basis. *)
+need[zero[ct[b].b-id[8]]];
+Do[With[{block=kp[h,id[2]]},
+   need[zero[Transpose[block].b-p b.block]];need[zero[Tr[block]]]],
+   {p,{-1,1}},{h,If[p==1,{metric},(metric.#)&/@Rest[dirac]]}];
+unitary=(id[8]-I q)/Sqrt[2];
+need[zero[Transpose[unitary].b.unitary-b]];
+rotations={-kp[chi,pa[[2]]],kp[chi,pa[[1]]],kp[id[4],pa[[3]]]};
+Do[need[zero[ct[unitary].kp[id[4],pa[[j]]].unitary-rotations[[j]]]],{j,3}];
+Print["FERMION characteristic polynomial, zero axial traces, transpose identities and internal rotations"];
 (* Determine the lift by its commutators in the diagonal basis. *)
 eta=DiagonalMatrix[{1,-1,-1,-1}]; low=eta.dirac;
 w=Array[u,{4,4}]; w=w-Transpose[w];
@@ -52,7 +65,8 @@ Print["LORD vector lift, trace inverse and curvature bracket"];
 need[Simplify[1/Sinh[Log[9]]==9/40 && 1-Coth[Log[9]]==-1/40]];
 need[zero[(t+2 r-2(a+r))^2-(t-2 a)^2]];
 need[zero[Expand[d^2+2 d f gg+gg^2 f^2-(d+gg f)^2]]];
-Print["SHELL PHASE FUNCTIONAL identities"];
+need[zero[((d+gg f)^2/.d->-gg f)]&&zero[D[(d+gg f)^2,d]/.d->-gg f]&&zero[D[(d+gg f)^2,f]/.d->-gg f]];
+Print["SHELL PHASE FUNCTIONAL identities and zero first variation at the matched solution"];
 (* Derive both determinant factors for a complex two by two block.
    Work with independent real and imaginary parts and a real determinant. *)
 a=Array[aa,{2,2}]; b=Array[bb,{2,2}]; e=I pa[[2]];

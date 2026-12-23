@@ -5,6 +5,7 @@ with 'build'. Only 'register' may update the text and evidence ledger.
 """
 
 import json
+import subprocess
 import sys
 
 action = sys.argv[1]
@@ -14,7 +15,7 @@ import publish_reports as paper
 paper.DOCS = ["provenance/M31-science-stop"]
 paper.TITLE = "Scientific review / Interruption"
 paper.LEDGER = paper.HOME / "science-stop.json"
-paper.INPUTS = [
+historical_inputs = [
     paper.ROOT / name
     for name in (
         "HARD-RULES.md",
@@ -24,6 +25,7 @@ paper.INPUTS = [
         "handoff/tests.txt",
     )
 ]
+paper.INPUTS = []
 base_register = paper.register
 base_typeset = paper.typeset
 
@@ -55,6 +57,14 @@ sources = {
 
 def register():
     ledger = base_register()
+    # The record is an account of revision b1549f0. Subsequent checks
+    # can extend the tables without changing the archived evidence.
+    for path in historical_inputs:
+        name = path.relative_to(paper.ROOT).as_posix()
+        data = subprocess.check_output(
+            ["git", "show", "b1549f0:" + name], cwd=paper.ROOT
+        )
+        ledger["inputs"][name] = paper.digest(data)
     for doc in ledger["reports"].values():
         for row in doc["paragraphs"]:
             text = row["text"]
