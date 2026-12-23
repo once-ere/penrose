@@ -28,3 +28,11 @@ do
 done
 cp build/real.txt results/
 printf '%s\n' 'AC01 through AC04 matched in five languages'
+python python/certificate.py >build/certificate.txt
+gtimeout 65 /Applications/WolframScript.app/Contents/MacOS/wolframscript \
+ -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
+ -file mathematica/projection.wls >>build/certificate.txt
+grep 'AC06  Sum of characters' build/certificate.txt
+cp build/certificate.txt results/
+export MPLCONFIGDIR="$PWD/build/mpl" XDG_CACHE_HOME="$PWD/build/cache"
+python python/figure.py

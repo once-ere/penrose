@@ -1,0 +1,4 @@
+AC06  Two integer basis vectors, scalar inverse and sixth-root projection verified
+AC06  169 weights, 578 potentials, two polynomial certificates and dimensions verified
+AC06  Scalar stabilizer order 6, pair stabilizer order 2, all matter annihilator order 1
+AC06  Sum of characters in residue classes 0 through 5 = {6, 0, 0, 0, 0, 0}
