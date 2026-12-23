@@ -2158,5 +2158,43 @@
         ]
       ]
     ]
+  },
+  "M31-gauge-handoff": {
+    "title": "M31  /  Gauge calculation provenance",
+    "pages": [
+      [
+        "Dark gauge calculation handoff",
+        [
+          [
+            "cited",
+            "Execution history, 22 and 23 December 2026, coordinated universal time. Project rule A5, page 1. / NOT COMPUTED",
+            "Stage boundary",
+            "The request started on 22 December at 23:57:27. Both calculations finished by 00:02:28 on 23 December, 301 seconds later. The commands were individually limited to 90 or 100 seconds. The aggregate request extends beyond 360 seconds. No stalled process required termination. The next stage compares five languages and prepares the scientific report.",
+            "prose"
+          ],
+          [
+            "computed",
+            "DG01 through DG08 at 6269e3f and DG09 through DG10 at 36cf336",
+            "Purpose of the commands",
+            "M31 denotes flat space-time with three spatial dimensions and one time dimension. The programs test the two internal circle groups $U(1)_1$ and $U(1)_2$ and the gauge constraints on a finite two-site Hamiltonian. The Python programs use symbolic matrices and ordered fermion states. The Wolfram programs independently use local phase functions and antisymmetric two-particle states. The final comparison command below returned status zero. The corrected DG09 counts for the intentionally incorrect flux shift are 0, 768, 0 and 768 at commit 36cf336.",
+            "prose"
+          ],
+          [
+            "cited",
+            "Local execution, 23 December 2026, coordinated universal time.",
+            "Commands for reproducing the completed stage",
+            "cd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\ncd physics/gauge\ngtimeout 90 python python/gauge.py > results/gauge.txt\ngtimeout 90 python python/link.py > results/link.txt\ngtimeout 100 /Applications/WolframScript.app/Contents/MacOS/wolframscript \\\n  -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \\\n  -file mathematica/gauge.wls\ngtimeout 100 /Applications/WolframScript.app/Contents/MacOS/wolframscript \\\n  -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \\\n  -file mathematica/link.wls\ncmp results/link.txt results/link-wolfram.txt",
+            "command"
+          ],
+          [
+            "cited",
+            "Local activity history, gauge_language, 22 and 23 December 2026. / NOT COMPUTED DG09 at 36cf336.",
+            "Review and correction",
+            "The independent reviewer /root/gauge_language examined terminology only. Its first reply recommended stating the angle period of two pi radians. Its second recommended specifying flux orientation from the first to the second site. Compare the creation event with both replies in the activity history. The DG09 Wolfram diagnostic initially counted stored zeros. The repeated test counts only nonzero entries.",
+            "prose"
+          ]
+        ]
+      ]
+    ]
   }
 }
