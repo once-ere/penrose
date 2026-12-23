@@ -1,0 +1,68 @@
+Adjugate|Use the matrix of transposed cofactors. The two-dimensional example in Context M31, lines 83–86, is a size-specific instance. Keep the matrix size explicit.
+Amplitude mode|A change in the magnitude of a specified collective field. Label its background, normalization and dynamical approximation before attaching a frequency.
+Broken generator|Specify the reference configuration and the generator whose infinitesimal action changes it. Distinguish a prescribed configuration from a selected vacuum.
+Change of representation|State whether the basis change is global or local. Transform the connections when derivatives act on a local basis. Distinguish a spin basis change from a change of coordinates.
+Chirality|For wave curvature reserve duality sign for the eigenvalue label of the Hodge dual. Reserve spinor chirality for the Dirac grading.
+Chirality, left and right chiral|Use the Context M31 left and right eigenblocks. Correct the reversed Weyl labels of 30 November in translated formulas.
+Clifford algebra|Specify the quadratic form, generator range and whether the representation is real or complex. Preserve the separate split and space-time constructions.
+Coframe|Use four independent covectors dual to the frame vectors. Keep both of the split model’s candidate coframes individually named.
+Cold dark matter|Apply the clustering and small-pressure criteria at the stated scale. Require separate evidence for abundance and production.
+Compact group|Use compactness in the group topology. Apply the closed and bounded description only in the specified finite-dimensional matrix space.
+Completeness identity|Name the vector and spinor domains and contraction. Keep the split eight-direction identity separate from the four-dimensional restriction.
+Complexified octonion (bi-octonion)|Use quaternion pairs over the complex numbers with the Cayley–Dickson multiplication. Translate the later multiplication table first.
+Complexified quaternion (bi-quaternion)|Allow complex scalar coefficients commuting with the quaternion units. Reserve a distinct name for a real quaternion of unit norm.
+Composite scalar|Specify the Lorentz action on the product and separately any particle interpretation. State invariance under spatial rotations separately.
+Condensate|Identify which operator or classical amplitude is used, the state, the approximation and any gauge choice. Separate macroscopic occupation from a chosen field expectation.
+Connection|Specify the representation, derivative sign and whether the connection acts on a frame, spin index or internal index.
+Cooper pair|Use a correlated pair of fermions near a Fermi surface. State a vacuum bound-state condition separately whenever intended.
+Cornwall--Jackiw--Tomboulis method|Use a stationary functional of mean fields and full two-point functions. Specify the retained channels and truncation before comparing values.
+Cosmological constant|Specify a geometric coefficient in the gravitational equation or a matter energy density, with sign and normalization for moving the term between sides.
+Curvature|Give the connection and index order. Distinguish the curvature of a gauge connection from the coordinate Riemann tensor and its contractions.
+Custodial symmetry|Identify both the surviving group and the observable. Use global diagonal group for the classical earlier example and hidden isospin circle for the later claim.
+Dark energy|Use the observational acceleration criterion. State a constant vacuum contribution as one candidate mechanism.
+Dark energy, dark matter|Separate the expansion and clustering tests. Neither a particle label nor a condensate label establishes a cosmological identification.
+Dark spinor|Preserve the four-component Penrose field. Qualify each manuscript’s larger multiplet by date and by classical or quantum status.
+Dirac spinor|Use a four-component complex column built from one Weyl column of each chirality. Add internal multiplicity separately.
+Effective potential|Name its arguments, regularization, variational approximation, reference energy and thermodynamic ensemble.
+Equation of state|Use the relation between pressure and energy density. Use the pressure-to-density ratio only as a parameter where density is nonzero.
+Euclidean spin group in four dimensions|Keep the rotation cover of positive definite four-space separate from the space-time Lorentz cover.
+Fermi-Dirac condensation|Use fermion-pair condensation. Retain the exclusion rule for individual fermion states.
+Fermi--Dirac statistics|Use the fermionic occupation rule for identical one-particle states. Pair occupation is a separate question.
+Gap|Use the infimum of the nonnegative excitation energies on the specified fermionic branch. It may be zero. Distinguish trial gap, order amplitude and energy to create two excitations.
+Gauge group, gauge-covariant derivative|Give the global group including any central quotient, its representation, and the sign of the matrix added to ordinary differentiation.
+Gauge symmetry|Specify which local change of basis acts on which fields. Distinguish redundancy of the description from a global action on states.
+Goldstone mode|Specify the global broken direction and kinetic term. For a gauged direction identify the would-be mode separately.
+Graviton|Reserve the word for a graviton quantum. Describe the classical wave calculation as a calculation of linearized tensor modes.
+Helicity|Use angular momentum projected along the propagation direction, with the state or wave representation specified. Keep the duality convention separate.
+Higgs mechanism|Specify the broken gauge direction, reference field and vector mass term. Require independent evidence of the vacuum and spectrum.
+Hubbard-Stratonovich method|Name the auxiliary variable and the factor it couples to. Distinguish a stationary substitution from the full integral transformation.
+Hubbard--Stratonovich transformation|Use the auxiliary-field integral with its normalization and contour when specified. Specify any stationary approximation separately.
+Isodoublet|Use two internal components with the stated two-dimensional representation. Name the acting group each time.
+Isodoublet of Dirac spinors|Use a separate doublet index on the Dirac field. Place the Dirac index first in the ordered tensor product.
+Isovector, or isospin triplet|Use three internal components with the declared rotation action. Keep space rotations separate.
+Kohn--Sham method|Identify which densities the auxiliary independent-particle system must reproduce. Keep the auxiliary potential distinct from a measured gap.
+Left and right chiral|For Dirac columns use the two chiral eigenspaces. For wave curvature use a named duality eigenspace instead.
+Loop|Require both an identity and unique left and right division. Keep the order and parentheses of nonassociative products.
+Lorentz spin group|Use the connected spin cover with the stated space and time ordering. Distinguish the full orthogonal group including reflections.
+Lorentz super-loop|Use the norm-one complex octonions together with the selected subgroup and automorphism action of Context M31.
+Lorentz super-loop, M31, Moufang loop, super-loop, spinor charge|Expand this cross-reference into the norm-one loop, the event space, the Moufang identities, the selected action and the tangent complement respectively.
+M31|Use the full space of Hermitian complex quaternions with the determinant interval. Distinguish it from the norm-one loop.
+Mean field|Name the averaged operator, state and approximation used for its replacement. A trial field and its stationary value are separate arguments.
+Moufang loop|Use the context’s three identities. Preserve the bracketings in the two dated versions and test them in the same algebra.
+Octonion triality|Specify the permutation of vector and two half-spin actions. Keep the real form and any conjugation of the third map explicit.
+Order parameter|Use a quantity characterizing the order under a specified symmetry. Record the gauge and the distinction between an orientation and an invariant diagnostic.
+Quasiparticle|Use a mode of the specified medium. State its energy branch, background and degeneracy convention.
+Singlet|Name the group under which the state is invariant. Spin, Lorentz and internal singlets are distinct tests.
+Singlet, spin-zero (S = 0) pair|Specify total spin zero and test internal transformations separately. A spin singlet can carry internal indices.
+Spin connection|Give the matrix acting on spinors, its frame convention, and the sign in the derivative. Retain a different name for the frame coefficients.
+Spin-zero pair|Specify spin and orbital symmetry, internal representation and statistics. Keep the operator, its expectation and the pairing kernel separate.
+Spinor charge|Use a tangent direction transforming as a spinor. Mark any identification with an anticommuting field as a physical hypothesis.
+Split octonions|Specify the indefinite real form and its quadratic form. Reserve complexification for extension of the scalars.
+Spontaneous symmetry breaking|State which symmetry acts and how the state is selected. For a gauge model specify the stabilizer and physical diagnostic separately.
+Stabilizer|Use the transformations fixing the named field value or set of values. State whether the group is global, gauged or a quotient.
+Superfluid|For comparing models, specify phase coherence and a stiffness criterion. Record transport without friction as a separate physical question.
+Tetrad (vierbein)|Use an orthonormal frame of four tangent vectors and explicitly name the dual coframe of covectors. State the metric used.
+Torsion|Use the antisymmetric part of the affine connection with the chosen factor in a coordinate basis. Distinguish contorsion, the connection difference.
+Unitary gauge|Name the chosen local representative and its remaining gauge freedom. Retain any hypothesis on the existence of that representative.
+Vacuum energy|Specify the energy density of the chosen ground state, subtraction and additive constant. Keep finite-density grand-potential differences separate.
+Zeugon|Qualify the third hidden isospin vector by the doublet model, state and order of approximation. Reserve $X^1_\mu$ and $X^2_\mu$ for the two Penrose phase connections.

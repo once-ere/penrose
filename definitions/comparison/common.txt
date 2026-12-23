@@ -1,0 +1,67 @@
+1-3|Numeric value only. Retain the associated operator or eigenvalue problem.
+4|Negative multiplicative unit of the specified algebra.
+5|Use zero of the declared scalar, vector or matrix space.
+6-8|Keep the matrix size. Distinguish the underlying spaces and fields of scalars.
+9|Context derivation versus 30 November dilation. Reserve an indexed derivative for a connection.
+10|Free vector field strength in the context and split connection curvature on 28 November. Name the connection explicitly.
+11|Generic or embedded group in the context. Induced metric on 28 November. On 30 November separate the full group, generic quartic coefficient in the substitution on line 144, total pair strength and Newton constant.
+12-15|The same complex quaternion matrix representation with the context basis.
+16|Quadratic composition norm in the context versus hidden fermion-number generator on 30 November.
+17-21|Keep the context coefficient norm and its polarization. Specify real or complex coefficients and the number of arguments.
+22|Split group element on 28 November. On 30 November distinguish the two-dimensional spin lift from a general change of spin basis.
+23|Compact quaternion action or hidden unitary doublet transformation on 28 November. Four-dimensional indefinite-unitary transformation on 30 November.
+24|Space of representation or field values in the context. Mean-field potential on 30 November.
+25|Local coordinate, vector or matrix argument in the context. Distinguish split algebra element, endomorphism and hidden generator on 28 November. Event matrix on 30 November.
+26|Local test matrix or linear map in the context and weak hypercharge on 30 November.
+27|Keep the ordered commutator on the specified space.
+28|Oriented-volume coefficient on 28 November versus momentum cutoff on 30 November.
+29|Hilbert vector in the context versus prescribed pair map on 28 November. Also qualify the later pair operator and the Penrose scalar.
+30|Keep adjoint formation explicit. The generic Dirac row and the row of an interacting doublet refer to different fields.
+31-33|Apply algebra conjugation to the named argument. Preserve the distinction from coefficient conjugation and the Dirac adjoint.
+34|Context Weyl column. On 30 November a Weyl column or the rotated doublet. Reserve a separate name for the Penrose field.
+35|Kronecker delta on the explicitly named index set.
+36|Take the determinant in the matrix space of the argument. Only the event application reads as the interval.
+37|Minkowski metric in the context and 28 November. Use the context rapidity symbol for the later scalar.
+38-40|Keep coordinate Minkowski metric and its inverse with time first.
+41-44|Use the shared complex chiral Dirac representation. The split circle operator has a different name.
+45-50|Keep the context algebra or scalar field. On the norm-one loop specify the extra action as well.
+51-53|Local algebra or loop arguments. Use quaternion factors in the doubling rule and keep their order.
+54|Use algebra conjugation and the quadratic norm with a scalar multiple of the identity.
+55|Second quaternion summand. In the tangent construction use a commuting spinor direction.
+56-58|Use the common quaternion units inside the context and earlier octonion algebra. Apply the signed map to the later cyclic basis.
+59-60|Common octonion units in the second quaternion summand, outside the chosen quaternion subalgebra. Apply the signed map to the later cyclic basis.
+61|Keep the unit complex quaternion and specify the event, spin or automorphism representation.
+62|Quaternion argument in algebra. On 28 November additionally distinguish a prescribed pair orientation.
+63-67|Use a statement-local algebra or loop argument. In M31 sections name an event separately.
+68|Complex conjugation of scalar coefficients.
+69|Hermiticity condition for the event variable.
+70|Second event where specified. Otherwise use a local algebra argument.
+71|General algebra in the context versus a circle charge on 28 November. A later indexed gauge potential is separate.
+72-73|Distinguish spin cover and connected Lorentz image. Preserve the representation.
+74|Specify the action. Spatial spin, loop automorphism, compact quaternion action and hidden doublet are separate uses.
+75-76|Context extension proposals. Distinguish the earlier six-direction gauge construction and eight-direction auxiliary construction.
+77-81|Keep diagonal assembly, displayed signature, permutation sign, trace and transpose. Specify size, index set and representation.
+82|Translation in the context versus a split vector index on 28 November.
+83|Use the common four-dimensional alternating spin factor. Give additional internal factors their own names.
+84|Space-time index in the context and earlier construction. On 30 November a free scalar can be chemical potential.
+85|Keep the declared tensor-factor order. The first index varies more slowly in Context M31.
+86|Ordinary coordinate derivative in the indicated chart.
+87|Use the numerical circle constant in measures and fixed rotation angles. Rename the later pseudoscalar mean field by its internal direction.
+88|Context Dirac column, earlier classical first block or later interacting doublet. Name the representation before taking any adjoint.
+89-92|The same numerical Pauli basis can act on a spin index or an internal index. Use different labels for these actions.
+93|Context rotation angle. On 28 November name the auxiliary circle, spatial rotation and time-dependent orientation separately.
+94|Matrix or component index in the context and in the earlier classical model. Hidden member in the earlier quantum doublet. The later scalar scale factor is a separate variable.
+95|Matrix rows and columns in the context and in the 28 November classical construction. In the quantum pair at lines 1272–1273 use hidden doublet indices.
+96|Speed of light or local twist parameter in the context. On 30 November use dimensionless vacuum coefficient with the specified species.
+97|Test function in the context and Standard Model matter on 30 November.
+98|Generic group element in the context. Earlier auxiliary metric. Later transformation, point-source coupling or Lord coupling.
+99|Group element in the context and imaginary quaternion direction on 28 November. Keep separate from a helicity label.
+100-101|Scalar imaginary unit. Keep the three upright quaternion units separate.
+102|Summed spatial label in the context. Later radial momentum. Keep the context momentum in its sans-serif typeface.
+103-105|Qualify the mass by species, model and approximation. A zero value or nonnegative range does not identify the species.
+106|Earlier energy offset versus later separation. Reserve the context spin-state label for spin sums.
+107-108|Real and imaginary parts of a complex coefficient in the context versus attraction and shell half-width on 28 November.
+109|Earlier Lorentz connection versus later pressure-to-density ratio.
+110|Event coordinate argument in the context versus unknown loop factor in the later division problem.
+111-113|Keep the time and space coordinates of the declared M31 chart.
+114|Second event in the context versus the second unknown loop factor in the later division problem.

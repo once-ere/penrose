@@ -1,0 +1,48 @@
+177|Keep the real quaternion basis. In the cyclic table embed its three imaginary units in positions 1, 2 and 4.
+186|Use the algebra conjugate and the coefficient norm. Require a nonzero norm before division over complex coefficients.
+213|Extend the scalar coefficients to complex numbers and preserve the multiplication table.
+222|Keep the negative imaginary multiple of the spatial Pauli matrices for quaternion units.
+247|Use unit complex quaternion for the determinant-one spin lift. A real unit quaternion is the rotation subgroup case.
+292|Preserve the doubling convention, including the order of both quaternion products.
+320|Preserve the identity component and negate the other seven coefficients for algebra conjugation.
+367|Keep complexification distinct from the real split form.
+387|Use the four imaginary multiples of the second quaternion summand for the split basis.
+399|Use the identity requirement to distinguish a loop from a quasigroup.
+420|Keep each finite loop name attached to its own multiplication law.
+446|Apply the Moufang conditions with explicit parentheses. Retain the context convention for inverses.
+460|Use a local coordinate on the loop only in the tangent construction. Keep it distinct from a space-time event.
+479|Use the tangent Malcev bracket with its stated domain. Keep Lie-algebra brackets on the indicated subalgebra.
+510|Require the subgroup, action and invariant complement in the formalization of a super-loop.
+527|Retain the unit-norm restriction on the complex octonion loop and its selected subgroup.
+549|Distinguish Lorentz tangent directions from the spinor complement.
+569|Use twist charge for the bracket coefficient. Give isospin and gauge weights separate names.
+633|Use the automorphism of the doubled algebra. For the action on events use the Hermitian conjugate on the right.
+661|Use the commuting Weyl doublet for tangent coordinates. Keep the prime attached to this matrix construction.
+681|Distinguish derivations and their representation generators from a physical charge operator.
+732|Keep all events in the Hermitian subspace with unrestricted interval.
+763|Classify separations using the time-positive interval of the reference metric.
+846|Keep parity and time reversal separate from the connected spin lift.
+864|Distinguish space-time translations, their affine matrices, the conformal representation and momentum operators.
+882|Use orthonormal vectors for the flat frame. Name the dual covectors explicitly.
+897|Use momentum on the appropriate mass shell. Specify the species on every mass and energy.
+906|Keep test functions and Fourier kernels separate from the later matter-field name.
+927|Use the defining two-component action for right-handed spinors and its inverse adjoint for left-handed spinors.
+937|Use a left upper block and right lower block. The grading operator is the Dirac chirality matrix.
+976|Distinguish the charge conjugation matrix from its product with the chirality matrix.
+1000|Name the field by its value space and group action. A generic scalar field and a Weyl column require distinct names.
+1008|Distinguish action, density and stationary equations, with a separate sign for terms subtracted as potentials.
+1026|Preserve the free-field scope. Introduce a specified model before replacing partial derivatives by gauge derivatives.
+1049|Give state vectors a Hilbert-space label. Reserve separate names for the prescribed and composite pair fields.
+1063|Name momentum and angular momentum operators by the unitary representation.
+1070|Use the canonical relations for the stated statistics. Preserve creation, annihilation and adjoint roles.
+1092|Reserve Grassmann generators for the exterior algebra. Specify the operator algebra separately.
+1098|Keep fields as operator-valued distributions and state the required test-function interpretation.
+1135|Use separate positive- and negative-frequency mode spinors and preserve phase conventions.
+1166|Keep the free quantum field distinct from a classical column and from the interacting doublets.
+1245|Use Dirac index first and hidden component second. Specify which internal representation is assumed.
+1277|Name the real scalar quantum field by species. Distinguish the complex charged scalars of the project.
+1305|Use two particle families for the complex scalar construction. Specify its charge group.
+1314|Keep the momentum-dependent polarization basis and its phase choice on the vector space.
+1329|Identify the massive vector and its polarization space separately from an internal gauge generator.
+1347|Retain the Coulomb gauge condition for the free massless vector in this section only.
+1363|Keep covariant vector quantization and its state constraint separate from the classical gauge connection.

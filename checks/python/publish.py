@@ -57,7 +57,7 @@ def sources():
     return exact, {key: int(n) for key, _, n in coverage}
 
 def is_notebook(name):
-    return name.startswith(("M31-notebook-","M31-continuum","M31-Windows"))
+    return name.startswith(("M31-notebook-","M31-continuum","M31-Windows","M31-master-provenance"))
 
 def publication_style(name):
     # Select the bundled, disambiguated typeface for all new notebook reports.
@@ -68,6 +68,9 @@ def publication_style(name):
 \setsansfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
 \setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
 \AtBeginDocument{\raggedright}"""
+    if name=="M31-master-provenance":
+        # Preserve the fixed pages and all 51 rows of the historical equation register.
+        setup += r"\AtBeginDocument{\fontsize{9}{10.6}\selectfont}"
     return (start.replace(r"\usepackage[T1]{fontenc}",setup)
             .replace("lmodern,","").replace("11pt","10pt")
             .replace(".93in",".7in").replace(".82in",".66in").replace(".83in",".67in"))

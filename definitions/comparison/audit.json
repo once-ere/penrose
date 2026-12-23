@@ -1,0 +1,66 @@
+{
+  "sources": {
+    "file_digests": 27,
+    "spans": {
+      "Context": 2326,
+      "28": 911,
+      "30": 408
+    },
+    "repeated": 114
+  },
+  "registers": {
+    "context_definitions": 48,
+    "context_symbols_and_labels": 128,
+    "terms": 91,
+    "symbols": 42,
+    "headings": 68
+  },
+  "arithmetic": {
+    "languages": [
+      "python",
+      "rust",
+      "c",
+      "javascript",
+      "mathematica"
+    ],
+    "products": 64,
+    "tests": {
+      "FRAME": 18,
+      "WEYL": 99,
+      "CIRCLE": 32,
+      "PAIR": 304,
+      "CENTER": 9,
+      "CONNECTION": 16,
+      "TRACE": 18,
+      "SPECTRUM": 57,
+      "VACUUM": 72,
+      "STABILIZER": 180,
+      "AUXILIARY": 24
+    }
+  },
+  "editions": {
+    "entries": {
+      "assumed": 314,
+      "computed": 14,
+      "cited": 265
+    },
+    "M31-comparison": {
+      "pages": 61,
+      "links": 13
+    },
+    "M31-comparison-provenance": {
+      "pages": 61,
+      "links": 13
+    }
+  },
+  "master": {
+    "pages": 13,
+    "historical_equations": 51
+  },
+  "unregistered_text_rejected": [
+    "M31-comparison.tex",
+    "M31-comparison.md",
+    "M31-comparison-provenance.tex",
+    "M31-comparison-provenance.md"
+  ]
+}
