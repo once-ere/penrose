@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "HARD-RULES.md": "1e28bfdc69f3c407c3b287b13962293a9f7666feafb1f818f24e6f25c39ee690",
+    "derivations/python/channels.py": "7fb365aea8becdd064cc60dfc332b157db08c40012eb9bfb5eab34faef6d0230",
+    "derivations/mathematica/channels.wls": "d8c25fb842b709ae7cbcf3e623cba12818b6879763eaab77f5197fb7492288f5",
+    "derivations/results/channels.txt": "ec583a818f8e0f1ae20cfc8ab1103d05bfcf9f75493c540ea41668ef12b3d192",
+    "derivations/results/channels.tsv": "0516723be2ec72bdfe4110a1dbd658034644148a5355c5a65df947fa734d78a8",
+    "derivations/results/symbolic.txt": "c3153e9800b8537244fb85016fbf079acfadd87730530ff5d82a1eb2f7bce2f9",
+    "derivations/results/expansion.txt": "511579f8e4228c446f86bf96f0009ed39a9a30b10cdb25937c8f8b7de320ef41",
+    "derivations/inventory.json": "71dcfcf84aed7fcc3cbb7a90f3d5c945715ca32d341e373fb71fbd621db76fa8"
+  },
+  "reports": {
+    "provenance/M31-components-stop": {
+      "paragraphs": [
+        {
+          "text": "---\ntitle: \"Interruption of the M31 symmetry review\"\nauthor: \"Penrose project / Provenance / 23 December 2026 UTC\"\n---",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "# Reason for stopping under rule B4",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The owner authorized resumption after 2612e00 and suspended A5. The independent terminology reviewer derivative_terminology confirmed the previous correction and reported a new B4 violation in line 2 of the output for the check named COMPONENTS. I stopped the scientific work and interrupted the two textual audits.",
+          "status": "cited",
+          "reference": "Owner message after 2612e00, HARD-RULES.md lines 83-92. Session on 23 December 2026 UTC, derivative_terminology message and final answer. Interruption events for final_manuscript and final_provenance."
+        },
+        {
+          "text": "**Record.** I wrote “both third variations zero” in the output label. This quotation identifies the error. I put the ordinal before the word for the operation. The ordinal was intended to identify the generator of a transformation. The label instead described the order of differentiation. The same text is present in line 27 of the Wolfram program published at 79e4d31.",
+          "status": "cited",
+          "reference": "Author account. 79e4d31 derivations/results/channels.txt line 2 and derivations/mathematica/channels.wls line 27."
+        },
+        {
+          "text": "**Definition.** A first variation here means differentiation once with respect to the transformation parameter at zero. The third hidden isospin generator is the generator with index three. Its index does not specify a derivative order.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Definitions for the interruption record. Distinction identified by derivative_terminology in the B4 finding."
+        },
+        {
+          "text": "**COMPONENTS at 79e4d31.** In the two matrix tests let $X$ denote the third hidden isospin generator, $Q$ the fixed endomorphism and $B$ the matrix of the fixed bilinear form. A superscript $\\mathrm T$ denotes transpose. Python and Wolfram each give the zero matrix for $XQ-QX$ and for $X^{\\mathrm T}B+BX$. These are the first variations of the two tensors under the third hidden isospin generator. The disputed output label was already on main at the time of the finding.",
+          "status": "computed",
+          "check": "COMPONENTS",
+          "commit": "79e4d31",
+          "reference": "79e4d31 derivations/python/channels.py lines 91-101, derivations/mathematica/channels.wls lines 21-24, derivations/results/channels.tsv line 2 and derivations/results/channels.txt line 2. The record identifies the label as erroneous. Local manuscript line 227 and proposed ledger line 1159. Session on 23 December 2026 UTC, push and remote main verification at 12:45:22 for 79e4d31 and 12:48:57 for cfd07c1. At the stop, git status and git rev-parse at 12:52:01 UTC showed main at cfd07c1. The origin/main reflog and git merge-base --is-ancestor check at 12:52:59 UTC confirmed 79e4d31 is an ancestor of cfd07c1."
+        },
+        {
+          "text": "## Evidence and outstanding work",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** Revision 98bfef9 corrected the description of one half of the ordinary first derivative. Revision 7102c43 added independent checks and rejection of Wolfram diagnostic messages. Revision cfd07c1 was the last published revision at the interruption. I preserved eight files in matching copies under build/components-stop/rejected and build/components-stop/working. The draft PDFs predate the last text revisions. Neither publication received final clearance.",
+          "status": "cited",
+          "reference": "98bfef9 derivations/results/expansion.txt lines 1-7. 7102c43 derivations/exact.sh and derivations/results/symbolic.txt lines 1-8. cfd07c1 derivations/inventory.json. Session build, registration, cp, cmp and mv events on 23 December 2026 UTC."
+        },
+        {
+          "text": "**Record.** Reviewer final_manuscript reported three remaining issues. They concern the two implementations of the character average, the repeated reference to the third generator, and the distinction between numerical agreement at finite radii and an error bound on an infinite domain. The separate reviewer final_provenance was interrupted before completing the audit.",
+          "status": "cited",
+          "reference": "Session 23 December 2026 UTC, final_manuscript preliminary report on lines 25, 243 and 269 of the preserved Markdown manuscript. Interrupt events for final_manuscript and final_provenance."
+        },
+        {
+          "text": "**NOT COMPUTED.** Complete verification of all inherited claims remains unfinished. The independent scientific reviews stopped with this finding.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Status at interruption under HARD-RULES.md lines 79 and 83-92."
+        },
+        {
+          "text": "**Record.** The independent reviewer components_stop_review was appointed to examine this record and its ledger. To confirm the assignments, inspect the agent creation events, assignments and returned messages in the session. This record documents the required B4 stop.",
+          "status": "cited",
+          "reference": "Creation and appointment of components_stop_review on 23 December 2026 UTC. HARD-RULES.md lines 83-92 and 141."
+        }
+      ],
+      "markdown": "4736e78ffffb001240a8aa084599d8c9979c6370829b50ed4c8b5e350a909ab8",
+      "latex": "22e63f2464cd6a578310daf4794c528b15def628b60cd22dd16fa9cb1aada894"
+    }
+  }
+}

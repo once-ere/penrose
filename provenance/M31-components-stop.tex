@@ -1,0 +1,51 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Symmetry review / Interruption}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Verification and provenance}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries Interruption of the M31 symmetry review\par}\vspace{8pt}
+Penrose project / Provenance / 23 December 2026 UTC\par
+\vspace{14pt}
+\major{Reason for stopping under rule B4}{unit0}\pdfbookmark[0]{Reason for stopping under rule B4}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The owner authorized resumption after 2612e00 and suspended A5. The independent terminology reviewer derivative\_terminology confirmed the previous correction and reported a new B4 violation in line 2 of the output for the check named COMPONENTS. I stopped the scientific work and interrupted the two textual audits.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} I wrote “both third variations zero” in the output label. This quotation identifies the error. I put the ordinal before the word for the operation. The ordinal was intended to identify the generator of a transformation. The label instead described the order of differentiation. The same text is present in line 27 of the Wolfram program published at 79e4d31.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Definition.} A first variation here means differentiation once with respect to the transformation parameter at zero. The third hidden isospin generator is the generator with index three. Its index does not specify a derivative order.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} COMPONENTS at 79e4d31.} In the two matrix tests let $X$ denote the third hidden isospin generator, $Q$ the fixed endomorphism and $B$ the matrix of the fixed bilinear form. A superscript $\mathrm T$ denotes transpose. Python and Wolfram each give the zero matrix for $XQ-QX$ and for $X^{\mathrm T}B+BX$. These are the first variations of the two tensors under the third hidden isospin generator. The disputed output label was already on main at the time of the finding.\par\vspace{5pt}
+\minor{Evidence and outstanding work}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Revision 98bfef9 corrected the description of one half of the ordinary first derivative. Revision 7102c43 added independent checks and rejection of Wolfram diagnostic messages. Revision cfd07c1 was the last published revision at the interruption. I preserved eight files in matching copies under build/components\char45{}stop/rejected and build/components\char45{}stop/working. The draft PDFs predate the last text revisions. Neither publication received final clearance.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Reviewer final\_manuscript reported three remaining issues. They concern the two implementations of the character average, the repeated reference to the third generator, and the distinction between numerical agreement at finite radii and an error bound on an infinite domain. The separate reviewer final\_provenance was interrupted before completing the audit.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} NOT COMPUTED.} Complete verification of all inherited claims remains unfinished. The independent scientific reviews stopped with this finding.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The independent reviewer components\_stop\_review was appointed to examine this record and its ledger. To confirm the assignments, inspect the agent creation events, assignments and returned messages in the session. This record documents the required B4 stop.\par\vspace{5pt}
+\end{document}
