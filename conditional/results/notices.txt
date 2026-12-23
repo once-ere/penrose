@@ -1,0 +1,6 @@
+NOTICES NASH/context_M31.md 2
+NOTICES definitions/toward_quantum_gravity rev2.md 3
+NOTICES definitions/toward_quantum_gravity.md 10
+NOTICES provenance/M31-derivations.md 23
+NOTICES provenance/M31-physical-inputs.md 27
+NOTICES 65 occurrences verified against Git, grep and the earlier inventory where applicable.

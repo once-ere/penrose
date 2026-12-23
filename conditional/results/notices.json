@@ -1,0 +1,728 @@
+[
+  {
+    "file": "NASH/context_M31.md",
+    "line": 8,
+    "text": "**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.",
+    "checks": [
+      "SURVEY"
+    ],
+    "scope": "Qualification of evidence"
+  },
+  {
+    "file": "NASH/context_M31.md",
+    "line": 18,
+    "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity rev2.md",
+    "line": 28,
+    "text": "**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.",
+    "checks": [
+      "SURVEY"
+    ],
+    "scope": "Qualification of evidence"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity rev2.md",
+    "line": 38,
+    "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity rev2.md",
+    "line": 1332,
+    "text": "**PAIR at 6444612.** On the normalized symmetric combination of the two opposite internal labels, the three products of the generators $\\tau_\\iota/2$ have expectation values $1/4,1/4,-1/4$, respectively. The product of the two unit number generators gives 1. These are internal matrix elements. Vector masses, screening and binding energies are NOT COMPUTED by this test.",
+    "checks": [
+      "MATCH",
+      "BAND",
+      "POLES",
+      "ENCLOSURE",
+      "SHELLMASS"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 5,
+    "text": "abstract: \"We examine a proposed hidden Dirac doublet on M31. Its direct product gauge group has hidden isospin, hidden number and a noncompact factor. We study a proposed pseudoscalar condensate, pairing at finite density, a candidate gravitational connection and cosmological estimates. The calculation of the pairing gap assumes a specified regulator and background. The exchange estimate depends on screening. The quoted vacuum energy estimate has the opposite sign to the observed positive density. These are manuscript hypotheses and historical results, NOT COMPUTED in this edition except for the explicitly identified algebraic checks.\"",
+    "checks": [
+      "SELECT",
+      "HOLONOMY",
+      "REPRESENTATION",
+      "MATCH",
+      "SHELL",
+      "BAND",
+      "POLES",
+      "FRAME",
+      "AXIALREST",
+      "FLUID",
+      "TURNING",
+      "HISTORY",
+      "VACUUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 10,
+    "text": "**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.",
+    "checks": [
+      "SURVEY"
+    ],
+    "scope": "Qualification of evidence"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 20,
+    "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 192,
+    "text": "where UNK is the original placeholder for an incompletely specified stabilizer factor. The proposed dimension nine and global group are NOT COMPUTED. In the **Higgs mechanism**, a gauge field of a broken",
+    "checks": [
+      "REPRESENTATION",
+      "FIX",
+      "GLOBAL"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 205,
+    "text": "**PAIR at 6444612.** On the normalized symmetric combination of the two opposite internal labels, the three products of the generators $\\tau_\\iota/2$ have expectation values $1/4,1/4,-1/4$, respectively. The product of the two unit number generators gives 1. These are internal matrix elements. Vector masses, screening and binding energies are NOT COMPUTED by this test.",
+    "checks": [
+      "MATCH",
+      "BAND",
+      "POLES",
+      "ENCLOSURE",
+      "NUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 230,
+    "text": "$\\varepsilon_k=\\sqrt{k^2+M_{\\rm background}^2}$, each four times. The quoted degeneracy is NOT COMPUTED here.",
+    "checks": [
+      "FERMION",
+      "REPRESENTATION"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 292,
+    "text": "Here brackets denote commutators. A decomposition using $a_{{\\rm Lord},\\hat a\\hat b}{}^{\\hat e}$ requires a specified bivector normalization. The proposed auxiliary term, the Yang-Mills coefficients in 4-16 and 4-32 and the coefficient of curvature in 4-48 are NOT COMPUTED. No verification of the remaining equations is implied.",
+    "checks": [
+      "LORD",
+      "LOCAL"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 299,
+    "text": "Its compatibility with the chosen normalization is NOT COMPUTED. In the proposed group this Lorentz factor lies in SU(2,2). The gauge fields of the",
+    "checks": [
+      "LORD",
+      "LOCAL",
+      "FRAME"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 347,
+    "text": "The source reports the following proposals and estimates, NOT COMPUTED here except where explicitly marked. They include a two-stage breaking to the Lorentz factor and a hidden circle,",
+    "checks": [
+      "SELECT",
+      "HOLONOMY",
+      "REPRESENTATION",
+      "MATCH",
+      "SHELL",
+      "BAND",
+      "POLES",
+      "FRAME",
+      "AXIALREST",
+      "FLUID",
+      "TURNING",
+      "HISTORY",
+      "VACUUM",
+      "RADIUS",
+      "HARTREE",
+      "DILUTION",
+      "MASS",
+      "MEDIUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "definitions/toward_quantum_gravity.md",
+    "line": 409,
+    "text": "**Custodial symmetry.** The surviving hidden circle generated by $T_{{\\rm hidden},3}$. The proposed protection of the third vector mass is NOT COMPUTED.",
+    "checks": [
+      "POLES",
+      "WARD"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 9,
+    "text": "**INDEX at 00e1eab.** Three editions at revision 63749df contain fifteen explicit occurrences of NOT COMPUTED. The context contributes two, 28 November contributes three and 30 November contributes ten. Each edition also qualifies all inherited assertions lacking a project check. The inventory contains 970 blocks, including headings, definitions and bibliographies. Twenty-one blocks carried a computed designation. The other 949 blocks include both assumptions and unverified claims.",
+    "checks": [
+      "SURVEY"
+    ],
+    "scope": "Qualification of evidence"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 19,
+    "text": "**Interpretation.** Each bold identifier names a calculation and its Git revision. A calculation with an assumed coupling tests the consequences of that coupling. A proof from finite matrices applies to the specified representations. Statements outside these scopes remain NOT COMPUTED. Numerical agreement is reported at finite resolution.",
+    "checks": [
+      "SURVEY"
+    ],
+    "scope": "Qualification of evidence"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 31,
+    "text": "**NOT COMPUTED.** Which coefficients a particular interacting quantum continuum theory generates requires its renormalized dynamics and a state. A gauge-invariant phase diagnostic, a regulator removal prescription and evidence for the limit are missing. Fixing classical field values alone does not decide this question. The same limitation applies to the context at line 18 and to the 28 and 30 November editions at lines 38 and 20 respectively.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 43,
+    "text": "**NOT COMPUTED.** The higher interactions of an underlying theory and a gauge-invariant determination of its phase remain open.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 65,
+    "text": "**NOT COMPUTED.** A determination of the full interacting continuum phase would require a specified ultraviolet completion or controlled limiting prescription, followed by evidence about long-distance correlations. Neither a local charged expectation nor the finite flux model provides that limit.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 77,
+    "text": "**RESPONSE at fe11915.** The transverse matrices $\\sigma_3\\pm i\\sigma_1$ acquire factors $(\\cos\\theta\\mp i\\sin\\theta)^2$ under a spatial rotation through $\\theta$. These are the two angular weights of magnitude two. Unrestricted nonlinear stability and the quantum gravitational spectrum remain NOT COMPUTED.",
+    "checks": [
+      "FRAME",
+      "FLUID"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 89,
+    "text": "**LOCAL at 8b64dd1.** NP01 through NP08 address a dilute model including a mobile compensating species. NE01 through NE06 and LV01 through LV05 check finite systems, including charge and flux evolution. The independent comparisons use stored trajectory samples. Matching these models to each other, the many-body ground state and an observed abundance remain NOT COMPUTED.",
+    "checks": [
+      "SHELL",
+      "BAND",
+      "HISTORY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 153,
+    "text": "**NOT COMPUTED.** Which potential, if either, describes the interacting medium depends on its full static response. The two-body bounds establish the consequences of explicit choices. The energy of a bound pair in an occupied Fermi sea requires the response and the allowed intermediate states at the specified density.",
+    "checks": [
+      "MATCH",
+      "BAND",
+      "POLES",
+      "ENCLOSURE"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 175,
+    "text": "**NOT COMPUTED.** No additional matter representation is assumed here. The common kernel and global group for an enlarged theory remain undetermined.",
+    "checks": [
+      "REPRESENTATION"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 187,
+    "text": "**VARIATION at f0bcae4.** Add these derivatives to $(i\\gamma^\\mu D_\\mu-m_{\\rm bare})\\psi$ and set the sum to zero for the indicated terms. Here $D_\\mu$ is the covariant derivative on the doublet and $m_{\\rm bare}$ its bare mass. For a constant example $4I_8+3iQ$, multiplication on both sides by $(3I_8-iQ)/\\sqrt{10}$ gives $5I_8$. This checks the scalar and pseudoscalar mass rotation. The later gravitational action and its missing field equations remain NOT COMPUTED.",
+    "checks": [
+      "FRAME"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 197,
+    "text": "**FERMION at 7102c43.** The rotation $(I_8-iQ)/\\sqrt2$ preserves $B$ and maps the three internal Pauli matrices by unitary conjugation to $-\\gamma_5\\otimes\\tau_2$, $\\gamma_5\\otimes\\tau_1$ and $I_4\\otimes\\tau_3$. For unpolarized occupations depending only on $h$, the spin traces of $\\gamma^0\\gamma^\\mu\\gamma_5$ against the identity and each Hamiltonian coefficient vanish in both the Python and Wolfram bases. This yields zero axial one-point function in that ensemble. Axial correlations and the later torsion contact coefficient are NOT COMPUTED.",
+    "checks": [
+      "AXIALREST"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 205,
+    "text": "**Assumption.** Hold $M$ fixed at this result. Use $\\mu=0.60$ and attraction $G=3.155906$. This includes an assumed contribution of 0.155906 above a contact coefficient of three. Its microscopic derivation remains NOT COMPUTED.",
+    "checks": [
+      "MATCH"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 221,
+    "text": "**NOT COMPUTED.** A common stationary point for these specified expressions does not establish equivalence of the unrestricted quantum effective actions. Determining the physical value of the additional quartic coupling would require a microscopic calculation.",
+    "checks": [
+      "SHELL",
+      "BAND",
+      "BRANCH"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 227,
+    "text": "**NUM at 227669a.** The resulting frequency is 0.2560822068 and $Z_t=1.802051404$. The value 0.256079 on page 10 of the 30 November edition, line 255, lies outside rounding to six decimals. Twice the printed gap 0.12804111 on that page, line 243, would give 0.25608222. The relation between frequency and gap concerns this local derivative expansion. A discrete pole of the full frequency-dependent response remains NOT COMPUTED.",
+    "checks": [
+      "POLES",
+      "MATCH",
+      "SPECTRUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 235,
+    "text": "**NUM at 227669a.** Use the energy denominator $E_-+E_+$ for the transition and $2\\varepsilon$ for the subtraction. The resulting estimate $\\langle A[1/(2\\varepsilon)-L/(E_-+E_+)]\\rangle/d_0^2$ is 0.5398196451. This prescription does not reproduce 0.539903. Using the quoted coefficient as input gives $\\sqrt{Z_s/Z_t}=0.5473615450$ for an ungauged phase. The original subtraction and finite twist prescription remain NOT COMPUTED.",
+    "checks": [
+      "MATCH",
+      "TWIST"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 247,
+    "text": "**NUM at 227669a.** Assume the static susceptibility of a free unpaired doublet. For one label the density is $k^3/(3\\pi^2)$ at Fermi momentum $k$. Differentiating with respect to $\\sqrt{k^2+M^2}$ and summing two squared weights of $1/4$ gives screening scale $s_D^2=k\\sqrt{k^2+M^2}/(2\\pi^2)$. At the stated Fermi surface $s_D=0.12025356$. The zero contribution from the two fixed tensors in COMPONENTS at f0c4b4a concerns a different quantity. The interacting pole mass and the response of a paired medium remain NOT COMPUTED.",
+    "checks": [
+      "POLES",
+      "CHARGE"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 259,
+    "text": "**NOT COMPUTED.** A physical pole would require the full response, its analytic behavior and a state. The unpaired static susceptibility test, the polar medium and the Lorentz-invariant tensor ansatz have different domains. An exact interacting pole mass remains undetermined.",
+    "checks": [
+      "POLES",
+      "WARD"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 315,
+    "text": "**NOT COMPUTED.** These two bounds assume particular static potentials. They do not establish the microscopic exchange weight, in-medium screening or a binding energy in the full interacting field theory.",
+    "checks": [
+      "MATCH",
+      "BAND",
+      "POLES",
+      "ENCLOSURE"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 355,
+    "text": "**NOT COMPUTED.** Deriving the total exchange from a microscopic action requires a propagator, vertex normalization, subtraction and a prescription for separating induced contact interactions from the fitted attraction. The fitted gap, static screening example and dilute zero use distinct inputs. Combining them as one solution would require a new self-consistent calculation.",
+    "checks": [
+      "MATCH",
+      "LONGITUDINAL"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 379,
+    "text": "**Interpretation.** These are pointwise identities for compatible covariant derivatives. Existence of global potentials and integrability of a higher-spin evolution system remain NOT COMPUTED.",
+    "checks": [
+      "FRAME",
+      "FORMS"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 424,
+    "text": "**RADIUS at 1b5561a.** For $R=18$ the two products are 9.94582736 and 9.94582758. The largest difference across all five outer radii is below $2.3\\times10^{-7}$. The change from 16 to 18 is below $4\\times10^{-6}$. These calculations favor 9.946 at three decimal places. The 30 November edition gives 9.948 on page 12, line 309. The difference exceeds rounding at three decimal places. An infinite-domain error bound, stability theorem and relativistic solution remain NOT COMPUTED.",
+    "checks": [
+      "RADIUS",
+      "HARTREE",
+      "TURNING"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 434,
+    "text": "**NOT COMPUTED.** Four questions require additional physical information. The Penrose continuum phase requires a renormalized action and a gauge-invariant observable with controlled limits. The later doublet's full gravitational dynamics requires the action represented by its gravitational placeholder. The absolute vacuum density requires a normalization condition that fixes the additive constant. Particle abundances require an initial state, production and decay rates, and an expansion history.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY",
+      "REPRESENTATION",
+      "MATCH",
+      "SHELL",
+      "BAND",
+      "POLES",
+      "FRAME",
+      "AXIALREST",
+      "FLUID",
+      "TURNING",
+      "HISTORY",
+      "VACUUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-derivations.md",
+    "line": 436,
+    "text": "**NOT COMPUTED.** This calculation leaves these four questions unresolved. Repeating a finite calculation cannot fix an omitted physical input or turn a counterexample into a confirmation. The finite derivations here leave the source editions and their historical qualifications unchanged.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY",
+      "REPRESENTATION",
+      "MATCH",
+      "SHELL",
+      "BAND",
+      "POLES",
+      "FRAME",
+      "AXIALREST",
+      "FLUID",
+      "TURNING",
+      "HISTORY",
+      "VACUUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 9,
+    "text": "**SURVEY at cbe1534.** The 29 November context and the 28 and 30 November gravity models contain 383, 365 and 222 blocks respectively, including definitions and references. There are fifteen explicit notices of incomplete calculation. The preceding investigation also contains 23 occurrences of NOT COMPUTED. Several are blanket qualifications. A test of one consequence does not certify the whole paragraph.",
+    "checks": [
+      "SURVEY"
+    ],
+    "scope": "Qualification of evidence"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 15,
+    "text": "**PAIRFIELD at c5f2aa3.** An explicit phase-dependent potential has a transition between minima with different stabilizers. Its quadratic coefficient decides whether the order-six symmetry persists in that approximation. The physical coefficient remains NOT COMPUTED.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 19,
+    "text": "**NOT COMPUTED.** These results leave the actual interacting continuum phase and the cosmological identification open. The missing inputs include a continuum action with renormalization conditions, a physical state, gravitational dynamics, production rates and data for a comparison with observations. The following calculations separate these questions.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY",
+      "REPRESENTATION",
+      "MATCH",
+      "SHELL",
+      "BAND",
+      "POLES",
+      "FRAME",
+      "AXIALREST",
+      "FLUID",
+      "TURNING",
+      "HISTORY",
+      "VACUUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 31,
+    "text": "**NOT COMPUTED.** Fixing a gauge-dependent pair amplitude requires a convention. Determining a physical phase requires an observable and a dynamical state. The two-state calculation leaves the effective energy cost, mixing and continuum limit undetermined.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 62,
+    "text": "**NOT COMPUTED.** The microscopic theory would have to determine the effective coefficients, including the term sensitive to the pair phase. A bosonic field transforming like a pair is a modeling assumption. Factorization of a local operator composed of several identical fermions has not been assumed. The classical minima alone leave pair formation and the quantum continuum phase open.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 72,
+    "text": "**NOT COMPUTED.** These are different sequences of one-dimensional models. They leave the choice of couplings, regulator, fermion measure, state, volume limit and long-distance observable in four-dimensional interacting M31 unresolved. A finite stabilizer does not settle whether that theory realizes a particular phase.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 86,
+    "text": "**NOT COMPUTED.** A complete set of matter representations, their allowed line operators and the dynamical selection of the background are needed to identify a physical global group. A central kernel determined on one representation is insufficient for that inference.",
+    "checks": [
+      "REPRESENTATION"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 115,
+    "text": "**NOT COMPUTED.** A microscopic derivation would have to select the fields, chemical potentials, other interactions and reference energy. Subtracting an unpaired gas that depends on $M$ changes the mass equation when that variable is varied.",
+    "checks": [
+      "SHELL",
+      "BAND",
+      "MASS",
+      "MEDIUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 143,
+    "text": "**NOT COMPUTED.** The pole mass needs the frequency-dependent two-point function in a specified state. Additional gapless carriers, a compensating medium and the order of static and long-wavelength limits must be specified. Neither a static susceptibility nor the stabilizer determines that function.",
+    "checks": [
+      "POLES"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 160,
+    "text": "**NOT COMPUTED.** The occupied medium requires its own propagators, vertices, available intermediate states and a consistent treatment of the contact contribution. The full two-particle energy and a transition between dilute bound pairs and overlapping pairs remain unresolved.",
+    "checks": [
+      "SHELL",
+      "BAND",
+      "MATCH"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 175,
+    "text": "**NUM at 227669a.** The values are $m_1\\simeq0.07323377$, $m_p\\simeq0.06652613$, $m_n\\simeq0.03991568$ and $m_w\\simeq0.09893893$. These numbers concern specified terms of a quadratic action. The frequency-dependent pole masses remain NOT COMPUTED.",
+    "checks": [
+      "NUM",
+      "POLES"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 196,
+    "text": "**LONGITUDINAL at c5f2aa3.** In this prescribed singlet contraction, a coefficient $c$ multiplying the whole kernel contributes $c/b$ to the momentum-independent interaction. AXIAL at fd4de47 checks that shifting a local coefficient and the exchange contribution by opposite amounts leaves the total fixed. If a fitted local coefficient already includes this contribution, keeping that coefficient and adding the entire exchange repeats $c/b$. The data required to establish what was included in a fit are NOT COMPUTED.",
+    "checks": [
+      "MATCH",
+      "LONGITUDINAL"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 232,
+    "text": "**NOT COMPUTED.** An occupied interacting medium needs its actual occupation factors, dispersion, chemical constraints and momentum-dependent interaction. A negative pair energy in this restricted model leaves the many-body ground state unresolved.",
+    "checks": [
+      "SHELL",
+      "BAND"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 240,
+    "text": "**NOT COMPUTED.** A microscopic test could start from a specified scattering amplitude and a finite-density ensemble. One would then have to derive both the effective potential and the pair response with the same regulator, reference energy and subtraction convention. The two examples supply no value for that scattering amplitude.",
+    "checks": [
+      "BAND"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 258,
+    "text": "**NOT COMPUTED.** The model uses an externally supplied response. Its solution cannot select the actual screened interaction or prove equivalence of unrestricted quantum effective actions.",
+    "checks": [
+      "SHELL",
+      "BAND",
+      "POLES"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 277,
+    "text": "**BRANCH at fd4de47.** The difference from 0.539903 is 0.0000833546 at these displayed precisions. A finite gradient coefficient of that size could reproduce the printed number by construction. Its origin, the author's exact subtraction and cutoff treatment remain NOT COMPUTED.",
+    "checks": [
+      "MATCH",
+      "TWIST"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 291,
+    "text": "**NOT COMPUTED.** A complete two-point function can include other fluctuating channels, frequency-dependent vertices and self-energies. Resonances above the threshold require analytic continuation and a choice of physical state.",
+    "checks": [
+      "POLES",
+      "SPECTRUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 317,
+    "text": "**NOT COMPUTED.** The action for the broken noncompact directions of the 30 November model, the correspondence with an invertible frame and independent connection, and integrability for unrestricted higher-spin fields are open. This calculation changes no individual evaluation of Lord equations 4-1 through 4-51.",
+    "checks": [
+      "FRAME",
+      "FORMS"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 329,
+    "text": "**OFFSET at fd4de47.** In the unpolarized spin example with density matrix $I_2/2$, the mean of $\\sigma_3$ is zero and the mean of $\\sigma_3^2$ is one in both exact constructions. A vanishing mean alone cannot remove a quadratic interaction. The renormalized same-point axial correlation of the full matter state remains NOT COMPUTED.",
+    "checks": [
+      "AXIALREST"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 347,
+    "text": "**NOT COMPUTED.** The single orbital illustrates a limitation of one-point data. A renormalized axial-current product in a relativistic state requires a specified operator, state and prescription for short distances. Its value cannot be assigned from these two examples.",
+    "checks": [
+      "AXIALREST"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 431,
+    "text": "**NOT COMPUTED.** Curvature along one variation leaves the spectrum of general perturbations open. To test orbital stability we specify the evolution equation and the norm independently.",
+    "checks": [
+      "HARTREE",
+      "FLUID"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 459,
+    "text": "**NOT COMPUTED.** Orbital stability permits motion along the set. Convergence to a single fixed profile, stability of the relativistic fluid and stability of an interacting fermion and gauge state are separate questions. The Newtonian theorem applies only to the specified Hartree evolution.",
+    "checks": [
+      "HARTREE",
+      "FLUID",
+      "TURNING"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 489,
+    "text": "**NOT COMPUTED.** To use this fluid for the hidden particles one must derive the pressure, the energy density and $K$ from the state of matter. A relativistic equilibrium of the underlying spinor and gauge fields, its physical radius and its stability are open.",
+    "checks": [
+      "TURNING",
+      "FLUID"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 510,
+    "text": "**NOT COMPUTED.** The physical vacuum energy requires all physical modes, a regulator, counterterms and a condition fixing the gravitational vacuum term. The truncated change cannot establish the sign or magnitude of that observable.",
+    "checks": [
+      "VACUUM",
+      "OFFSET"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 552,
+    "text": "**NOT COMPUTED.** Predicting abundances requires the mass scale, production mechanism, cross sections, decay channels, compensating charge density, initial temperatures, expansion and entropy history. To test dark matter or radiation identification one also needs a specified observable, its measured uncertainty and a statistical model for comparing theory and observations.",
+    "checks": [
+      "HISTORY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 554,
+    "text": "**NOT COMPUTED.** For the continuum symmetry question the missing information includes the full matter representations, renormalized couplings, physical state and a gauge-invariant observable whose long-distance limit can be controlled. A choice of those inputs would define a particular theory. Establishing its phase would still require a calculation.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  },
+  {
+    "file": "provenance/M31-physical-inputs.md",
+    "line": 556,
+    "text": "**NOT COMPUTED.** The gravitational proposal needs a complete action, connection and frame constraints, matter sources and a renormalization condition for the vacuum term. The occupied medium needs its chemical constraints, exchange amplitudes and full momentum-dependent response. The source qualifications on inherited assertions remain in effect. Each result above applies only to the system and observable actually tested.",
+    "checks": [
+      "SELECT",
+      "HOLONOMY",
+      "REPRESENTATION",
+      "MATCH",
+      "SHELL",
+      "BAND",
+      "POLES",
+      "FRAME",
+      "AXIALREST",
+      "FLUID",
+      "TURNING",
+      "HISTORY",
+      "VACUUM"
+    ],
+    "scope": "Conditional answer or documented limit of inference"
+  }
+]
