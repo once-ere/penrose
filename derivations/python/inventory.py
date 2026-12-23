@@ -72,8 +72,8 @@ limits = {
         "The negative one-quarter connection coefficient follows with the selected sign of the derivative and the vector connection.",
     ),
     "Summary": (
-        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM",
-        "Finite models and specified examples. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED.",
+        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM EXPANSION",
+        "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED.",
     ),
     "Third vector": (
         "FIX LIMITS NUM POLAR WARD",
@@ -96,6 +96,7 @@ revisions = {
     "1b5561a": "RADIUS",
     "eb9bf20": "BINDING",
     "52d3cac": "MEDIUM",
+    "da0a2a8": "EXPANSION",
 }
 commits = {i: h for h, codes in revisions.items() for i in codes.split()}
 

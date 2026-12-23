@@ -11810,7 +11810,8 @@
                 "WARD",
                 "FREEDOM",
                 "BINDING",
-                "MEDIUM"
+                "MEDIUM",
+                "EXPANSION"
               ],
               "revisions": {
                 "LOCAL": "8b64dd1",
@@ -11822,9 +11823,10 @@
                 "WARD": "fe37f9e",
                 "FREEDOM": "fe37f9e",
                 "BINDING": "eb9bf20",
-                "MEDIUM": "52d3cac"
+                "MEDIUM": "52d3cac",
+                "EXPANSION": "da0a2a8"
               },
-              "disposition": "Finite models and specified examples. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED."
+              "disposition": "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED."
             }
           ]
         },
