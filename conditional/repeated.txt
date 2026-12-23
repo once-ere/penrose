@@ -1,0 +1,8 @@
+Executed physical_inputs/exact
+Executed physical_inputs/conditions
+Executed physical_inputs/medium
+Executed conditional/cases
+Executed conditional/star
+Unchanged physical_inputs results
+Unchanged conditional results
+Earlier publication checks passed
