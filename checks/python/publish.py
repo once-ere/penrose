@@ -57,7 +57,7 @@ def sources():
     return exact, {key: int(n) for key, _, n in coverage}
 
 def is_notebook(name):
-    return name.startswith("M31-notebook-")
+    return name.startswith(("M31-notebook-","M31-continuum","M31-Windows"))
 
 def publication_style(name):
     # Select the bundled, disambiguated typeface for all new notebook reports.
@@ -130,6 +130,21 @@ def gate():
         verify_gauge()
     if sys.argv[1:] != ["--regenerate-vacuum"]:
         verify_vacuum()
+    if "M31-continuum" in ledger:
+        # Bind the publication to the exact evidence of the five evaluators.
+        source=root/"physics/continuum"
+        import hashlib
+        for row in (source/"evidence.sha256").read_text().splitlines():
+            digest,path=row.split(maxsplit=1)
+            require(hashlib.sha256((root/path).read_bytes()).hexdigest()==digest,
+                    "changed continuum evidence "+path)
+        rows=(source/"results/python.csv").read_bytes()
+        require(len(rows.splitlines())==747,"continuum record count")
+        for language in ("c","javascript","wolfram","rust"):
+            require((source/("results/"+language+".csv")).read_bytes()==rows,"charge mismatch")
+        for record in ("precision.csv","cvode.csv"):
+            require((source/"results"/record).read_bytes()==(root/"physics/vacuum/results"/record).read_bytes(),
+                    "changed control "+record)
     for name, report in ledger.items():
         for ext, expected in render(name,report).items():
             require((docs / (name+ext)).read_text()==expected, "unregistered change in "+name+ext)
