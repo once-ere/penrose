@@ -67,8 +67,8 @@ def time_series():
     left.text(11,.266,"Barrier",fontsize=9)
     left.set(title="Energy of the retained fields",ylabel="Energy density",ylim=(-.02,.81))
     left.legend(loc="upper right",ncol=2,columnspacing=.9)
-    right.set(title="Smaller scalar magnitude",ylabel=r"$\min(|x|,|y|)$",ylim=(-.03,1.3))
-    right.legend(loc="lower right")
+    right.set(title="Smaller scalar radius",ylabel=r"$\min(|x|,|y|)$",ylim=(-.03,1.3))
+    right.legend(loc="center",bbox_to_anchor=(.42,.40))
     for axis in (left,right):
         axis.set(xlabel="Time",xlim=(0,22))
     draw(fig,"motion")
