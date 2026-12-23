@@ -40,7 +40,7 @@ limits = {
         "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED.",
     ),
     "Abstract": (
-        "FIX FERMION NUM LORD",
+        "FIX FERMION NUM LORD EXPANSION TRIPLET BINDING",
         "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED.",
     ),
     "Penrose pair": (
@@ -48,16 +48,16 @@ limits = {
         "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED.",
     ),
     "Shell exchange": (
-        "PAIR LOCAL POLAR SHELL MEDIUM",
-        "Polar Higgs response for the earlier shell. Unique screening and binding require an additional interaction model and state. The later exchange model is distinct.",
+        "PAIR LOCAL POLAR SHELL MEDIUM TRIPLET SHELLMASS THRESHOLD BOUND",
+        "The earlier shell has explicit temporal and spatial response coefficients. The specified inverse radial response is positive below threshold. With the same internal weights there is a bound state for one static potential and none below zero for another. Screening in the interacting medium requires further input.",
     ),
     "Exchange": (
-        "PAIR LOCAL NUM BINDING WARD",
+        "PAIR LOCAL NUM BINDING WARD TRIPLET",
         "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied.",
     ),
     "Stabilizer": (
-        "FIX GLOBAL",
-        "Dimensions nine and seven for two specified tensors. Full preimages in the stated direct product. Physical vacuum selection remains NOT COMPUTED.",
+        "FIX GLOBAL COMPONENTS",
+        "Dimensions nine and seven for two specified tensors. Four and eight connected components in the respective direct product stabilizers. Two in each image on the doublet. Physical vacuum selection remains NOT COMPUTED.",
     ),
     "Multiplicity": (
         "FERMION",
@@ -72,11 +72,11 @@ limits = {
         "The negative one-quarter connection coefficient follows with the selected sign of the derivative and the vector connection.",
     ),
     "Summary": (
-        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM EXPANSION",
+        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM EXPANSION TRIPLET COMPONENTS FIX GLOBAL LORD RESPONSE FUNCTIONAL PHASE",
         "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED.",
     ),
     "Third vector": (
-        "FIX LIMITS NUM POLAR WARD",
+        "FIX LIMITS NUM POLAR WARD COMPONENTS",
         "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED.",
     ),
 }
@@ -90,13 +90,15 @@ revisions = {
     "227669a": "NUM",
     "e9a99a3": "AC06",
     "6444612": "PAIR",
-    "f0bcae4": "ALG LIMITS PHASE SHELL FIX GLOBAL FERMION LORD VARIATION",
+    "f0bcae4": "ALG LIMITS PHASE SHELL FIX GLOBAL FERMION LORD VARIATION FUNCTIONAL",
+    "fe11915": "RESPONSE",
     "bf183fa": "SPIN1 SPIN2 TRACEFORM",
     "fe37f9e": "PAIRING FLUX POLAR WARD FREEDOM",
     "1b5561a": "RADIUS",
     "eb9bf20": "BINDING",
     "52d3cac": "MEDIUM",
-    "da0a2a8": "EXPANSION",
+    "98bfef9": "EXPANSION",
+    "79e4d31": "TRIPLET COMPONENTS SHELLMASS THRESHOLD BOUND",
 }
 commits = {i: h for h, codes in revisions.items() for i in codes.split()}
 
@@ -120,6 +122,11 @@ def run():
         cases[name]["finite_comparisons"] = int(n)
     if any("finite_comparisons" not in case for case in cases.values()):
         raise ValueError("missing finite output")
+    # Reject an unresolvable reference before assigning a source notice.
+    for revision in revisions:
+        subprocess.run(
+            ["git", "cat-file", "-e", revision + "^{commit}"], cwd=ROOT, check=True
+        )
     report = {"revision": "63749df", "checks": cases, "documents": {}}
     for key, path in SOURCES.items():
         original = subprocess.check_output(["git", "show", "63749df:" + path], cwd=ROOT)

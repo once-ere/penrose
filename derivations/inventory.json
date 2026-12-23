@@ -8334,16 +8334,24 @@
                 "LOCAL",
                 "POLAR",
                 "SHELL",
-                "MEDIUM"
+                "MEDIUM",
+                "TRIPLET",
+                "SHELLMASS",
+                "THRESHOLD",
+                "BOUND"
               ],
               "revisions": {
                 "PAIR": "6444612",
                 "LOCAL": "8b64dd1",
                 "POLAR": "fe37f9e",
                 "SHELL": "f0bcae4",
-                "MEDIUM": "52d3cac"
+                "MEDIUM": "52d3cac",
+                "TRIPLET": "79e4d31",
+                "SHELLMASS": "79e4d31",
+                "THRESHOLD": "79e4d31",
+                "BOUND": "79e4d31"
               },
-              "disposition": "Polar Higgs response for the earlier shell. Unique screening and binding require an additional interaction model and state. The later exchange model is distinct."
+              "disposition": "The earlier shell has explicit temporal and spatial response coefficients. The specified inverse radial response is positive below threshold. With the same internal weights there is a bound state for one static potential and none below zero for another. Screening in the interacting medium requires further input."
             }
           ]
         },
@@ -10661,13 +10669,19 @@
                 "FIX",
                 "FERMION",
                 "NUM",
-                "LORD"
+                "LORD",
+                "EXPANSION",
+                "TRIPLET",
+                "BINDING"
               ],
               "revisions": {
                 "FIX": "f0bcae4",
                 "FERMION": "f0bcae4",
                 "NUM": "227669a",
-                "LORD": "f0bcae4"
+                "LORD": "f0bcae4",
+                "EXPANSION": "98bfef9",
+                "TRIPLET": "79e4d31",
+                "BINDING": "eb9bf20"
               },
               "disposition": "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED."
             }
@@ -11355,13 +11369,15 @@
               "subject": "Stabilizer",
               "related_tests": [
                 "FIX",
-                "GLOBAL"
+                "GLOBAL",
+                "COMPONENTS"
               ],
               "revisions": {
                 "FIX": "f0bcae4",
-                "GLOBAL": "f0bcae4"
+                "GLOBAL": "f0bcae4",
+                "COMPONENTS": "79e4d31"
               },
-              "disposition": "Dimensions nine and seven for two specified tensors. Full preimages in the stated direct product. Physical vacuum selection remains NOT COMPUTED."
+              "disposition": "Dimensions nine and seven for two specified tensors. Four and eight connected components in the respective direct product stabilizers. Two in each image on the doublet. Physical vacuum selection remains NOT COMPUTED."
             }
           ]
         },
@@ -11399,14 +11415,16 @@
                 "LOCAL",
                 "NUM",
                 "BINDING",
-                "WARD"
+                "WARD",
+                "TRIPLET"
               ],
               "revisions": {
                 "PAIR": "6444612",
                 "LOCAL": "8b64dd1",
                 "NUM": "227669a",
                 "BINDING": "eb9bf20",
-                "WARD": "fe37f9e"
+                "WARD": "fe37f9e",
+                "TRIPLET": "79e4d31"
               },
               "disposition": "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied."
             }
@@ -11811,7 +11829,15 @@
                 "FREEDOM",
                 "BINDING",
                 "MEDIUM",
-                "EXPANSION"
+                "EXPANSION",
+                "TRIPLET",
+                "COMPONENTS",
+                "FIX",
+                "GLOBAL",
+                "LORD",
+                "RESPONSE",
+                "FUNCTIONAL",
+                "PHASE"
               ],
               "revisions": {
                 "LOCAL": "8b64dd1",
@@ -11824,7 +11850,15 @@
                 "FREEDOM": "fe37f9e",
                 "BINDING": "eb9bf20",
                 "MEDIUM": "52d3cac",
-                "EXPANSION": "da0a2a8"
+                "EXPANSION": "98bfef9",
+                "TRIPLET": "79e4d31",
+                "COMPONENTS": "79e4d31",
+                "FIX": "f0bcae4",
+                "GLOBAL": "f0bcae4",
+                "LORD": "f0bcae4",
+                "RESPONSE": "fe11915",
+                "FUNCTIONAL": "f0bcae4",
+                "PHASE": "f0bcae4"
               },
               "disposition": "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED."
             }
@@ -12163,14 +12197,16 @@
                 "LIMITS",
                 "NUM",
                 "POLAR",
-                "WARD"
+                "WARD",
+                "COMPONENTS"
               ],
               "revisions": {
                 "FIX": "f0bcae4",
                 "LIMITS": "f0bcae4",
                 "NUM": "227669a",
                 "POLAR": "fe37f9e",
-                "WARD": "fe37f9e"
+                "WARD": "fe37f9e",
+                "COMPONENTS": "79e4d31"
               },
               "disposition": "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED."
             }
