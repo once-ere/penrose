@@ -1,0 +1,1 @@
+VD08 Gauss solution N=j=l=0. Trial energy (99 + 67/B)/16. Mean square bound limit 0.
