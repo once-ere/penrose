@@ -1,0 +1,9 @@
+LINK Verified the pair weights, local phase invariance and three correlation limits.
+CENTRE Kernel orders for four sets of representations are 8, 2, 2, 1.
+SPECTRUM Verified both transition denominators, the determinant and the threshold primitive.
+CHARGE Verified the zero response inside the gap and the number susceptibility integrand.
+AXIAL Verified spatial spin factors 3 and 2, the angular integral and its massless divergence.
+OFFSET Verified mode cancellation, the massive primitive, spin variance and auxiliary interaction.
+RELIC Verified the initial condition, dilution and annihilation solution, and two radiation ratios.
+METRIC Verified enthalpy, sound speed, trace variation and dilation identities.
+FORMS Verified the radial potential on a closed two-form and the commutator of two connection matrices.
