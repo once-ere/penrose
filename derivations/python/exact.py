@@ -312,5 +312,35 @@ for a, b in pairs:
             ),
         )
 
+case("RESPONSE")
+# Spin projector trace for a momentum along 3 and three orthogonal
+# directions of the uniform phase gradient. Check each mass coefficient.
+for i, velocity in enumerate(ham[1:]):
+    for row, term in enumerate(ham):
+        for col, other in enumerate(ham):
+            eq(
+                trace(mm(term, velocity, other, velocity)),
+                4 * int(row == col) * (2 * int(row == i + 1) - 1),
+            )
+    eq(trace(mm(velocity, velocity)), 4)
+for i in (0, 2):
+    for k in (0, 2):
+        eq(trace(mm(s[i], s[k])), 2 * int(i == k))
+# A single occupied scalar, y=0, and both occupied are different boundary
+# conditions. A bare vector mass changes on a pure gauge gradient.
+for k in range(6):
+    eq((2 * k + k * 2 + 2 * k) % 6, 0)
+    eq((2 * k) % 6, [0, 2, 4, 0, 2, 4][k])
+for w in [z(1), z(2), z(3)]:
+    for slope in [-1, 0, 2]:
+        eq((w + slope) * (w + slope) - w * w, 2 * slope * w + slope * slope)
+# Characteristic matrices of the two tensor patterns in the transverse plane.
+for c, t in [(0, 1), (1, 0), (z(3) / 5, z(4) / 5)]:
+    rotation = [[c, -t], [t, c]]
+    for sign_i in (-1, 1):
+        helicity = am(s[2], sm(sign_i * j, s[0]))
+        phase = c - sign_i * j * t
+        eq(mm(rotation, helicity, transpose(rotation)), sm(phase * phase, helicity))
+
 write_program()
 verify("build/program.txt")

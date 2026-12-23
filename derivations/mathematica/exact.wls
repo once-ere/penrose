@@ -84,3 +84,23 @@ need[TrueQ[Simplify[(y^2-hh^2)/hh-2(y-hh)==(y-hh)^2/hh,hh>0]]];
 need[2*12804111-25607900==322];
 need[TrueQ[FullSimplify[D[Exp[-q0 r]/r,{r,2}]+2/r D[Exp[-q0 r]/r,r]==q0^2 Exp[-q0 r]/r,r>0]]];
 Print["GLOBAL VARIATION LIMITS exact checks"];
+(* Trace in a second Dirac basis before averaging over the direction of
+   the perturbation. Include both members of the hidden doublet. *)
+al=(metric.#)&/@Rest[dirac];
+ee=Sqrt[m^2+k^2];
+proj=(id[4]+(m metric+k Last[al])/ee)/2;
+angle=2 Sum[Tr[proj.al[[i]].(id[4]-proj).al[[i]]],{i,3}]/3;
+need[TrueQ[Simplify[angle==4(1-k^2/(3 ee^2)),k>0&&m>0]]];
+nu[u_,branch_]:=(id[2]+branch*(u pa[[3]]+2 d pa[[1]])/Sqrt[u^2+4 d^2])/2;
+need[TrueQ[Simplify[Tr[nu[z1,1].nu[z2,-1]]==(1-(z1 z2+4 d^2)/(Sqrt[z1^2+4 d^2] Sqrt[z2^2+4 d^2]))/2,d>0&&z1>0&&z2<0]]];
+rotation={{c,-st},{st,c}};
+Do[pol=pa[[3]]+sg I pa[[1]];
+   need[zero[rotation.pol.Transpose[rotation]-(c-sg I st)^2 pol]],{sg,{-1,1}}];
+(* The nonnegative square in the period average follows per mode.
+   Check the dimensionless radial normalization by differentiating. *)
+need[Simplify[D[r D[r pot[r],r]-r pot[r],r]==r^2(pot''[r]+2 pot'[r]/r)]];
+need[Simplify[D[ArcSinh[y/z0],y]==1/Sqrt[y^2+z0^2],z0>0&&y>0]];
+need[TrueQ[FullSimplify[D[(y Sqrt[y^2+z0^2]-z0^2 ArcSinh[y/z0])/2,y]==y^2/Sqrt[y^2+z0^2],y>0&&z0>0]]];
+need[Simplify[D[-g0 f1^2+lam f1^4,f1]/2==-g0 f1+2 lam f1^3]];
+need[Simplify[D[(V0+x0)^2-r0^2,x0]==2(V0+x0)]];
+Print["RESPONSE projectors, wave polarizations, mass integral and derivatives"];

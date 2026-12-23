@@ -5,3 +5,4 @@ FERMION full characteristic polynomial and axial traces
 LORD vector lift, trace inverse and curvature bracket
 SHELL PHASE FUNCTIONAL identities
 GLOBAL VARIATION LIMITS exact checks
+RESPONSE projectors, wave polarizations, mass integral and derivatives
