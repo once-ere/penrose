@@ -1,9 +1,10 @@
 """Compare two formulations of the stationary radial boundary problem."""
 
-from pathlib import Path
 import shutil
-import numpy as np
+from pathlib import Path
+
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

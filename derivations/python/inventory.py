@@ -1,0 +1,169 @@
+"""Match exact document spans, including evidence clauses and metadata.
+
+Named test references are search aids. A cross-reference alone is never
+used to upgrade a paragraph or infer that an entire section was proved.
+"""
+
+import hashlib
+import json
+import re
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = {
+    "Context": "NASH/context_M31.md",
+    "28": "definitions/toward_quantum_gravity rev2.md",
+    "30": "definitions/toward_quantum_gravity.md",
+}
+# The line numbers below refer exclusively to the immutable source edition.
+issues = {
+    "Context": {8: "General qualification", 18: "Penrose pair"},
+    "28": {28: "General qualification", 38: "Penrose pair", 1332: "Exchange"},
+    "30": {
+        5: "Abstract",
+        10: "General qualification",
+        20: "Penrose pair",
+        192: "Stabilizer",
+        205: "Exchange",
+        230: "Multiplicity",
+        292: "Lord",
+        299: "Spin connection",
+        347: "Summary",
+        409: "Third vector",
+    },
+}
+limits = {
+    "General qualification": (
+        "CONTEXT LOCAL NUM ALG",
+        "Each calculation has the scope of its named test. Untested generalizations and inherited interpretations remain NOT COMPUTED.",
+    ),
+    "Abstract": (
+        "FIX FERMION NUM LORD",
+        "Conditional doublet results only. Identification of cosmological matter and absolute energy remains NOT COMPUTED.",
+    ),
+    "Penrose pair": (
+        "AC06 LIMITS PHASE",
+        "Order six for two scalar values and order two if the pair also has a fixed nonzero value. Dynamical pair formation and the continuum phase remain NOT COMPUTED.",
+    ),
+    "Exchange": (
+        "PAIR LOCAL NUM",
+        "Internal products and conditional masses, screening and variational energies only. No unique microscopic interaction supplied.",
+    ),
+    "Stabilizer": (
+        "FIX GLOBAL",
+        "Dimensions nine and seven for two specified tensors. Full preimages in the stated direct product. Physical vacuum selection remains NOT COMPUTED.",
+    ),
+    "Multiplicity": (
+        "FERMION",
+        "Four per distinct positive branch at nonzero excitation energy, with a separate coincident-root qualification.",
+    ),
+    "Lord": (
+        "LORD LOCAL",
+        "Four-component trace, active sign and full antisymmetric summation. Equations 4-26 through 4-29 beyond the derivative test remain NOT COMPUTED.",
+    ),
+    "Spin connection": (
+        "LORD LOCAL",
+        "The negative one-quarter connection coefficient follows with the selected sign of the derivative and the vector connection.",
+    ),
+    "Summary": (
+        "LOCAL VARIATION FERMION NUM RADIUS LIMITS",
+        "Finite models and specified examples. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED.",
+    ),
+    "Third vector": (
+        "FIX LIMITS NUM",
+        "Zero contribution from the specified backgrounds. Protection of the full pole and screening in a physical medium remain NOT COMPUTED.",
+    ),
+}
+
+
+def run():
+    old = json.loads((ROOT / "definitions/application/ledger.json").read_text())[
+        "documents"
+    ]
+    cases = json.loads((ROOT / "checks/results/exact.json").read_text())
+    names = (ROOT / "checks/identifiers.txt").read_text().splitlines()
+    if sorted(cases) != names or len(names) != 104:
+        raise ValueError("context identifiers")
+    public = (ROOT / "checks/results/coverage.tsv").read_text().splitlines()
+    independent = (ROOT / "checks/results/independent.txt").read_text().splitlines()
+    if len(public) != 104 or sorted(independent) != sorted(n + " PASS" for n in names):
+        raise ValueError("missing independent output")
+    for i, line in enumerate(public, 1):
+        name, j, n = line.split()
+        if int(j) != i or int(n) < 1:
+            raise ValueError(name)
+        cases[name]["finite_comparisons"] = int(n)
+    if any("finite_comparisons" not in case for case in cases.values()):
+        raise ValueError("missing finite output")
+    report = {"revision": "63749df", "checks": cases, "documents": {}}
+    for key, path in SOURCES.items():
+        original = subprocess.check_output(["git", "show", "63749df:" + path], cwd=ROOT)
+        if original != (ROOT / path).read_bytes():
+            raise ValueError(path)
+        if (
+            key == "Context"
+            and (ROOT / "context_M31.md").exists()
+            and (ROOT / "context_M31.md").read_bytes() != original
+        ):
+            raise ValueError("context copies differ")
+        text = original.decode()
+        markers = {
+            i: l.count("NOT COMPUTED")
+            for i, l in enumerate(text.splitlines(), 1)
+            if "NOT COMPUTED" in l
+        }
+        if markers != {i: 1 for i in issues[key]}:
+            raise ValueError(markers)
+        start = 0
+        rows = []
+        for block, entry in zip(
+            re.split(r"\n\s*\n", text.strip()), old[key]["entries"], strict=True
+        ):
+            if block != entry["text"]:
+                raise ValueError(key)
+            begin = text.index(block, start)
+            lo = 1 + text.count("\n", 0, begin)
+            hi = lo + block.count("\n")
+            if text[start:begin].strip():
+                raise ValueError("omitted text")
+            start = begin + len(block)
+            headings = re.findall(r"(?m)^#{1,2} (.+)$", text[:start])
+            r = {
+                "lines": [lo, hi],
+                "section": headings[-1] if headings else "Front matter",
+                "sha256": hashlib.sha256(block.encode()).hexdigest(),
+                "source_status": entry["status"],
+                "source_check": entry.get("check"),
+                "source_commit": entry.get("commit"),
+                "context_identifiers": [n for n in names if n in block],
+                "disposition": "Scope of named checks only. Other inherited assertions remain NOT COMPUTED. Definitions and proposals remain assumptions.",
+            }
+            for i, subject in issues[key].items():
+                if lo <= i <= hi:
+                    r.setdefault("explicit", []).append(
+                        {
+                            "line": i,
+                            "subject": subject,
+                            "related_tests": limits[subject][0].split(),
+                            "disposition": limits[subject][1],
+                        }
+                    )
+            rows.append(r)
+        if text[start:].strip() or sum(len(r.get("explicit", [])) for r in rows) != len(
+            markers
+        ):
+            raise ValueError(key)
+        count = Counter(r["source_status"] for r in rows)
+        print(key, len(rows), dict(count), len(markers))
+        report["documents"][key] = {
+            "source": path,
+            "sha256": hashlib.sha256(original).hexdigest(),
+            "rows": rows,
+        }
+    return json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+
+
+if __name__ == "__main__":
+    (ROOT / "derivations/inventory.json").write_text(run())
