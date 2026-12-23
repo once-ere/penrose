@@ -1,0 +1,2 @@
+BINDING verified at three repulsion coefficients and four radii. Deliberately displaced energies rejected.
+Largest energy difference at radius 14 1.6810329373623777e-14
