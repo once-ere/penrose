@@ -4,8 +4,8 @@ zero[a_]:=And@@(Together[#]===0&/@Flatten[{a}]);
 (* Flux constraint, pair occupation and dressed open-line correlation. *)
 require[Select[Tuples[{Range[0,1],Range[0,5]}],Mod[2First[#]-Last[#],6]==0&]=={{0,0},{1,2}}];
 Do[mat={{0,-2},{-2,cost}};
- v=First[NullSpace[mat-Min[Eigenvalues[mat]] IdentityMatrix[2]]];
- require[v[[2]]^2/(v.v)==If[cost==3,1/5,4/5]],{cost,{-3,3}}];
+ eigenvector=First[NullSpace[mat-Min[Eigenvalues[mat]] IdentityMatrix[2]]];
+ require[eigenvector[[2]]^2/(eigenvector.eigenvector)==If[cost==3,1/5,4/5]],{cost,{-3,3}}];
 require[Expand[n+g-h+(b+h)-(a+g)-(n+b-a)]===0];
 r=Exp[2Pi I/3];weight[j_]:=If[Mod[j,3]==0,t,1];
 require[FullSimplify[Sum[weight[j] r^j,{j,0,5}]/Sum[weight[j],{j,0,5}]==(t-1)/(t+2)]];
@@ -69,3 +69,20 @@ new=Integrate[u coord.(field/.Thread[coord->u coord]),{u,0,1}];
 require[zero[curl[new]-field]];
 require[zero[pa[[1]].pa[[2]]-pa[[2]].pa[[1]]-2I pa[[3]]]];
 Print["FORMS Verified the radial potential on a closed two-form and the commutator of two connection matrices."];
+(* Differentiate the sum at arbitrary momentum. *)
+Clear[mg,dd,ep,em];
+em=Sqrt[(Sqrt[mg^2+k^2]-mu)^2+4dd^2];ep=Sqrt[(Sqrt[mg^2+k^2]+mu)^2+4dd^2];
+both=mg^2/(4gp)+dd^2/gg-2(em+ep-2k);
+require[zero[D[both,dd]/(2dd)-1/gg+4(1/em+1/ep)]];
+require[zero[D[both,mg]/mg-1/(2gp)+2((Sqrt[mg^2+k^2]-mu)/em+(Sqrt[mg^2+k^2]+mu)/ep)/Sqrt[mg^2+k^2]]];
+require[SeriesCoefficient[(x^2-a^2)^2,{x,a,0}]==0&&SeriesCoefficient[(x^2-a^2)^2,{x,a,1}]==0&&
+ FullSimplify[SeriesCoefficient[(x^2-a^2)^2,{x,a,2}]==4a^2]];
+require[539903/10^6-5398196454/10^10==833546/10^10];
+Print["BRANCH Verified both first derivatives and an independent change of curvature."];
+require[Expand[xx yy2 v2-xx v1 yy2-(v2-v1)xx yy2]===0];
+require[Expand[x y-u v-(x-u)y-u(y-v)]===0&&Expand[x^2-u^2-(x-u)(x+u)]===0];
+test=(Cosh[2x]-1)/4;
+require[FullSimplify[D[test,{x,2}]==4test+1]&&((test/.x->0)==0)&&((D[test,x]/.x->0)==0)];
+require[Integrate[Exp[-2a x],{x,0,Infinity},Assumptions->a>0]==1/(2a)];
+require[34682565/10^7+(6/10000)^2/(8/5)==3468256725/10^9];
+Print["TAIL Verified the comparison identities, residual bound equation and exponential tail integral."];

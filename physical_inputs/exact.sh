@@ -22,11 +22,11 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 cp results/witness-mathematica.txt build/mathematica.txt
 for lang in c rust python javascript mathematica; do
   cmp build/python.txt "build/$lang.txt"
-  awk 'NF!=2 || $1!=NR || $2<1 {exit 1} END{if(NR!=9)exit 1}' "build/$lang.txt"
+  awk 'NF!=2 || $1!=NR || $2<1 {exit 1} END{if(NR!=11)exit 1}' "build/$lang.txt"
 done
 "$wolfram" -local "$kernel" -file "$root/physical_inputs/mathematica/exact.wls" >build/symbolic.txt
-grep '^FORMS ' build/symbolic.txt
-test "$(wc -l <build/symbolic.txt)" -eq 9
+grep '^TAIL ' build/symbolic.txt
+test "$(wc -l <build/symbolic.txt)" -eq 11
 dest="$root/physical_inputs/results"
 for lang in c rust python javascript mathematica; do
    cp "build/$lang.txt" "$dest/exact-$lang.txt"

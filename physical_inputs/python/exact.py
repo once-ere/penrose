@@ -235,5 +235,45 @@ for degree in range(9):
     eq((z(2) + degree) / (degree + 2), 1)
 # A non-flat internal connection obstructs applying d^2=0 to D.
 eq(dm(mm(p[0], p[1]), mm(p[1], p[0])), sm(2 * i, p[2]))
+case("BRANCH")
+# Check both derivatives of the joint potential before using a sign bound.
+M, G, P, pair, k = sp.symbols("M G P pair k", positive=True)
+eps = sp.sqrt(M**2 + k**2)
+xp, xm = eps - mu, -eps - mu
+ep, em = sp.sqrt(xp * xp + 4 * pair**2), sp.sqrt(xm * xm + 4 * pair**2)
+part = -2 * (ep + em - 2 * k)
+zero(sp.diff(part, M) / M + 2 * (xp / ep - xm / em) / eps)
+zero(sp.diff(part, pair) / (2 * pair) + 4 * (1 / ep + 1 / em))
+zero(sp.diff(pair**2 / G, pair) / (2 * pair) - 1 / G)
+zero(sp.diff(M**2 / (4 * P), M) / M - 1 / (2 * P))
+# Field-independent offset and inequivalent higher interaction at fixed minimum.
+corr = (r * r - a * a) ** 2
+for j in [0, 1]:
+    zero(sp.diff(corr, r, j).subs(r, a))
+zero(sp.diff(corr, r, 2).subs(r, a) - 8 * a**2)
+for y in [1, 2, 3]:
+    eq((z(y) * y - y * y) * (z(y) * y - y * y), 0)
+    eq(12 * z(y) * y - 4 * y * y, 8 * y * y)
+# Difference between reported and calculated stiffness at the shown precision.
+eq(
+    z(539903) / 1000000 - (z(539819) * 10000 + 6454) / 100000 / 100000,
+    z(833546) / 100000 / 100000,
+)
+
+case("TAIL")
+# Algebraic identities used by the analytic shooting comparison.
+f1, f2, v1, v2 = sp.symbols("f1 f2 v1 v2")
+zero((f1 * v1 - f2 * v2) - (f1 - f2) * v1 - f2 * (v1 - v2))
+zero(f1 * f1 - f2 * f2 - (f1 - f2) * (f1 + f2))
+zero(f1 * (v2 * f2) - (v1 * f1) * f2 - (v2 - v1) * f1 * f2)
+env = (sp.cosh(2 * u) - 1) / 4
+zero(sp.diff(env, u, 2) - 4 * env - 1)
+zero(env.subs(u, 0))
+zero(sp.diff(env, u).subs(u, 0))
+zero(sp.integrate(sp.exp(-2 * a * u), (u, 0, sp.oo)) - 1 / (2 * a))
+for j in [1, 2, 3, 4]:
+    eq(z(j) * (2 * (j + 1)) - (3 * j) * (j + 1), -j * (j + 1))
+eq(z(36) / 100000000 / (z(8) / 5), z(225) / 1000000000)
+eq(z(34682565) / 10000000 + z(225) / 1000000000, (z(3468256) * 1000 + 725) / 1000000000)
 write_program()
 verify("build/program.txt")

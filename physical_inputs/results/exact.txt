@@ -7,3 +7,5 @@ OFFSET Verified mode cancellation, the massive primitive, spin variance and auxi
 RELIC Verified the initial condition, dilution and annihilation solution, and two radiation ratios.
 METRIC Verified enthalpy, sound speed, trace variation and dilation identities.
 FORMS Verified the radial potential on a closed two-form and the commutator of two connection matrices.
+BRANCH Verified both first derivatives and an independent change of curvature.
+TAIL Verified the comparison identities, residual bound equation and exponential tail integral.
