@@ -1,0 +1,6 @@
+SPIN2 real domain 40, ranks of spin equation, divergence, cyclic sum and combined system = 16 16 16 16
+SPIN1 real domain 24, ranks of spin equation, divergence, cyclic sum and combined system = 8 4 4 8
+TRACEFORM dilation pairing 1, trace norm 2, rotation pairing -1, current coefficient 1/4
+TRACEFORM trace pairing 1 and singular value sum 2
+SPIN2 real nullity 24, tensor equations verified
+SPIN1 real nullity 16, tensor equations verified
