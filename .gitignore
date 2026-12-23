@@ -30,3 +30,4 @@ __MACOSX/
 # Generated public lesson manual and private Jupyter working copies
 !/instructions.pdf
 .ipynb_checkpoints/
+!/README.pdf
