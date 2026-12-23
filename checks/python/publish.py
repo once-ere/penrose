@@ -56,8 +56,24 @@ def sources():
             sum(int(row[2]) for row in coverage) == 22013, "unexpected aggregate")
     return exact, {key: int(n) for key, _, n in coverage}
 
+def is_notebook(name):
+    return name.startswith("M31-notebook-")
+
+def publication_style(name):
+    # Select the bundled, disambiguated typeface for all new notebook reports.
+    if not is_notebook(name):
+        return start
+    setup = r"""\usepackage{fontspec}
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setsansfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\AtBeginDocument{\raggedright}"""
+    return (start.replace(r"\usepackage[T1]{fontenc}",setup)
+            .replace("lmodern,","").replace("11pt","10pt")
+            .replace(".93in",".7in").replace(".82in",".66in").replace(".83in",".67in"))
+
 def render(name, report):
-    md, tex = ["# " + report["title"]], [start]
+    md, tex = ["# " + report["title"]], [publication_style(name)]
     seen = []
     for number, (heading, blocks) in enumerate(report["pages"], 1):
         md.append("## " + heading)
@@ -129,7 +145,11 @@ if __name__ == "__main__":
         else:
             for _ in range(2):
                 gate()
-                subprocess.run(["pdflatex","-interaction=nonstopmode","-halt-on-error",item+".tex"],
+                if item == "M31-notebook-provenance":
+                    subprocess.run([sys.executable,"notebooks/author/manual.py","check"],cwd=root,check=True)
+                    subprocess.run([sys.executable,"notebooks/author/books.py","check"],cwd=root,check=True)
+                compiler = "xelatex" if is_notebook(item) else "pdflatex"
+                subprocess.run([compiler,"-interaction=nonstopmode","-halt-on-error",item+".tex"],
                                cwd=docs,check=True)
             log=(docs/(item+".log")).read_text()
             require("Overfull" not in log and "Missing character" not in log, "layout error")
