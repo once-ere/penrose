@@ -94,8 +94,9 @@ def render(name, report):
             if kind == "prose":
                 md.append(body)
                 tex.append(latex(body) + r"\par")
-            elif kind == "command":
-                md.append("```bash\n" + body + "\n```")
+            elif kind in ("command","powershell"):
+                shell = "powershell" if kind == "powershell" else "bash"
+                md.append("```" + shell + "\n" + body + "\n```")
                 tex.extend([r"{\footnotesize\begin{verbatim}",body,r"\end{verbatim}}"])
             elif kind == "figure":
                 require((docs / body).is_file(), "missing figure")

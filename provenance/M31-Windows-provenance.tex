@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=.7in,right=.7in,top=.66in,bottom=.67in]{geometry}
+\usepackage{fontspec}
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setsansfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\AtBeginDocument{\raggedright}
+\usepackage{amsmath,amssymb,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{sea}{HTML}{076968}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Windows verification\hfill 01\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Windows 11 execution status\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Native execution remains pending\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Local and GitHub inventories and project owner authorization in this session, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The working computer runs macOS on Apple Silicon. Two checks of the penrose repository reported zero self-hosted runners. The owner authorized a separate Windows 11 runner as an exception to the local machine rule. The identity and connection for that runner have not yet been supplied. The requested native Windows 11 execution is NOT COMPUTED. None of the 27 files has a native pass recorded in this release.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}What failed deliberately\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / W01 and W02 at e8b6a29\par}\nobreak\vspace{3pt}
+On the Mac, the operating system check rejected the native preparation command. The comparison code also rejected an empty result, an extra result, a nonfinite number and an altered result. These are negative tests of the verification software. Windows-specific operating system and toolchain checks still require real Windows execution.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}A completed compatibility test\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / W03 at e8b6a29. N06 at 17e1267\par}\nobreak\vspace{3pt}
+The Windows source revision 266393f94aeae2f2bdc30c1062e0d3b69052a5ae was built locally for macOS. The 27 Windows edition files ran with fresh Jupyter kernels in nine groups of three. Each run discarded saved outputs before execution. The verifier compared 242 results to the notebook predictions and separately to the example table and finite comparison counts. All passed on macOS. The external comparison uses the same mathematical inputs.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Repeat the macOS control\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Instructions. W03 result at e8b6a29\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+gtimeout 250 python notebooks/author/windows_control.py
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Independent review of terminology\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Activity history, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The reviewer /root/continuum\_language required a distinction between a local build of the Windows source and execution under Windows 11. Compare the creation and follow-up events with the named reviewer. The separate reviewer /root/windows\_record\_text checked the wording against the ledger and identified the command language. Review activity is visible in the session and is not an execution certificate. A local arithmetic success cannot satisfy a native operating system requirement.\par
+\clearpage
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  Windows verification\hfill 02\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}Native test procedure and handoff\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Required environment\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Controller at e8b6a29 and platform prerequisites at 17e1267, Windows guide pp. 184 to 187 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+Use an authorized x64 Windows 11 workstation with native x64 Python, a processor supporting fused multiply-add, Git, uv, stable Microsoft-target Rust and Visual Studio C++ Build Tools with the Windows development kit. Work in a clean checkout of the requested revision. Use PowerShell in the project root. The controller queries \href{https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-operatingsystem}{Win32\_OperatingSystem} and \href{https://learn.microsoft.com/en-us/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64process2}{IsWow64Process2} before launching kernels. Native results are NOT COMPUTED.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Run each line as a separate stage and stop on any error\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / PowerShell launcher and Python controller at e8b6a29 / Instructions. NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+uv venv --python 3.12 build/m31-env
+uv pip install --python .\build\m31-env\Scripts\python.exe -r notebooks/requirements.txt
+.\notebooks\verify-windows11.ps1 prepare
+.\notebooks\verify-windows11.ps1 1
+.\notebooks\verify-windows11.ps1 2
+.\notebooks\verify-windows11.ps1 3
+.\notebooks\verify-windows11.ps1 4
+.\notebooks\verify-windows11.ps1 5
+.\notebooks\verify-windows11.ps1 6
+.\notebooks\verify-windows11.ps1 7
+.\notebooks\verify-windows11.ps1 8
+.\notebooks\verify-windows11.ps1 9
+.\notebooks\verify-windows11.ps1 collect
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}What counts as a pass\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Verification procedure at e8b6a29 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+Each controlled invocation has a 270-second worker deadline. Preparation checks the engine and creates a dated session. A batch executes three temporary notebook copies. Collection checks complete membership, file digests, one consistent session and all reference values. A fresh preparation starts a separate session. A timeout or a missing batch must not be counted as a pass.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Record to retain\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Verification procedure at e8b6a29 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+A successful collection should produce build/windows11/verified.json with operating system build, program versions, source revisions, file digests and values. Preserve that record with the runner log and review it before publishing any success. The generated build directory is excluded from Git. No native record has been generated here.\par
+\end{document}
