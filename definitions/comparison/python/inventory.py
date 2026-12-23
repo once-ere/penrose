@@ -7,6 +7,7 @@ The four manuscript files are already compared as Markdown and LaTeX pairs.
 import json
 import re
 import subprocess
+import sys
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -14,6 +15,9 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 DEFS = BASE.parent
 ROOT = DEFS.parent
+sys.path.insert(0, str(DEFS / "tools"))
+from originals import evidence_bytes, original
+
 WORK = ROOT / "build/comparison"
 WORK.mkdir(parents=True, exist_ok=True)
 paths = {
@@ -21,7 +25,7 @@ paths = {
     "28": DEFS / "toward_quantum_gravity rev2.md",
     "30": DEFS / "toward_quantum_gravity.md",
 }
-source = {k: p.read_text() for k, p in paths.items()}
+source = {k: original(p).decode() for k, p in paths.items()}
 inventory = json.loads((DEFS / "tools/claims.json").read_text())
 records = inventory["source"]["records"]
 
@@ -32,7 +36,7 @@ def require(condition, detail):
 
 
 def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
+    return sha256(evidence_bytes(path)).hexdigest()
 
 
 def fold(s):
@@ -124,7 +128,7 @@ def captured():
     """Use only versioned research inputs. Stop if a local copy has diverged."""
     local = ROOT / "context_M31.md"
     require(
-        not local.exists() or digest(local) == digest(paths["Context"]),
+        not local.exists() or local.read_bytes() == paths["Context"].read_bytes(),
         "Different Context M31 copies",
     )
     for name, item in inventory["source"]["sources"].items():

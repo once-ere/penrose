@@ -8,6 +8,7 @@ use no publication functions. Only the final rejection tests invoke the gate.
 import json
 import re
 import subprocess
+import sys
 from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -18,14 +19,18 @@ from pypdf import PdfReader
 BASE = Path(__file__).resolve().parents[1]
 DEFS = BASE.parent
 ROOT = DEFS.parent
+sys.path.insert(0, str(DEFS / "tools"))
+from originals import evidence_bytes
+from originals import original as archived
+
 PROVENANCE = ROOT / "provenance"
 DOCUMENTS = [DEFS / "M31-comparison", PROVENANCE / "M31-comparison-provenance"]
 LEDGER = json.loads((BASE / "ledger.json").read_text())
 CHAPTERS = dict(LEDGER["sections"])
 SOURCE = {
-    "Context": (ROOT / "NASH/context_M31.md").read_text(),
-    "28": (DEFS / "toward_quantum_gravity rev2.md").read_text(),
-    "30": (DEFS / "toward_quantum_gravity.md").read_text(),
+    "Context": archived(ROOT / "NASH/context_M31.md").decode(),
+    "28": archived(DEFS / "toward_quantum_gravity rev2.md").decode(),
+    "30": archived(DEFS / "toward_quantum_gravity.md").decode(),
 }
 
 
@@ -41,7 +46,7 @@ def space(s):
 def originals():
     """Check registered file digests, then locate each span by delimiter walking."""
     for name, checksum in LEDGER["hashes"].items():
-        confirm(sha256((ROOT / name).read_bytes()).hexdigest() == checksum, name)
+        confirm(sha256(evidence_bytes(ROOT / name)).hexdigest() == checksum, name)
     local = ROOT / "context_M31.md"
     if local.is_file():
         confirm(
@@ -260,7 +265,8 @@ def editions():
         for ext in [".md", ".tex"]:
             path = stem.with_suffix(ext)
             confirm(
-                sha256(path.read_bytes()).hexdigest() == LEDGER["digests"][path.name],
+                sha256(evidence_bytes(path)).hexdigest()
+                == LEDGER["digests"][path.name],
                 path,
             )
         md = stem.with_suffix(".md").read_text()

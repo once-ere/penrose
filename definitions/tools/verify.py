@@ -12,6 +12,7 @@ from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
+from originals import original
 from pypdf import PdfReader
 
 DIRECTORY = Path(__file__).resolve().parents[1]
@@ -49,7 +50,7 @@ def source_data(data):
     for day, stem in INPUT.items():
         for ext in ("md", "tex"):
             path = DIRECTORY / (stem + "." + ext)
-            raw = path.read_bytes()
+            raw = original(path)
             require(
                 sha256(raw).hexdigest() == data["sources"][path.name]["sha256"], path
             )

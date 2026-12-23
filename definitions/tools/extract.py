@@ -9,6 +9,8 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
 
+from originals import original
+
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parent
 WORK = ROOT / "build" / "definitions"
@@ -164,14 +166,14 @@ def extract():
     sources = {}
     counts = []
     for f in files:
-        text = f.read_text(encoding="ascii")
+        text = original(f).decode("ascii")
         sources[f.name] = {
-            "sha256": sha256(f.read_bytes()).hexdigest(),
+            "sha256": sha256(original(f)).hexdigest(),
             "lines": len(text.splitlines()),
         }
         counts.append(Counter(token.findall(text)))
     for d, base in dates.items():
-        md, tex = [(HERE / (base + s)).read_text() for s in (".md", ".tex")]
+        md, tex = [original(HERE / (base + s)).decode("ascii") for s in (".md", ".tex")]
         for kind in ("terms", "symbols", "body", "check"):
             if kind == "check":
                 if d != "28":
