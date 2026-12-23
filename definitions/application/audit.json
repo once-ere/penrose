@@ -1,0 +1,132 @@
+{
+  "source_revision": "7deebfc8f321ba048de7c26a5956aae02fbefbc7",
+  "shared_expressions": 114,
+  "documents": {
+    "Context": {
+      "paragraphs": 383,
+      "computed_entries": 3,
+      "current_math_spans": 2400,
+      "source_expressions": 2326,
+      "intermediate_readings_changed": 107,
+      "recast_at_source_lines": {
+        "318": 3,
+        "1419": 1,
+        "1595": 2
+      },
+      "conventions": 48,
+      "glossary_entries": 0,
+      "symbol_groups": 0,
+      "pages": 51,
+      "contents_pages": [
+        3,
+        5,
+        7,
+        8,
+        11,
+        14,
+        17,
+        22,
+        26,
+        31,
+        35,
+        38,
+        41,
+        43,
+        49,
+        50
+      ]
+    },
+    "28": {
+      "paragraphs": 365,
+      "computed_entries": 6,
+      "current_math_spans": 995,
+      "source_expressions": 911,
+      "intermediate_readings_changed": 304,
+      "recast_at_source_lines": {
+        "200": 1
+      },
+      "conventions": 0,
+      "glossary_entries": 55,
+      "symbol_groups": 15,
+      "pages": 42,
+      "contents_pages": [
+        4,
+        5,
+        11,
+        14,
+        17,
+        19,
+        23,
+        25,
+        32,
+        33,
+        34,
+        35,
+        40
+      ]
+    },
+    "30": {
+      "paragraphs": 222,
+      "computed_entries": 12,
+      "current_math_spans": 516,
+      "source_expressions": 408,
+      "intermediate_readings_changed": 253,
+      "recast_at_source_lines": {
+        "48": 1,
+        "61": 1,
+        "176": 1,
+        "180": 1,
+        "213": 1,
+        "253": 1,
+        "254": 1,
+        "255": 1,
+        "256": 1,
+        "348": 1,
+        "374": 1
+      },
+      "conventions": 0,
+      "glossary_entries": 36,
+      "symbol_groups": 27,
+      "pages": 21,
+      "contents_pages": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        12,
+        13,
+        14,
+        15,
+        18,
+        21
+      ]
+    },
+    "Record": {
+      "paragraphs": 60,
+      "computed_entries": 14,
+      "current_math_spans": 126,
+      "pages": 8,
+      "contents_pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "rejected_edits": [
+    "context_M31.md",
+    "context_M31.tex",
+    "toward_quantum_gravity rev2.md",
+    "toward_quantum_gravity rev2.tex",
+    "toward_quantum_gravity.md",
+    "toward_quantum_gravity.tex",
+    "M31-application-provenance.md",
+    "M31-application-provenance.tex"
+  ]
+}

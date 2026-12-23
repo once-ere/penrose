@@ -23,6 +23,19 @@ abstract: |
   observed matter abundance or accelerated expansion.
 ---
 
+**Penrose project edition.** The source is Patrick L. Nash’s Toward Quantum Gravity of 28 November 2026. This edition applies project conventions to the argument, equations, definitions and symbol tables. The changes are editorial and carry no claim of author endorsement.
+
+**Evidence.** Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author's records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.
+
+**Field content assumed in this edition.** The Penrose dark spinor $\widehat\chi_{\rm Penrose}$ is one quantized four-component Dirac field. Its mass is nonnegative, its scalar self-interaction is nonzero and it couples to gravity. It carries no Standard Model charge, flavor or color. Its weights $(1,-1)$ refer solely to two independent phase rotations with potentials $X^1_\mu,X^2_\mu$. The independent scalars $\Phi_{\rm Penrose}$ and $\Sigma_{\rm Penrose}$ have respective weights $(3,0)$ and $(2,2)$. Neither manuscript doublet is this field.
+
+**Indices.** Coordinates on flat M31 run from 0 to 3 with time first and metric $\eta=\mathrm{diag}(1,-1,-1,-1)$. A hat on an index denotes an orthonormal frame. A hat on a whole field denotes an operator. A Dirac index precedes any internal doublet index in a tensor product. Write $\sigma_j$ for spin and $\tau_\iota$ for internal Pauli matrices, with $j,\iota=1,2,3$. The subscript LL denotes the Lorentz super-loop convention. The number 28 or 30 on a field identifies the November 2026 construction. Test matrices are local to their defining statement.
+
+**Operator convention.** Quantized fermions are odd operator-valued distributions evaluated against test functions. The Dirac adjoint is the adjoint row multiplied by the time Dirac matrix. In variational expressions the corresponding Grassmann representatives are used for the indicated fermion fields. Local products require a regulator or an additional prescription.
+
+**STABILIZER at 6444612.** Use angles in turns. With both scalar values nonzero and weights $(3,0)$ and $(2,2)$, the determinant of their row matrix is six. Its inverse has denominators dividing six. On the resulting grid the simultaneous stabilizer consists of $(2h,h)/6$ modulo whole turns for $h=0,\ldots,5$. The spinor weight $(1,-1)$ pairs with this generator to give $1/6$. If a further nonzero pair amplitude of twice the spinor weight is required to be fixed, only $h=0,3$ remain. This tests a condition on field values.
+
+Formation of that pair and the continuum phase are NOT COMPUTED.
 **Research manuscript for author review.**
 
 # The two physical questions
@@ -55,7 +68,7 @@ departures from the flat solution.
 where it clusters. **Dark energy** denotes a component that accounts for the observed accelerated
 expansion. The second question is whether the same model can supply either component.
 A **fermion** is a particle for which two identical particles cannot occupy the same one-particle state.
-We call the model's fermion field the **dark spinor**. **Spin** is intrinsic angular momentum.
+We call the model's fermion field the **hidden fermion field**. **Spin** is intrinsic angular momentum.
 A pair has **spin zero** when the combined state is unchanged by spatial rotations of the
 two spins. An **order parameter** is a collective amplitude whose nonzero value describes
 the proposed ordered phase. In a **superfluid** of pairs the complex phase, meaning the
@@ -110,25 +123,22 @@ A **unit quaternion** in this article is a real quaternion with $N_{\rm LL}=1$.
 Form pairs of complexified quaternions. Use a new basis element $\mathbf e_4$ to write a pair
 as $\mathbf a+\mathbf b\mathbf e_4$. For two such pairs, with
 $\mathbf a,\mathbf b,\mathbf c,\mathbf d$ complexified quaternions, define their product by
+
 $$
-\begin{aligned}
-(\mathbf a+\mathbf b\mathbf e_4)(\mathbf c+\mathbf d\mathbf e_4)
-={}&(\mathbf a\mathbf c-\bar{\mathbf d}\mathbf b)\\
- &+(\mathbf d\mathbf a+\mathbf b\bar{\mathbf c})\mathbf e_4 .
-\end{aligned}
+\begin{aligned} (\mathbf a+\mathbf b\mathbf e_4)(\mathbf c+\mathbf d\mathbf e_4) ={}&(\mathbf a\mathbf c-\bar{\mathbf d}\mathbf b)\\ &+(\mathbf d\mathbf a+\mathbf b\bar{\mathbf c})\mathbf e_4 . \end{aligned}
 $$
+
 This is the **Cayley--Dickson product**. With real coefficients it defines the octonion
 algebra $\mathbb O$; with
 complex coefficients it defines the **complexified octonions**, or **bi-octonions**. Denote the
 complex algebra by $\mathbb B_{\rm LL}$. It contains the complexified quaternions as the
 pairs with second component zero. Its additional basis elements are $\mathbf e_4$ and
 $\mathbf e_{4+j}=\mathbf e_j\mathbf e_4$ for $j=1,2,3$. The product is not associative:
+
 $$
-\begin{aligned}
-(\mathbf e_1\mathbf e_2)\mathbf e_4&=\mathbf e_7,\\
-\mathbf e_1(\mathbf e_2\mathbf e_4)&=-\mathbf e_7.
-\end{aligned}
+\begin{aligned} (\mathbf e_1\mathbf e_2)\mathbf e_4&=\mathbf e_7,\\ \mathbf e_1(\mathbf e_2\mathbf e_4)&=-\mathbf e_7. \end{aligned}
 $$
+
 Indeed, the second factor in the first product is $\mathbf e_4$ and
 $\mathbf e_1\mathbf e_2=\mathbf e_3$. In the second product the rule for
 multiplying a quaternion on the left of $\mathbf b\mathbf e_4$ puts that quaternion
@@ -153,11 +163,15 @@ write $\mathbf x$ for the unknown element in either division problem.
 Each of $\mathbf w\mathbf x=\mathbf y$ and $\mathbf x\mathbf w=\mathbf y$ has one
 solution in the set. A **group** is an associative loop. A **Moufang loop** is a
 loop that, for any three elements $\mathbf x,\mathbf y,\mathbf z$, satisfies
-$$(\mathbf z\mathbf x)(\mathbf y\mathbf z)=(\mathbf z(\mathbf x\mathbf y))\mathbf z$$
+
+$$
+(\mathbf z\mathbf x)(\mathbf y\mathbf z)=(\mathbf z(\mathbf x\mathbf y))\mathbf z
+$$
+
 This identity holds in alternative algebras [6]; it does not imply associativity of
 the product on the whole set.
 
-The **Lorentz super-loop**, denoted by $\mathbb L_{\rm LL}$, is the set of complexified octonions
+The underlying loop of the **Lorentz super-loop**, denoted by $\mathbb L_{\rm LL}$, is the set of complexified octonions
 $\mathbf w\in\mathbb B_{\rm LL}$ with $N_{\rm LL}(\mathbf w)=1$, with the product just defined.
 Multiplicativity of the norm makes it closed, $\mathbf e_0$ is the identity, and
 $\bar{\mathbf w}$ is the inverse of $\mathbf w$. For example, the unique solution of
@@ -168,6 +182,20 @@ $\mathbf w$ and $\mathbf y$. The same argument gives right division.
 The product satisfies the Moufang identity above. It is not a group, as the displayed
 nonassociative triple has all its elements of norm one.
 
+**Loop and spinor conventions.** A loop has an identity and unique left and right division. For loop elements $x,y,z$ we impose the three Moufang identities
+
+$$
+\begin{aligned}
+z(x(zy))&=((zx)z)y,\\
+((yz)x)z&=y(z(xz)),\\
+(zx)(yz)&=(z(xy))z .
+\end{aligned}
+$$
+
+The alternative bracketing of the last expression uses flexibility $(zu)z=z(uz)$ for $u=xy$. The Lorentz super-loop includes the smooth loop of unit quadratic norm in the complex octonions, its connected subgroup of unit complex quaternions, and a specified action by automorphisms. For quaternion coefficients $\mathbf a,\mathbf b$ and subgroup element $\mathbf g$, the action sends $\mathbf a+\mathbf b\mathbf e_4$ to $\mathbf g\mathbf a\bar{\mathbf g}+(\mathbf b\bar{\mathbf g})\mathbf e_4$. The second summand supplies the invariant tangent complement to the subgroup algebra. The coordinates of these directions commute. The directions are called spinor charges. Identification with quantum fields would be an additional physical hypothesis.
+
+For a complex quaternion the bar reverses the imaginary quaternion units, the star conjugates scalar coefficients and the dagger combines both operations. Write $M_{\rm LL}$ for the complex-linear matrix map taking $\mathbf e_0$ to $1_2$ and $\mathbf e_j$ to $-i\sigma_j$ for $j=1,2,3$. An event is a Hermitian complex quaternion $\mathbf x$ with matrix $X_{\rm event}=M_{\rm LL}(\mathbf x)$ and unrestricted determinant. Its transformation is $X_{\rm event}\mapsto S_{\rm lift}X_{\rm event}S_{\rm lift}^\dagger$ for $S_{\rm lift}=M_{\rm LL}(\mathbf g)$. The spin lift and the automorphism of the loop act on different spaces.
+
 ## The space of events and its interval-preserving transformations
 
 Define $\mathbf x^*$ by complex-conjugating each coefficient of a complexified quaternion
@@ -175,7 +203,11 @@ or octonion. Its **Hermitian conjugate** is $\mathbf x^\dagger=(\bar{\mathbf x})
 A quaternion with complex coefficients is **Hermitian** if $\mathbf x^\dagger=\mathbf x$:
 its coefficient on $\mathbf e_0$ is real and the other three are imaginary. Let
 $x^\mu$, $\mu=0,1,2,3$, denote the four real numbers in the representation
-$$\mathbf x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3).$$
+
+$$
+\mathbf x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3).
+$$
+
 The space of all such $\mathbf x$ is **M31**, a smooth real four-dimensional vector space,
 with time coordinate $x^0$ and spatial coordinates $x^1,x^2,x^3$. It lies in the ambient
 complexified quaternion algebra, **not** in the norm-one super-loop: the norm of
@@ -184,21 +216,22 @@ $\mathbf x$ is not constrained. It is not closed under quaternion multiplication
 In formulas, $1_2$, $1_4$ and $1_8$ are the identity matrices of sizes two, four and eight.
 The operation $\mathrm{diag}$ lists the entries or blocks of a diagonal matrix. Write $\sigma_0=1_2$
 and define the three **Pauli matrices** $\sigma_1,\sigma_2,\sigma_3$ by
+
 $$
-\begin{aligned}
-\sigma_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},&
-\sigma_2&=\begin{pmatrix}0&-i\\i&0\end{pmatrix},&
-\sigma_3&=\mathrm{diag}(1,-1).
-\end{aligned}
+\begin{aligned} \sigma_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},& \sigma_2&=\begin{pmatrix}0&-i\\i&0\end{pmatrix},& \sigma_3&=\mathrm{diag}(1,-1). \end{aligned}
 $$
+
 For matrices, the Hermitian conjugate is coefficientwise complex conjugation followed by
 transpose. Define the complex-linear map $M_{\rm LL}$ by
 $M_{\rm LL}(\mathbf e_0)=\sigma_0$ and $M_{\rm LL}(\mathbf e_j)=-i\sigma_j$ for $j=1,2,3$.
 The Pauli-matrix products give the quaternion products on the four basis elements, so
 $M_{\rm LL}$ preserves multiplication. It takes the quaternionic Hermitian conjugate to
 the matrix Hermitian conjugate. On an element $\mathbf x$ of M31 it gives the Hermitian matrix
-$$M_{\rm LL}(\mathbf x)=
-\begin{pmatrix}x^0+x^3&x^1-ix^2\\x^1+ix^2&x^0-x^3\end{pmatrix}.$$
+
+$$
+X_{\rm event}=M_{\rm LL}(\mathbf x)= \begin{pmatrix}x^0+x^3&x^1-ix^2\\x^1+ix^2&x^0-x^3\end{pmatrix}.
+$$
+
 The determinant, the product of the diagonal entries minus the product of the off-diagonal
 entries, is $(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2$.
 Thus the metric on M31 is the **Minkowski metric**. Write $\eta$ for
@@ -237,8 +270,11 @@ component of each direction zero. Besides the directions of the subgroup of unit
 complexified quaternions, the tangent space contains the directions
 $\mathbf b\mathbf e_4$. For comparison with the vector action, substituting in the
 Cayley--Dickson product shows that
-$$\mathbf a+\mathbf b\mathbf e_4\mapsto
-\mathbf g\mathbf a\bar{\mathbf g}+(\mathbf b\bar{\mathbf g})\mathbf e_4$$
+
+$$
+\mathbf a+\mathbf b\mathbf e_4\mapsto \mathbf g\mathbf a\bar{\mathbf g}+(\mathbf b\bar{\mathbf g})\mathbf e_4
+$$
+
 is an **automorphism**, an invertible map preserving that product. On the first component
 this is not the Lorentz action on events: $\bar{\mathbf g}$ and $\mathbf g^\dagger$ are
 different for general $\mathbf g$. For instance, in the automorphism's product law,
@@ -260,7 +296,11 @@ ordinary positive sum of squares. Its orientation-preserving linear transformati
 the group $\mathrm{SO}(4)$, the orthogonal four-by-four matrices of determinant one.
 For independent unit quaternions $\mathbf a,\mathbf b$ and variable $\mathbf c\in\mathbb H$,
 the map
-$$\mathbf c\mapsto\mathbf a\mathbf c\bar{\mathbf b}$$
+
+$$
+\mathbf c\mapsto\mathbf a\mathbf c\bar{\mathbf b}
+$$
+
 preserves this norm. Its determinant is positive because the two quaternion factors can
 be joined continuously to the identity. Composition multiplies the first factors in
 order and the second factors in order; quaternion conjugation reverses the order on the
@@ -285,8 +325,11 @@ There is a second appearance of $\mathrm{SO}(4)$: it is the subgroup of the
 automorphisms of the real octonions that preserves the real quaternion subalgebra.
 For unit $\mathbf a,\mathbf b$ its action on two quaternion components
 $\mathbf c,\mathbf d$ is
-$$\mathbf c+\mathbf d\mathbf e_4\mapsto
-\mathbf a\mathbf c\bar{\mathbf a}+(\mathbf b\mathbf d\bar{\mathbf a})\mathbf e_4 .$$
+
+$$
+\mathbf c+\mathbf d\mathbf e_4\mapsto \mathbf a\mathbf c\bar{\mathbf a}+(\mathbf b\mathbf d\bar{\mathbf a})\mathbf e_4 .
+$$
+
 In the Cayley--Dickson product the mixed conjugated component has
 $\overline{\mathbf b\mathbf d\bar{\mathbf a}}=\mathbf a\bar{\mathbf d}\bar{\mathbf b}$;
 substituting cancels the middle unit factors in both components. The map on the
@@ -323,15 +366,18 @@ $\bar{\mathbf x}/N_{\rm LL}(\mathbf x)$. Thus the real trilinear form
 $\mathrm{Re}((\mathbf x\mathbf y)\mathbf z)=N_{\rm LL}(\mathbf x\mathbf y,\bar{\mathbf z})$
 is cyclic, meaning unchanged by moving the last input to the front.
 Indeed moving left multiplication to the other side of the inner
-product gives $N_{\rm LL}(\mathbf y,\bar{\mathbf x}\bar{\mathbf z})
-=N_{\rm LL}(\mathbf y,\overline{\mathbf z\mathbf x})$. The same form is obtained
+product gives $N_{\rm LL}(\mathbf y,\bar{\mathbf x}\bar{\mathbf z}) =N_{\rm LL}(\mathbf y,\overline{\mathbf z\mathbf x})$
+. The same form is obtained
 with the inputs $(\mathbf z,\mathbf x,\mathbf y)$, by the symmetry of the inner
 product and by conjugating both inputs.
 
 For each real octonion $\mathbf x$, define the real sixteen-by-sixteen matrix
 $X(\mathbf x)$ by its action on a pair of octonions:
-$$X(\mathbf x)(\mathbf y,\mathbf z)
-=(\mathbf x\mathbf z,\bar{\mathbf x}\mathbf y).$$
+
+$$
+X(\mathbf x)(\mathbf y,\mathbf z) =(\mathbf x\mathbf z,\bar{\mathbf x}\mathbf y).
+$$
+
 Applying it twice multiplies each slot by $N_{\rm LL}(\mathbf x)$. Expanding
 this square for $\mathbf x+\mathbf y$ and subtracting the individual squares
 shows that $X(\mathbf x)X(\mathbf y)+X(\mathbf y)X(\mathbf x)$ is twice
@@ -350,7 +396,11 @@ eight-dimensional actions are called the **half-spin representations**.
 More precisely, let $X_2$ act on the vector input, let $X_3$ act on the second
 spinor slot, and let $X_1$ act on the first spinor slot. The upper block of
 the conjugation law is
-$$X_1(\mathbf x\mathbf y)=(X_2\mathbf x)(X_3\mathbf y).$$
+
+$$
+X_1(\mathbf x\mathbf y)=(X_2\mathbf x)(X_3\mathbf y).
+$$
+
 For example, the product $X(\mathbf e_0)X(\mathbf e_1)$ acts on the two slots as
 $(\mathbf y,\mathbf z)\mapsto(-\mathbf e_1\mathbf y,\mathbf e_1\mathbf z)$,
 and in the vector action it negates $\mathbf e_0,\mathbf e_1$ and fixes the other
@@ -387,14 +437,18 @@ with positive norm, not a symmetry assumed for the gravity equations below.
 
 # Spinors and the gauge connection
 
+**FRAME at 6444612.** At $(5,1,2,3)$ the event matrix has determinant 11. For the four frame directions of 28 November let $P$ send $(t,x,y,z)$ to $(x,y,z,t)$. Then $-P^{\mathsf T}\mathrm{diag}(1,1,1,-1)P=\mathrm{diag}(1,-1,-1,-1)$. Reordering without the overall sign would change the convention.
+
+**CIRCLE at 6444612.** Write $J_{\rm circle}$ for the upper left block $J_{\rm circle}=\gamma_{\rm split}^{56}$ of $\Gamma_{\rm split}^5\Gamma_{\rm split}^6$ in the split model. Its square is $-1_4$. The complex Dirac chirality matrix $\gamma^{\rm ch}_{\rm LL}$ has square $1_4$ and diagonal $(-1,-1,1,1)$ in the chosen basis. Here $1_4$ is the four-dimensional identity. Their squares rule out identifying the two matrices by similarity.
+
 Lord [1] related local changes of the matrices that represent spinors to a connection for
 the Lorentz group. Our construction uses the real matrices of Nash [2] on a larger auxiliary
 space. In this section we specify their multiplication, the transformations of the fields,
 and the derivative used in the equations.
 
 Use $A,B=1,\ldots,6$ as indices on a real auxiliary space. Its metric is
-$g_{AB}=\operatorname{diag}(1,1,1,-1,-1,-1)$ and its inverse is $g^{AB}$.
-The frame indices $\alpha,\beta,\alpha',\beta'$ run from $1$ to $4$ and keep the first four
+$g_{{\rm auxiliary},AB}=\operatorname{diag}(1,1,1,-1,-1,-1)$ and its inverse is $g_{\rm auxiliary}^{AB}$.
+The frame indices $\hat\alpha,\hat\beta,\hat\alpha',\hat\beta'$ run from $1$ to $4$ and keep the first four
 signs, with the time-like frame direction last. Coordinate indices
 $\mu,\nu,\rho,\kappa,\lambda,\lambda'$ run from $0$ to $3$, with time first.
 A repeated index in a contraction is summed over its range unless explicitly excluded.
@@ -404,31 +458,30 @@ is $[X,Y]=XY-YX$ and their **anticommutator** is $XY+YX$. Write
 $\mathrm{tr}$ for the trace.
 
 A **Clifford algebra** for a metric is the algebra generated by elements whose anticommutator
-is twice that metric times the identity. Write $\Gamma^A$ for real eight-by-eight matrices
+is twice that metric times the identity. Write $\Gamma_{\rm split}^A$ for real eight-by-eight matrices
 representing these generators, so
-$$\Gamma^A\Gamma^B+\Gamma^B\Gamma^A=2g^{AB}1_8.$$
+
+$$
+\Gamma_{\rm split}^A\Gamma_{\rm split}^B+\Gamma_{\rm split}^B\Gamma_{\rm split}^A=2g_{\rm auxiliary}^{AB}1_8.
+$$
+
 For row and column labels $a,b=1,\ldots,4$, let $\delta_{ab}$ be
 the **Kronecker symbol**, one for equal labels and zero otherwise,
 with the same convention for other pairs of indices. Let $\mathrm{sgn}$ be the sign of a
 permutation relative to increasing order, zero for repeated entries. For $h=1,2,3$,
 define matrices $s^h,t^h$, which change sign under transposition, by
+
 $$
-\begin{aligned}
- 2(s^h)_{ab}&=-\mathrm{sgn}(h,a,b,4)-\delta_{ah}\delta_{b4}
-                   +\delta_{a4}\delta_{bh},\\
- 2(t^h)_{ab}&=-\mathrm{sgn}(h,a,b,4)+\delta_{ah}\delta_{b4}
-                   -\delta_{a4}\delta_{bh}.
-\end{aligned}
+\begin{aligned} 2(s^h)_{ab}&=-\mathrm{sgn}(h,a,b,4)-\delta_{ah}\delta_{b4} +\delta_{a4}\delta_{bh},\\ 2(t^h)_{ab}&=-\mathrm{sgn}(h,a,b,4)+\delta_{ah}\delta_{b4} -\delta_{a4}\delta_{bh}. \end{aligned}
 $$
+
 With each zero denoting a four-by-four zero block, take
+
 $$
-\begin{aligned}
-\Gamma^h&=2g_{hh}\begin{pmatrix}0&s^h\\-s^h&0\end{pmatrix},\\
-\Gamma^{7-h}&=2g_{hh}\begin{pmatrix}0&t^h\\t^h&0\end{pmatrix}
-\qquad\text{(no sum on $h$).}
-\end{aligned}
+\begin{aligned} \Gamma_{\rm split}^h&=2g_{{\rm auxiliary},hh}\begin{pmatrix}0&s^h\\-s^h&0\end{pmatrix},\\ \Gamma_{\rm split}^{7-h}&=2g_{{\rm auxiliary},hh}\begin{pmatrix}0&t^h\\t^h&0\end{pmatrix} \qquad\text{(no sum on $h$).} \end{aligned}
 $$
-For $A\ne B$ define $\gamma^{AB}$ as the upper left block of $\Gamma^A\Gamma^B$;
+
+For $A\ne B$ define $\gamma_{\rm split}^{AB}$ as the upper left block of $\Gamma_{\rm split}^A\Gamma_{\rm split}^B$;
 these products with two distinct labels are called **bivectors**. The fifteen independent
 blocks with $A<B$ span $\mathfrak{sl}(4,\mathbb R)$, the vector space of trace-zero
 four-by-four real matrices. A matrix group's **Lie algebra** is its space of directions
@@ -436,27 +489,26 @@ at the identity, with the commutator as its **Lie bracket**. The trace-zero matr
 form the Lie algebra of $\mathrm{SL}(4,\mathbb R)$, the real four-by-four
 determinant-one matrices.
 The **spin group of signature $(3,3)$**, or $\mathrm{Spin}(3,3)$, acts on spinors
-and maps two-to-one onto the identity component of the group preserving $g$.
-In this real representation it is $\mathrm{SL}(4,\mathbb R)$. For an element $S$ of this group,
-the action on real skew four-by-four matrices is by multiplication by $S$ and $S^{\mathsf T}$ on the two sides.
+and maps two-to-one onto the identity component of the group preserving $g_{\rm auxiliary}$.
+In this real representation it is $\mathrm{SL}(4,\mathbb R)$. For an element $S_{\rm split}$ of this group,
+the action on real skew four-by-four matrices is by multiplication by $S_{\rm split}$ and $S_{\rm split}^{\mathsf T}$ on the two sides.
 The **Pfaffian** of such a matrix is the product of entries $12$ and $34$
 minus that of $13$ and $24$ plus that of $14$ and $23$; the basis of the six skew
-upper-right blocks of $\Gamma^A$ identifies this preserved quadratic form with $g$.
-The matrices $S$ and $-S$ induce
-the same action. In what follows $\gamma^5=\gamma^{56}$ is the generator involving the
-last two directions and $\Gamma^7=\Gamma^1\cdots\Gamma^6$ is the product of the six generators.
-For a group element $S$ and a Lie-algebra element $X$, define their eight-by-eight **lifts**
+upper-right blocks of $\Gamma_{\rm split}^A$ identifies this preserved quadratic form with $g_{\rm auxiliary}$.
+The matrices $S_{\rm split}$ and $-S_{\rm split}$ induce
+the same action. In what follows $J_{\rm circle}=\gamma_{\rm split}^{56}$ is the generator involving the
+last two directions and $\Gamma_{\rm split}^7=\Gamma_{\rm split}^1\cdots\Gamma_{\rm split}^6$ is the product of the six generators.
+For a group element $S_{\rm split}$ and a Lie-algebra element $X_{\rm split}$, define their eight-by-eight **lifts**
 to the underlying spinor components by
+
 $$
-\begin{aligned}
- S_8&=\mathrm{diag}\big(S,(S^{\mathsf T})^{-1}\big),\\
- X_8&=\mathrm{diag}\big(X,-X^{\mathsf T}\big)
-\end{aligned}
+\begin{aligned} S_{{\rm split},8}&=\mathrm{diag}\big(S_{\rm split},(S_{\rm split}^{\mathsf T})^{-1}\big),\\ X_{{\rm split},8}&=\mathrm{diag}\big(X_{\rm split},-X_{\rm split}^{\mathsf T}\big) \end{aligned}
 $$
+
 The off-diagonal unit blocks in
-$\mathcal C=\left(\begin{smallmatrix}0&1_4\\1_4&0\end{smallmatrix}\right)$ pair the two lifts:
-$S_8^{\mathsf T}\mathcal C S_8=\mathcal C$. Also
-$\mathcal C\Gamma^A=-(\Gamma^A)^{\mathsf T}\mathcal C$. These identities follow from the blocks above;
+$C_{\rm split}=\left(\begin{smallmatrix}0&1_4\\1_4&0\end{smallmatrix}\right)$ pair the two lifts:
+$S_{{\rm split},8}^{\mathsf T}C_{\rm split} S_{{\rm split},8}=C_{\rm split}$. Also
+$C_{\rm split}\Gamma_{\rm split}^A=-(\Gamma_{\rm split}^A)^{\mathsf T}C_{\rm split}$. These identities follow from the blocks above;
 the exact calculation tests them directly.
 
 The other gauge factor is the group $\mathrm{SU}(2)$ of unit real quaternions.
@@ -469,21 +521,18 @@ $\mathsf O^{\rm L}_{\mathbf a}(\mathbf c)=\mathbf a\mathbf c$ and
 $\mathsf O^{\rm R}_{\mathbf b}(\mathbf c)=\mathbf c\mathbf b$. They act on the four
 real coefficients of the same input. With the rightmost map acting first, associativity
 gives
+
 $$
-\begin{aligned}
-(\mathsf O^{\rm L}_{\mathbf a}\mathsf O^{\rm R}_{\mathbf b})(\mathbf c)
-  &=\mathbf a(\mathbf c\mathbf b)\\
-  &=(\mathbf a\mathbf c)\mathbf b\\
-  &=(\mathsf O^{\rm R}_{\mathbf b}\mathsf O^{\rm L}_{\mathbf a})(\mathbf c).
-\end{aligned}
+\begin{aligned} (\mathsf O^{\rm L}_{\mathbf a}\mathsf O^{\rm R}_{\mathbf b})(\mathbf c) &=\mathbf a(\mathbf c\mathbf b)\\ &=(\mathbf a\mathbf c)\mathbf b\\ &=(\mathsf O^{\rm R}_{\mathbf b}\mathsf O^{\rm L}_{\mathbf a})(\mathbf c). \end{aligned}
 $$
+
 Thus a left-multiplication map commutes under composition with a right-multiplication map.
 No factors are exchanged in the quaternion product itself; for example,
 $\mathbf e_1\mathbf e_2=\mathbf e_3$ but
 $\mathbf e_2\mathbf e_1=-\mathbf e_3$. The map identity uses associativity and need not
 hold for general octonions.
 
-The compact gauge transformation $U=\mathsf O^{\rm L}_{\mathbf a}$ uses a unit real
+The compact gauge transformation $U_{\rm compact}=\mathsf O^{\rm L}_{\mathbf a}$ uses a unit real
 quaternion $\mathbf a$ at each event. This map is orthogonal: it preserves the real sum
 of squares. A **generator**
 is the derivative of a one-parameter family of group transformations at the identity.
@@ -491,50 +540,58 @@ With the factor one half, the generators $\Theta_h=\tfrac12\mathsf O^{\rm L}_{\m
 have the rotation bracket induced by the quaternion products. The two factors act independently,
 giving the gauge group $\mathrm{Spin}(3,3)\times\mathrm{SU}(2)$.
 
-Let $\psi,\psi'$ be the two blocks of the dark spinor $\Upsilon_{\rm R2}=(\psi,\psi')$,
+Let $\psi_{{\rm split},1},\psi_{{\rm split},2}$ be the two blocks of the classical split multiplet $\Upsilon_{\rm split}=(\psi_{{\rm split},1},\psi_{{\rm split},2})$,
 each carrying an ordinary real spinor index and a four-component quaternion index.
 The sign $\otimes$ denotes the tensor product of actions, meaning that the two matrices act
 on the two indices independently.
-The blocks transform by $S\otimes U$ and $(S^{\mathsf T})^{-1}\otimes U$, respectively.
-The dark spinor's components
+The blocks transform by $S_{\rm split}\otimes U_{\rm compact}$ and $(S_{\rm split}^{\mathsf T})^{-1}\otimes U_{\rm compact}$, respectively.
+The classical split multiplet's components
 anticommute: reversing two components in a product gives its negative. A classical field with that
 product rule has **Grassmann components**; it is not a quantization of the metric or of the spinor.
 
 Write $\partial_\mu$ for ordinary differentiation with respect to the coordinate $x^\mu$.
-Let $\Omega_\mu$ and $\mathcal W_\mu$ be the matrix connections of the two gauge factors,
-with $\Omega_\mu$ of trace zero and $\mathcal W_\mu$ in the span of the $\Theta_h$.
-Let $v$ be a test column that changes to $Sv$, and let $\Omega'_\mu$ denote the connection
-after this change of basis. To make the derivative $D_\mu v=(\partial_\mu+\Omega_\mu)v$
-change to $S D_\mu v$, the product rule requires
+Let $\Omega_{{\rm split},\mu}$ and $\mathcal W_\mu$ be the matrix connections of the two gauge factors,
+with $\Omega_{{\rm split},\mu}$ of trace zero and $\mathcal W_\mu$ in the span of the $\Theta_h$.
+Let $v$ be a test column that changes to $S_{\rm split}v$, and let $\Omega'_{{\rm split},\mu}$ denote the connection
+after this change of basis. To make the derivative $D_\mu v=(\partial_\mu+\Omega_{{\rm split},\mu})v$
+change to $S_{\rm split} D_\mu v$, the product rule requires
+
 $$
-\Omega'_\mu=S\Omega_\mu S^{-1}-(\partial_\mu S)S^{-1}.
+\Omega'_{{\rm split},\mu}=S_{\rm split}\Omega_{{\rm split},\mu} S_{\rm split}^{-1}-(\partial_\mu S_{\rm split})S_{\rm split}^{-1}.
 $$
-The term containing $\partial_\mu S$ cancels the extra derivative of the basis.
-The law for $\mathcal W_\mu$ is the same with $U$ in place of $S$. A derivative that transforms
-as its field does is **covariant**. For a matrix field $X$ that transforms by conjugation
-as $SXS^{-1}$, the covariant derivative is $D_\mu X=\partial_\mu X+[\Omega_\mu,X]$;
+
+The term containing $\partial_\mu S_{\rm split}$ cancels the extra derivative of the basis.
+The law for $\mathcal W_\mu$ is the same with $U_{\rm compact}$ in place of $S_{\rm split}$. A derivative that transforms
+as its field does is **covariant**. For a matrix field $X_{\rm split}$ that transforms by conjugation
+as $S_{\rm split}X_{\rm split}S_{\rm split}^{-1}$, the covariant derivative is $D_\mu X_{\rm split}=\partial_\mu X_{\rm split}+[\Omega_{{\rm split},\mu},X_{\rm split}]$;
 terms differentiating the inverse cancel by
-$\partial_\mu S^{-1}=-S^{-1}(\partial_\mu S)S^{-1}$. The dark-spinor derivative uses
-$(\Omega_\mu)_8\otimes1_4+1_8\otimes\mathcal W_\mu$ in place of $\Omega_\mu$.
-Define the **pair matrix** $\Phi$ as a field coupling $\psi'$ to $\psi$ through
-$\psi'^{\mathsf T}\Phi\psi$. The two block transformations require
-$\Phi\mapsto(S\otimes U)\Phi(S\otimes U)^{-1}$ for an invariant coupling.
+$\partial_\mu S_{\rm split}^{-1}=-S_{\rm split}^{-1}(\partial_\mu S_{\rm split})S_{\rm split}^{-1}$. The dark-spinor derivative uses
+$(\Omega_{{\rm split},\mu})_8\otimes1_4+1_8\otimes\mathcal W_\mu$ in place of $\Omega_{{\rm split},\mu}$.
+Define the **pair matrix** $\Phi_{\rm prescribed}$ as a field coupling $\psi_{{\rm split},2}$ to $\psi_{{\rm split},1}$ through
+$\psi_{{\rm split},2}^{\mathsf T}\Phi_{\rm prescribed}\psi_{{\rm split},1}$. The two block transformations require
+$\Phi_{\rm prescribed}\mapsto(S_{\rm split}\otimes U_{\rm compact})\Phi_{\rm prescribed}(S_{\rm split}\otimes U_{\rm compact})^{-1}$ for an invariant coupling.
 Its covariant derivative adds the commutator with
-$\Omega_\mu\otimes1_4+1_4\otimes\mathcal W_\mu$ to $\partial_\mu\Phi$.
+$\Omega_{{\rm split},\mu}\otimes1_4+1_4\otimes\mathcal W_\mu$ to $\partial_\mu\Phi_{\rm prescribed}$.
 
 The **curvature** of a connection is the matrix that multiplies a test column when one
-takes the commutator of two covariant derivatives. Write $F_{\mu\nu}$ for the
+takes the commutator of two covariant derivatives. Write $F_{\rm split}{}_{\mu\nu}$ for the
 split-connection curvature of the two indicated directions. Expansion gives
-$$F_{\mu\nu}=\partial_\mu\Omega_\nu-\partial_\nu\Omega_\mu+[\Omega_\mu,\Omega_\nu].$$
+
+$$
+F_{\rm split}{}_{\mu\nu}=\partial_\mu\Omega_{{\rm split},\nu}-\partial_\nu\Omega_{{\rm split},\mu}+[\Omega_{{\rm split},\mu},\Omega_{{\rm split},\nu}].
+$$
+
 Ordinary second derivatives cancel and the terms with one derivative of the column cancel. Thus the
-commutator is multiplication by $F_{\mu\nu}$. Its covariance follows by conjugation of the derivative
+commutator is multiplication by $F_{\rm split}{}_{\mu\nu}$. Its covariance follows by conjugation of the derivative
 operators. The compact curvature has the identical form with
-$\mathcal W_\mu$ substituted for $\Omega_\mu$; write $F^h_{\mu\nu}$ for its coefficients
+$\mathcal W_\mu$ substituted for $\Omega_{{\rm split},\mu}$; write $F_{\rm compact}^{h}{}_{\mu\nu}$ for its coefficients
 on $\Theta_h$. The **curvature Bianchi identity** is the vanishing cyclic sum
-$D_\mu F_{\nu\rho}+D_\nu F_{\rho\mu}+D_\rho F_{\mu\nu}=0$.
+$D_\mu F_{\rm split}{}_{\nu\rho}+D_\nu F_{\rm split}{}_{\rho\mu}+D_\rho F_{\rm split}{}_{\mu\nu}=0$.
 It follows from the **Jacobi identity**, the vanishing sum of three nested commutators
 with their inputs cycled. Expanding that sum for the derivative operators cancels
 each ordered product against its negative.
+
+**CONNECTION at 6444612.** In a derivative $d+sA$ with $s=1$ or $-1$, use $A'=UAU^{-1}-s(dU)U^{-1}$. The residual is $dU+s(A'U-UA)$. Substitution gives zero for this law and $2dU$ for the opposite inhomogeneous sign. The independent symbolic check uses an arbitrary invertible two-by-two matrix. The product-rule cancellation uses only associativity and the inverse.
 
 # Two completeness identities and triality
 
@@ -558,18 +615,20 @@ the **adjoints for the two spinor forms**: moving one block to the other
 side of the pairing replaces it by the other block. This adjoint is not
 octonion conjugation or ordinary transpose. Equation (7) of [7] says,
 in particular, that
+
 $$
-Y_{\mathsf a}X_{\mathsf b}+Y_{\mathsf b}X_{\mathsf a}
-=2\mathsf g_{\mathsf a\mathsf b}1_8.
+Y_{\mathsf a}X_{\mathsf b}+Y_{\mathsf b}X_{\mathsf a} =2\mathsf g_{\mathsf a\mathsf b}1_8.
 $$
+
 The reverse block identity holds on the other spinor space. An **endomorphism**
 is a linear map from a space to itself. For an endomorphism $X$ of the first
 spinor space that equals its adjoint for that space's form,
 the **fundamental identity** in Eq. (37) of [7] is
+
 $$
-\sum_{\mathsf a,\mathsf b}\mathsf g^{\mathsf a\mathsf b}
- X_{\mathsf a} X Y_{\mathsf b}=(\mathrm{tr}\,X)1_8.
+\sum_{\mathsf a,\mathsf b}\mathsf g^{\mathsf a\mathsf b} X_{\mathsf a} X Y_{\mathsf b}=(\mathrm{tr}\,X)1_8.
 $$
+
 Both sides act on the second spinor space. Under a spin transformation
 $X$ is conjugated on the first space, and the contracted expression
 is conjugated on the second.
@@ -632,36 +691,33 @@ order-three automorphism, which exchanges the three actions.
 
 Nash's earlier Eq. (45) [2, Sec. 3, p. 207] has a different domain.
 It holds for an arbitrary real four-by-four matrix $X$. With the
-six-direction matrices $\gamma^{AB}$ defined above it reads
+six-direction matrices $\gamma_{\rm split}^{AB}$ defined above it reads
+
 $$
-\begin{aligned}
- &\gamma^{56}X\gamma^{56}
-  +\gamma^{64}X^{\mathsf T}\gamma^{64}
-  +\gamma^{45}X^{\mathsf T}\gamma^{45}\\
- &=X-1_4\,\mathrm{tr}\,X
-     +\gamma^{56}\,\mathrm{tr}(\gamma^{56}X).
-\end{aligned}
+\begin{aligned} &\gamma_{\rm split}^{56}X\gamma_{\rm split}^{56} +\gamma_{\rm split}^{64}X^{\mathsf T}\gamma_{\rm split}^{64} +\gamma_{\rm split}^{45}X^{\mathsf T}\gamma_{\rm split}^{45}\\ &=X-1_4\,\mathrm{tr}\,X +\gamma_{\rm split}^{56}\,\mathrm{tr}(\gamma_{\rm split}^{56}X). \end{aligned}
 $$
+
 The three matrices are skew: the last three eight-component Clifford
 matrices are skew, and transposing a product reverses its Clifford
 factors. Each squares to $-1_4$, and
-$\gamma^{56}\gamma^{64}=\gamma^{45}$ with the other products fixed by
+$\gamma_{\rm split}^{56}\gamma_{\rm split}^{64}=\gamma_{\rm split}^{45}$ with the other products fixed by
 cyclic order and reversal. The product rules follow by moving the
 Clifford factors past one another and using their negative squares.
 Thus they act exactly as the three imaginary left quaternion units
 on a four-dimensional Euclidean space.
 
-For symmetric $X$, the trace against $\gamma^{56}$ is zero.
+For symmetric $X$, the trace against $\gamma_{\rm split}^{56}$ is zero.
 The common mechanism with the eight-dimensional identity is clearest
 on a rank-one symmetric matrix. For a real column $v$, the four
-columns $v,\gamma^{56}v,\gamma^{64}v,\gamma^{45}v$ are orthogonal with
+columns $v,\gamma_{\rm split}^{56}v,\gamma_{\rm split}^{64}v,\gamma_{\rm split}^{45}v$ are orthogonal with
 the same squared length. The sum of their outer products is
 $(v^{\mathsf T}v)1_4$. If $X=vv^{\mathsf T}$, skew transposition of the
 last three matrices gives
+
 $$
-X-\gamma^{56}X\gamma^{56}-\gamma^{64}X\gamma^{64}
--\gamma^{45}X\gamma^{45}=(\mathrm{tr}\,X)1_4.
+X-\gamma_{\rm split}^{56}X\gamma_{\rm split}^{56}-\gamma_{\rm split}^{64}X\gamma_{\rm split}^{64} -\gamma_{\rm split}^{45}X\gamma_{\rm split}^{45}=(\mathrm{tr}\,X)1_4.
 $$
+
 Linearity extends this to all symmetric matrices. This is the
 four-dimensional quaternionic completeness statement; it is the
 same rank-one argument, now with four rather than eight directions.
@@ -676,13 +732,13 @@ have no intersection: equality of a left and a right multiplication
 requires the same factor on the identity and then a factor commuting
 with every quaternion, which cannot be nonzero and imaginary.
 The left side of the basic lemma is minus three times $X$ on
-$\gamma^{56}$ and is $X$ on each of the other five skew directions.
+$\gamma_{\rm split}^{56}$ and is $X$ on each of the other five skew directions.
 Indeed the transpose terms introduce minus signs, the left units
 anticommute in distinct directions, and the right maps commute with the
 left maps. The right side has the same values because
-$\mathrm{tr}((\gamma^{56})^2)=-4$ and the other directions are trace
-orthogonal to $\gamma^{56}$. For the right maps the latter also
-follows by conjugating by a left unit that reverses $\gamma^{56}$ and
+$\mathrm{tr}((\gamma_{\rm split}^{56})^2)=-4$ and the other directions are trace
+orthogonal to $\gamma_{\rm split}^{56}$. For the right maps the latter also
+follows by conjugating by a left unit that reverses $\gamma_{\rm split}^{56}$ and
 fixes the right map. This proves the full identity without imposing
 self-adjointness on $X$.
 
@@ -700,116 +756,106 @@ changes the gauge group below or supplies a kinetic term for gravity.
 # A metric from the connection
 
 The **orbit** of a field value under a group is the set of its images under the group.
-Take a matrix field $\mathsf Z$ in the orbit of $\gamma^5$ under conjugation by
-$S_0$, an element of $\mathrm{SL}(4,\mathbb R)$ at the given event.
-Let $\mathsf Y^A$ be a vector of the six auxiliary directions. Lower its index using $g_{AB}$
-and represent it by $\mathsf Y_8=\mathsf Y_A\Gamma^A$, on which $S_8$ acts by conjugation.
+Take a matrix field $\mathsf Z$ in the orbit of $J_{\rm circle}$ under conjugation by
+$S_{{\rm split},0}$, an element of $\mathrm{SL}(4,\mathbb R)$ at the given event.
+Let $\mathsf Y^A$ be a vector of the six auxiliary directions. Lower its index using $g_{{\rm auxiliary},AB}$
+and represent it by $\mathsf Y_8=\mathsf Y_A\Gamma_{\rm split}^A$, on which $S_{{\rm split},8}$ acts by conjugation.
 The lift $\mathsf Z_8$ transforms the same way, so its covariant derivative is
-$D_\mu\mathsf Z_8=\partial_\mu\mathsf Z_8+[(\Omega_\mu)_8,\mathsf Z_8]$.
+$D_\mu\mathsf Z_8=\partial_\mu\mathsf Z_8+[(\Omega_{{\rm split},\mu})_8,\mathsf Z_8]$.
 The length parameter $\mathsf l$ is a
 positive constant. The constraints on the two fields are
+
 $$
-\begin{aligned}
- \mathsf Z&=S_0\gamma^5S_0^{-1},&
- g_{AB}\mathsf Y^A\mathsf Y^B&=-\mathsf l^2,\\
- \mathsf Z_8\mathsf Y_8+\mathsf Y_8\mathsf Z_8&=0,&
- \mathsf l&>0.
-\end{aligned}
+\begin{aligned} \mathsf Z&=S_{{\rm split},0}J_{\rm circle}S_{{\rm split},0}^{-1},& g_{{\rm auxiliary},AB}\mathsf Y^A\mathsf Y^B&=-\mathsf l^2,\\ \mathsf Z_8\mathsf Y_8+\mathsf Y_8\mathsf Z_8&=0,& \mathsf l&>0. \end{aligned}
 $$
+
 These conditions are imposed on the fields; no potential is assumed to select them dynamically.
-Conjugating by $S_0^{-1}$ gives $\mathsf Z_8=\Gamma^5\Gamma^6$. The Clifford rule now makes the
+Conjugating by $S_{{\rm split},0}^{-1}$ gives $\mathsf Z_8=\Gamma_{\rm split}^5\Gamma_{\rm split}^6$. The Clifford rule now makes the
 anticommutator constraint equivalent to the vanishing of the first four components of
-$\mathsf Y$. The two remaining components lie on a circle. Let $\theta$ be a real group parameter.
-The matrix exponential $\exp(\theta\Gamma^5\Gamma^6)$, defined by the power series of the exponential,
-is $1_8\cos\theta+\Gamma^5\Gamma^6\sin\theta$ because $(\Gamma^5\Gamma^6)^2=-1_8$.
+$\mathsf Y$. The two remaining components lie on a circle. Let $\theta_{\rm circle}$ be a real group parameter.
+The matrix exponential $\exp(\theta_{\rm circle}\Gamma_{\rm split}^5\Gamma_{\rm split}^6)$, defined by the power series of the exponential,
+is $1_8\cos\theta_{\rm circle}+\Gamma_{\rm split}^5\Gamma_{\rm split}^6\sin\theta_{\rm circle}$ because $(\Gamma_{\rm split}^5\Gamma_{\rm split}^6)^2=-1_8$.
 Conjugation by this matrix rotates that plane through twice the angle, so locally we may fix
-$\mathsf Y_8=-\mathsf l\Gamma^6$. This is *unitary gauge*, the local choice in which both fields
+$\mathsf Y_8=-\mathsf l\Gamma_{\rm split}^6$. This is *unitary gauge*, the local choice in which both fields
 have their reference values.
 
 The **stabilizer** of a field value is the subgroup that leaves it fixed; its Lie algebra
 consists of the changes that leave it fixed to first order. A **broken generator** is
 one outside that algebra; the specified values therefore select a smaller symmetry.
-The Lie algebra fixing $\gamma^5$ contains the bivectors
-$\gamma^{\alpha\beta}$ for $\alpha<\beta$, and $\gamma^{56}$.
-The bivectors with just one index in the last two directions anticommute with $\Gamma^5\Gamma^6$
+The Lie algebra fixing $J_{\rm circle}$ contains the bivectors
+$\gamma_{\rm split}^{\hat\alpha\hat\beta}$ for $\hat\alpha<\hat\beta$, and $\gamma_{\rm split}^{56}$.
+The bivectors with just one index in the last two directions anticommute with $\Gamma_{\rm split}^5\Gamma_{\rm split}^6$
 in the eight-component lift. They cannot contribute to its commutant, the matrices that commute
-with it. The stabilizer of $\Gamma^6$
+with it. The stabilizer of $\Gamma_{\rm split}^6$
 instead consists of the bivectors with neither index equal to $6$. Their intersection is the
-Lorentz algebra, spanned by $\gamma^{\alpha\beta}$. In that order the dimensions of the
+Lorentz algebra, spanned by $\gamma_{\rm split}^{\hat\alpha\hat\beta}$. In that order the dimensions of the
 Lie algebras fixing the first value, the second value, and both are
 7, 10, 6. Identifiers beginning with GT
 name exact gauge-theory checks; GT08 tests those dimensions. This identifies the connected
 local symmetry of the reference pair; it does not determine disconnected transformations or
 guarantee one choice of gauge valid on all of a curved space-time.
 
-Let $\mathsf e_{\alpha\mu}$ and $\mathsf f_{\alpha\mu}$ be the coefficients of $\Omega_\mu$ on
-$\gamma^{\alpha5}$ and $\gamma^{\alpha6}$, respectively. The coefficient of $\gamma^{56}$ is
-$\Omega^5_\mu$. The Lorentz part is
-$\tfrac12\sum_{\alpha<\beta}w_{\alpha\beta\mu}\gamma^{\alpha\beta}$, with
-$w_{\alpha\beta\mu}=-w_{\beta\alpha\mu}$. This part is called the **Lorentz spin connection**
+Let $\mathsf e_{\hat\alpha\mu}$ and $\mathsf f_{\hat\alpha\mu}$ be the coefficients of $\Omega_{{\rm split},\mu}$ on
+$\gamma_{\rm split}^{\hat\alpha5}$ and $\gamma_{\rm split}^{\hat\alpha6}$, respectively. The coefficient of $\gamma_{\rm split}^{56}$ is
+$\Omega_{{\rm circle},\mu}$. The Lorentz part is
+$\tfrac12\sum_{\hat\alpha<\hat\beta}w_{\rm Lorentz}{}_{\hat\alpha\hat\beta\mu}\gamma_{\rm split}^{\hat\alpha\hat\beta}$, with
+$w_{\rm Lorentz}{}_{\hat\alpha\hat\beta\mu}=-w_{\rm Lorentz}{}_{\hat\beta\hat\alpha\mu}$. This part is called the **Lorentz spin connection**
 because it is the connection for the unbroken action on spinors. Define the four
-frame matrices $\mathsf E_\mu$ and the induced metric $G_{\mu\nu}$ by
+frame matrices $\mathsf E_\mu$ and the induced metric $G_{{\rm induced},\mu\nu}$ by
+
 $$
-\begin{aligned}
- \mathsf E_\mu&=-\tfrac14[D_\mu\mathsf Z_8,\mathsf Y_8],\\
- G_{\mu\nu}&=-\tfrac18\mathrm{tr}(\mathsf E_\mu\mathsf E_\nu).
-\end{aligned}
+\begin{aligned} \mathsf E_\mu&=-\tfrac14[D_\mu\mathsf Z_8,\mathsf Y_8],\\ G_{{\rm induced},\mu\nu}&=-\tfrac18\mathrm{tr}(\mathsf E_\mu\mathsf E_\nu). \end{aligned}
 $$
-The trace is on eight components here. Both factors change by conjugation with $S_8$, so $G$ is
+
+The trace is on eight components here. Both factors change by conjugation with $S_{{\rm split},8}$, so $G_{\rm induced}$ is
 gauge invariant. In unitary gauge,
-$D_\mu\mathsf Z=2\mathsf f_{\alpha\mu}\gamma^{\alpha5}-2\mathsf e_{\alpha\mu}\gamma^{\alpha6}$.
-The first bivector commutes with $\Gamma^6$, whereas
-$[\Gamma^\alpha\Gamma^6,\Gamma^6]=-2\Gamma^\alpha$. As
-$\mathrm{tr}(\Gamma^\alpha\Gamma^\beta)=8g^{\alpha\beta}$, we obtain
+$D_\mu\mathsf Z=2\mathsf f_{\hat\alpha\mu}\gamma_{\rm split}^{\hat\alpha5}-2\mathsf e_{\hat\alpha\mu}\gamma_{\rm split}^{\hat\alpha6}$.
+The first bivector commutes with $\Gamma_{\rm split}^6$, whereas
+$[\Gamma_{\rm split}^{\hat\alpha}\Gamma_{\rm split}^6,\Gamma_{\rm split}^6]=-2\Gamma_{\rm split}^{\hat\alpha}$. As
+$\mathrm{tr}(\Gamma_{\rm split}^{\hat\alpha}\Gamma_{\rm split}^{\hat\beta})=8g_{\rm frame}^{\hat\alpha\hat\beta}$, we obtain
+
 $$
-\begin{aligned}
-\mathsf E_\mu&=\mathsf l\mathsf e_{\alpha\mu}\Gamma^\alpha,\\
-G_{\mu\nu}&=-\mathsf l^2g^{\alpha\beta}\mathsf e_{\alpha\mu}\mathsf e_{\beta\nu}.
-\end{aligned}
+\begin{aligned} \mathsf E_\mu&=\mathsf l\mathsf e_{\hat\alpha\mu}\Gamma_{\rm split}^{\hat\alpha},\\ G_{{\rm induced},\mu\nu}&=-\mathsf l^2g_{\rm frame}^{\hat\alpha\hat\beta}\mathsf e_{\hat\alpha\mu}\mathsf e_{\hat\beta\nu}. \end{aligned}
 $$
-In particular, when $\mathsf e$ is invertible, the signature of $G$ is the signature of $-g$
+
+In particular, when $\mathsf e$ is invertible, the signature of $G_{\rm induced}$ is the signature of $-g_{\rm frame}$
 on the four frame directions: one positive and three negative entries. Write $dx^\mu$ for the
 one-form that reads the $\mu$ coordinate component of a displacement. Thus the coframe
-$\mathsf l\mathsf e_{\alpha\mu}\,dx^\mu$ uses components of the gauge connection that do not
+$\mathsf l\mathsf e_{\hat\alpha\mu}\,dx^\mu$ uses components of the gauge connection that do not
 preserve the two fields. Neither a compact gauge vector nor the pair field alone is this coframe.
 
 ## The circle action on the two coframes
 
-Keep $\mathsf Z=\gamma^5$. Use the angle $\theta'$ to specify the direction of $\mathsf Y_8$
+Keep $\mathsf Z=J_{\rm circle}$. Use the angle $\theta_{\rm orientation}$ to specify the direction of $\mathsf Y_8$
 in the last two auxiliary directions:
+
 $$
-\mathsf Y_8=-\mathsf l(\cos\theta'\Gamma^6+\sin\theta'\Gamma^5).
+\mathsf Y_8=-\mathsf l(\cos\theta_{\rm orientation}\Gamma_{\rm split}^6+\sin\theta_{\rm orientation}\Gamma_{\rm split}^5).
 $$
+
 The same commutator now selects
-$\cos\theta'\,\mathsf e_{\alpha\mu}-\sin\theta'\,\mathsf f_{\alpha\mu}$ in the metric formula.
-A coefficient has **circle charge** $\mathcal A$ if the transformation
-$\exp(\theta\gamma^5)$ multiplies it by $\exp(2\mathcal A i\theta)$. This is an
+$\cos\theta_{\rm orientation}\,\mathsf e_{\hat\alpha\mu}-\sin\theta_{\rm orientation}\,\mathsf f_{\hat\alpha\mu}$ in the metric formula.
+A coefficient has **circle charge** $q_{\rm circle}$ if the transformation
+$\exp(\theta_{\rm circle}J_{\rm circle})$ multiplies it by $\exp(2q_{\rm circle} i\theta_{\rm circle})$. This is an
 eigenvalue condition: the group multiplies the coefficient by a scalar without
 mixing it with other coefficients. Define the three candidate coefficients by
+
 $$
-\begin{aligned}
-c_{0\mu\nu}&=\tfrac12 g^{\alpha\beta}
- (\mathsf e_{\alpha\mu}\mathsf e_{\beta\nu}
-       +\mathsf f_{\alpha\mu}\mathsf f_{\beta\nu}),\\
-c_{\pm2\,\mu\nu}&=\tfrac14g^{\alpha\beta}
- (\mathsf e_{\alpha\mu}\pm i\mathsf f_{\alpha\mu})
- (\mathsf e_{\beta\nu}\pm i\mathsf f_{\beta\nu}).
-\end{aligned}
+\begin{aligned} c_{0\mu\nu}&=\tfrac12 g_{\rm frame}^{\hat\alpha\hat\beta} (\mathsf e_{\hat\alpha\mu}\mathsf e_{\hat\beta\nu} +\mathsf f_{\hat\alpha\mu}\mathsf f_{\hat\beta\nu}),\\ c_{\pm2\,\mu\nu}&=\tfrac14g_{\rm frame}^{\hat\alpha\hat\beta} (\mathsf e_{\hat\alpha\mu}\pm i\mathsf f_{\hat\alpha\mu}) (\mathsf e_{\hat\beta\nu}\pm i\mathsf f_{\hat\beta\nu}). \end{aligned}
 $$
+
 Expanding the product of the selected coframes, or substituting the sine and cosine in terms
-of $\exp(i\theta')$, gives
+of $\exp(i\theta_{\rm orientation})$, gives
+
 $$
-\begin{aligned}
-G_{\mu\nu}=-\mathsf l^2\big(&c_{0\mu\nu}
-+\exp(2i\theta')c_{+2\,\mu\nu}\\
-&+\exp(-2i\theta')c_{-2\,\mu\nu}\big).
-\end{aligned}
+\begin{aligned} G_{{\rm induced},\mu\nu}=-\mathsf l^2\big(&c_{0\mu\nu} +\exp(2i\theta_{\rm orientation})c_{+2\,\mu\nu}\\ &+\exp(-2i\theta_{\rm orientation})c_{-2\,\mu\nu}\big). \end{aligned}
 $$
+
 Under the circle rotation the array of components
-$\mathsf e_{\alpha\mu}+i\mathsf f_{\alpha\mu}$ acquires $\exp(2i\theta)$ and $\theta'$ shifts by
-$-2\theta$. The neutral coefficient is unchanged, and the two products of complex frame
-components acquire $\exp(\pm4i\theta)$. This gives the charges $0,+2,-2$. The phase of
-$\mathsf Y$ compensates the phases of the charged coefficients, and $G$ itself is invariant.
+$\mathsf e_{\hat\alpha\mu}+i\mathsf f_{\hat\alpha\mu}$ acquires $\exp(2i\theta_{\rm circle})$ and $\theta_{\rm orientation}$ shifts by
+$-2\theta_{\rm circle}$. The neutral coefficient is unchanged, and the two products of complex frame
+components acquire $\exp(\pm4i\theta_{\rm circle})$. This gives the charges $0,+2,-2$. The phase of
+$\mathsf Y$ compensates the phases of the charged coefficients, and $G_{\rm induced}$ itself is invariant.
 Their sum holds for arbitrary local coframes, including time-dependent ones. It does not construct
 independently propagating charged metrics, or assign nontrivial $\mathrm{SU}(2)$ gauge quantum
 numbers to the graviton.
@@ -826,73 +872,71 @@ under variations of the field that vanish at the boundary. Lord's connection con
 [4] motivate the choice below. The present model uses two prescribed breaking fields and the
 two sets of coframe coefficients already defined.
 
-Write $(F_{\mu\nu})_8$ for the block lift of the curvature. The three
+Write $(F_{\rm split}{}_{\mu\nu})_8$ for the block lift of the curvature. The three
 gravitational densities $\mathbb I_1,\mathbb I_2,\mathbb I_3$
 are formed by summing traces with the signs
 $\mathrm{sgn}(\mu,\nu,\rho,\kappa)$. The respective products inside the trace are
-$(F_{\mu\nu})_8(F_{\rho\kappa})_8$, $(F_{\mu\nu})_8\mathsf E_\rho\mathsf E_\kappa$, and
+$(F_{\rm split}{}_{\mu\nu})_8(F_{\rm split}{}_{\rho\kappa})_8$, $(F_{\rm split}{}_{\mu\nu})_8\mathsf E_\rho\mathsf E_\kappa$, and
 $\mathsf E_\mu\mathsf E_\nu\mathsf E_\rho\mathsf E_\kappa$. Each is preceded by
-$\Gamma^7\mathsf Z_8$. Their real coefficients in the density are
+$\Gamma_{\rm split}^7\mathsf Z_8$. Their real coefficients in the density are
 $\mathbf k_1,\mathbf k_2,\mathbf k_3$, respectively. The inserted
-$\Gamma^7$ commutes with the lifted gauge transformation; all other factors conjugate together.
+$\Gamma_{\rm split}^7$ commutes with the lifted gauge transformation; all other factors conjugate together.
 Thus each signed trace is gauge invariant. It is also a coordinate density, obtained by fully
 antisymmetrizing a product of four covariant coordinate indices.
 
-Let $X_{\alpha\beta\mu\nu}$ and $Y_{\alpha'\beta'\rho\kappa}$ be two arrays,
+Let $X_{\hat\alpha\hat\beta\mu\nu}$ and $Y_{\hat\alpha'\hat\beta'\rho\kappa}$ be two arrays,
 each changing sign when either pair of its indices is exchanged.
 Define $\mathbb P(X,Y)$ as the sum of their product with
-$\mathrm{sgn}(\mu,\nu,\rho,\kappa)\mathrm{sgn}(\alpha,\beta,\alpha',\beta')$.
+$\mathrm{sgn}(\mu,\nu,\rho,\kappa)\mathrm{sgn}(\hat\alpha,\hat\beta,\hat\alpha',\hat\beta')$.
 Let
-$(\mathsf e\mathsf e)_{\alpha\beta\mu\nu}
-=\mathsf e_{\alpha\mu}\mathsf e_{\beta\nu}-\mathsf e_{\alpha\nu}\mathsf e_{\beta\mu}$.
-The curvature $F[w]_{\alpha\beta\mu\nu}$ is that of $w$ with its first frame index lowered
-by $g$: explicitly, its derivative part is
-$\partial_\mu w_{\alpha\beta\nu}-\partial_\nu w_{\alpha\beta\mu}$ and its quadratic part is
-$g^{\alpha'\alpha'}(w_{\alpha\alpha'\mu}w_{\alpha'\beta\nu}
--w_{\alpha\alpha'\nu}w_{\alpha'\beta\mu})$, summed over $\alpha'$.
-A trace on the two lifted blocks gives
+$(\mathsf e\mathsf e)_{\hat\alpha\hat\beta\mu\nu} =\mathsf e_{\hat\alpha\mu}\mathsf e_{\hat\beta\nu}-\mathsf e_{\hat\alpha\nu}\mathsf e_{\hat\beta\mu}$
+.
+The curvature $F[w_{\rm Lorentz}]_{\hat\alpha\hat\beta\mu\nu}$ is that of $w_{\rm Lorentz}$ with its first frame index lowered
+by $g_{\rm frame}$: explicitly, its derivative part is
+$\partial_\mu w_{\rm Lorentz}{}_{\hat\alpha\hat\beta\nu}-\partial_\nu w_{\rm Lorentz}{}_{\hat\alpha\hat\beta\mu}$ and its quadratic part is
+$g_{\rm frame}^{\hat\alpha'\hat\alpha'}(w_{\rm Lorentz}{}_{\hat\alpha\hat\alpha'\mu}w_{\rm Lorentz}{}_{\hat\alpha'\hat\beta\nu} -w_{\rm Lorentz}{}_{\hat\alpha\hat\alpha'\nu}w_{\rm Lorentz}{}_{\hat\alpha'\hat\beta\mu})$
+, summed over $\hat\alpha'$.
+Let $X_{\rm split},Y_{\rm split}$ be two elements of the split Lie algebra. The lifts $X_{{\rm split},8},Y_{{\rm split},8}$ act by each matrix and its negative transpose on the two blocks. The six-vector lift $\mathsf Y_8$ has a different domain of definition. A trace on the two lifted blocks gives
+
 $$
-\mathrm{tr}(\Gamma^7\mathsf Z_8X_8Y_8)
-=\mathrm{tr}\big(\mathsf Z(XY+YX)\big).
+\mathrm{tr}(\Gamma_{\rm split}^7\mathsf Z_8X_{{\rm split},8}Y_{{\rm split},8}) =\mathrm{tr}\big(\mathsf Z(X_{\rm split}Y_{\rm split}+Y_{\rm split}X_{\rm split})\big).
 $$
+
 On Lorentz bivectors in unitary gauge, half this trace is the internal permutation sign
 times four; it vanishes on the other bivector pairs. The Lorentz part of the full
-curvature is built from $F[w]$, $4\,\mathsf e\mathsf e$, and $4\,\mathsf f\mathsf f$,
+curvature is built from $F[w_{\rm Lorentz}]$, $4\,\mathsf e\mathsf e$, and $4\,\mathsf f\mathsf f$,
 with $(\mathsf f\mathsf f)$ defined by the same antisymmetrization. Inserting that split
 in the traces isolates the coefficient $4\mathbf k_1+\mathbf k_2\mathsf l^2$ of
-$\mathbb P(F[w],\mathsf e\mathsf e)$.
+$\mathbb P(F[w_{\rm Lorentz}],\mathsf e\mathsf e)$.
 
-For the pair field let $\Phi_0$ be a fixed nonzero real amplitude and let $\mathbf q$
+For the pair field let $\Phi_{{\rm prescribed},0}$ be a fixed nonzero real amplitude and let $\mathbf q$
 be its orientation, a unit real quaternion. The assumed matrix is
-$\Phi=\Phi_0\mathsf Z\otimes\mathsf O^{\rm R}_{\mathbf q}$. This is a prescribed form to
+$\Phi_{\rm prescribed}=\Phi_{{\rm prescribed},0}\mathsf Z\otimes\mathsf O^{\rm R}_{\mathbf q}$. This is a prescribed form to
 be tested, not a result of a calculation of the paired state. For real matrices $X,Y$
 and a second pair $X',Y'$, define a form on their tensor products by
+
 $$
-\begin{aligned}
-\langle X\otimes Y,X'\otimes Y'\rangle
-&=\mathrm{tr}(XX')\mathrm{tr}(Y^{\mathsf T}Y'),
-\end{aligned}
+\begin{aligned} \langle X\otimes Y,X'\otimes Y'\rangle &=\mathrm{tr}(XX')\mathrm{tr}(Y^{\mathsf T}Y'), \end{aligned}
 $$
-extended by linearity in both arguments. Let $G^{\mu\nu}$ be the inverse
-metric and let $|\det G|^{1/2}$ be its volume density. With real coefficients
-$\mathbf k_\Phi$ and $\mathbf k_\psi$, respectively, the derivative term for the
+
+extended by linearity in both arguments. Let $G_{\rm induced}^{\mu\nu}$ be the inverse
+metric and let $|\det G_{\rm induced}|^{1/2}$ be its volume density. With real coefficients
+$\mathbf k_{\rm prescribed}$ and $\mathbf k_{\rm split}$, respectively, the derivative term for the
 pair field and its coupling to the spinor are
+
 $$
-\begin{aligned}
-&\tfrac12\mathbf k_\Phi|\det G|^{1/2}G^{\mu\nu}
-                      \langle D_\mu\Phi,D_\nu\Phi\rangle,\\
-&\mathbf k_\psi|\det G|^{1/2}\psi'^{\mathsf T}\Phi\psi.
-\end{aligned}
+\begin{aligned} &\tfrac12\mathbf k_{\rm prescribed}|\det G_{\rm induced}|^{1/2}G_{\rm induced}^{\mu\nu} \langle D_\mu\Phi_{\rm prescribed},D_\nu\Phi_{\rm prescribed}\rangle,\\ &\mathbf k_{\rm split}|\det G_{\rm induced}|^{1/2}\psi_{{\rm split},2}^{\mathsf T}\Phi_{\rm prescribed}\psi_{{\rm split},1}. \end{aligned}
 $$
-The coupling is gauge invariant because $U$ is orthogonal and the two spinor blocks
+
+The coupling is gauge invariant because $U_{\rm compact}$ is orthogonal and the two spinor blocks
 transform in dual representations. Define the matrix density $\mathbf M^\kappa$ of
 the spinor derivative term by
+
 $$
-\mathbf M^\kappa=
-\mathrm{sgn}(\mu,\nu,\rho,\kappa)\,
-\mathcal C\mathsf E_\mu\mathsf E_\nu\mathsf E_\rho\Gamma^7 .
+\mathbf M^\kappa= \mathrm{sgn}(\mu,\nu,\rho,\kappa)\, C_{\rm split}\mathsf E_\mu\mathsf E_\nu\mathsf E_\rho\Gamma_{\rm split}^7 .
 $$
-The term is $\Upsilon_{\rm R2}^{\mathsf T}(\mathbf M^\kappa\otimes1_4)D_\kappa\Upsilon_{\rm R2}$.
+
+The term is $\Upsilon_{\rm split}^{\mathsf T}(\mathbf M^\kappa\otimes1_4)D_\kappa\Upsilon_{\rm split}$.
 In particular the frame contributes to the spinor equation even at a constant frame: the gauge
 derivative contains the frame coefficient of the broken connection. The resulting exact flat-frame
 plane-wave check, with the direct pair coupling switched off, gives a mass
@@ -901,22 +945,19 @@ units at the reference frame. This is an induced mass of the classical spinor mo
 the energy needed to excite a fermion above a paired state.
 
 For the two remaining derivative terms define the circle curvature projection by
-$F^{\mathfrak z}_{\mu\nu}=-\tfrac14\mathrm{tr}(\mathsf ZF_{\mu\nu})$.
-Write $\mathbf H^{\mu\nu}=|\det G|^{1/4}G^{\mu\nu}$, so two factors of
+$F_{\rm circle}{}_{\mu\nu}=-\tfrac14\mathrm{tr}(\mathsf ZF_{\rm split}{}_{\mu\nu})$.
+Write $\mathbf H^{\mu\nu}=|\det G_{\rm induced}|^{1/4}G_{\rm induced}^{\mu\nu}$, so two factors of
 $\mathbf H$ supply the volume along with two inverse metrics. If
 $\mathbf k_{\mathcal W}$ and $\mathbf k_{\mathfrak z}$ are real coefficients, the two
 curvature-squared terms are
+
 $$
-\begin{aligned}
-&-\tfrac14\mathbf k_{\mathcal W}\mathbf H^{\mu\rho}\mathbf H^{\nu\kappa}
-             F^h_{\mu\nu}F^h_{\rho\kappa},\\
-&-\tfrac14\mathbf k_{\mathfrak z}\mathbf H^{\mu\rho}\mathbf H^{\nu\kappa}
-             F^{\mathfrak z}_{\mu\nu}F^{\mathfrak z}_{\rho\kappa}.
-\end{aligned}
+\begin{aligned} &-\tfrac14\mathbf k_{\mathcal W}\mathbf H^{\mu\rho}\mathbf H^{\nu\kappa} F_{\rm compact}^{h}{}_{\mu\nu}F_{\rm compact}^{h}{}_{\rho\kappa},\\ &-\tfrac14\mathbf k_{\mathfrak z}\mathbf H^{\mu\rho}\mathbf H^{\nu\kappa} F_{\rm circle}{}_{\mu\nu}F_{\rm circle}{}_{\rho\kappa}. \end{aligned}
 $$
+
 The compact term is of **Yang--Mills form**: it contracts two curvatures with an invariant
 form on the generators. We do not assign such a term to the full split spin algebra. For example
-$-\mathrm{tr}((\gamma^{AB})^2)=4g_{AA}g_{BB}$ without summation. Its numbers of positive and
+$-\mathrm{tr}((\gamma_{\rm split}^{AB})^2)=4g_{{\rm auxiliary},AA}g_{{\rm auxiliary},BB}$ without summation. Its numbers of positive and
 negative directions are (6, 9).
 Changing its overall sign cannot make it a positive kinetic form. Omitting that term is not a
 proof that every mode of the remaining theory has positive energy.
@@ -930,94 +971,91 @@ fields that were set to zero: their terms are either absent or at least quadrati
 in those fields. For example, the projected circle curvature vanishes there, and
 the second coframe appears in pairs in the surviving curvature-trace terms.
 The pair density at constant $\mathbf q$ depends on its orientation only through
-its norm, so its variation vanishes along the unit sphere. Let $\Lambda$ denote the total coefficient of the oriented volume $\det\mathsf e$ in the remaining
+its norm, so its variation vanishes along the unit sphere. Let $\Lambda_{\rm volume}$ denote the total coefficient of the oriented volume $\det\mathsf e$ in the remaining
 density, and put $\mathbf k_R=4\mathbf k_1+\mathbf k_2\mathsf l^2$ for the coefficient
 of curvature paired with the coframe product.
 With the Lorentz connection treated as a variable independent of the coframe, the density is
+
 $$
-\begin{aligned}
-&\tfrac12\mathbf k_1\mathbb P(F[w],F[w])\\
-&+\mathbf k_R\mathbb P(F[w],\mathsf e\mathsf e)
-+ \Lambda\det\mathsf e .
-\end{aligned}
+\begin{aligned} &\tfrac12\mathbf k_1\mathbb P(F[w_{\rm Lorentz}],F[w_{\rm Lorentz}])\\ &+\mathbf k_R\mathbb P(F[w_{\rm Lorentz}],\mathsf e\mathsf e) + \Lambda_{\rm volume}\det\mathsf e . \end{aligned}
 $$
+
 In the reference vacuum the oriented frame determinant is negative.
 In $\mathbb P(\mathsf e\mathsf e,\mathsf e\mathsf e)$, each antisymmetric pair gives
 two equal contributions after relabeling indices, and each ordering of the four frame
-indices gives the determinant. Thus $\mathbb P(\mathsf e\mathsf e,\mathsf e\mathsf e)=
-(2\cdot2\cdot4!)\det\mathsf e$. For a constant unit quaternion, the pair field has
-$\langle D_\mu\Phi,D_\nu\Phi\rangle=64\Phi_0^2 g^{\alpha\beta}\mathsf e_{\alpha\mu}\mathsf e_{\beta\nu}$
+indices gives the determinant. Thus $\mathbb P(\mathsf e\mathsf e,\mathsf e\mathsf e)= (2\cdot2\cdot4!)\det\mathsf e$
+. For a constant unit quaternion, the pair field has
+$\langle D_\mu\Phi_{\rm prescribed},D_\nu\Phi_{\rm prescribed}\rangle=64\Phi_{{\rm prescribed},0}^2 g_{\rm frame}^{\hat\alpha\hat\beta}\mathsf e_{\hat\alpha\mu}\mathsf e_{\hat\beta\nu}$
 on this branch. Contracting with the inverse metric and using
-$|\det G|^{1/2}=-\mathsf l^4\det\mathsf e$ gives the contribution to $\Lambda$:
+$|\det G_{\rm induced}|^{1/2}=-\mathsf l^4\det\mathsf e$ gives the contribution to $\Lambda_{\rm volume}$:
+
 $$
-\begin{aligned}
-\Lambda={}&96(8\mathbf k_1+4\mathbf k_2\mathsf l^2+2\mathbf k_3\mathsf l^4)\\
-&+128\mathbf k_\Phi\Phi_0^2\mathsf l^2 .
-\end{aligned}
+\begin{aligned} \Lambda_{\rm volume}={}&96(8\mathbf k_1+4\mathbf k_2\mathsf l^2+2\mathbf k_3\mathsf l^4)\\ &+128\mathbf k_{\rm prescribed}\Phi_{{\rm prescribed},0}^2\mathsf l^2 . \end{aligned}
 $$
+
 The constants in this equation are exact contraction factors, not measurements.
 For a square matrix, the matrix of cofactors is the matrix of first derivatives
 of its determinant; its transpose is the **adjugate**. The formula is checked
 by the trace, adjugate and vacuum checks GT13, GT14 and GT22, respectively. Let
 $\mathsf z>0$ be the common background frame amplitude. The constant coframe
 $\mathsf e_{4\,0}=\mathsf e_{1\,1}=\mathsf e_{2\,2}=\mathsf e_{3\,3}=\mathsf z$
-with all other entries zero solves the field equations exactly when $\Lambda=0$.
+with all other entries zero solves the field equations exactly when $\Lambda_{\rm volume}=0$.
 The adjugate is nonzero for an invertible frame. Thus the variation
 of the volume term cannot be ignored when expanding about a flat background.
 
 Varying the curvature in the first term yields a covariant derivative on the variation of
-$w$. Its integral is a boundary variation by the curvature Bianchi identity. In the middle term
+$w_{\rm Lorentz}$. Its integral is a boundary variation by the curvature Bianchi identity. In the middle term
 the same integration by parts puts the derivative on the coframe product instead. The **covariant derivative on the
 frame index** of $\mathsf e$ is
-$D_\mu^{(w)}\mathsf e_{\alpha\nu}=\partial_\mu\mathsf e_{\alpha\nu}
-+w_{\alpha\beta\mu}g^{\beta\beta}\mathsf e_{\beta\nu}$, summed over $\beta$.
-**Torsion** is the difference $D_\mu^{(w)}\mathsf e_{\alpha\nu}
--D_\nu^{(w)}\mathsf e_{\alpha\mu}$ (up to the constant coframe scale $\mathsf l$).
+$D_\mu^{(w_{\rm Lorentz})}\mathsf e_{\hat\alpha\nu}=\partial_\mu\mathsf e_{\hat\alpha\nu} +w_{\rm Lorentz}{}_{\hat\alpha\hat\beta\mu}g_{\rm frame}^{\hat\beta\hat\beta}\mathsf e_{\hat\beta\nu}$
+, summed over $\hat\beta$.
+**Torsion** is the difference $D_\mu^{(w_{\rm Lorentz})}\mathsf e_{\hat\alpha\nu} -D_\nu^{(w_{\rm Lorentz})}\mathsf e_{\hat\alpha\mu}$
+ (up to the constant coframe scale $\mathsf l$).
 For $\mathbf k_R\ne0$ and an invertible coframe the Lorentz-connection equation sets this
-difference to zero in the gravity branch. Write $\mathsf e^\mu{}_\alpha$ for the inverse frame.
+difference to zero in the gravity branch. Write $\mathsf e^\mu{}_{\hat\alpha}$ for the inverse frame.
 Antisymmetrizing the coframe
 product in its coordinate indices gives the curvature identity
+
 $$
-\mathbb P(F[w],\mathsf e\mathsf e)=
-8\det\mathsf e\,
-F[w]_{\alpha\beta\mu\nu}\mathsf e^\mu{}_\alpha\mathsf e^\nu{}_\beta .
+\mathbb P(F[w_{\rm Lorentz}],\mathsf e\mathsf e)= 8\det\mathsf e\, F[w_{\rm Lorentz}]_{\hat\alpha\hat\beta\mu\nu}\mathsf e^\mu{}_{\hat\alpha}\mathsf e^\nu{}_{\hat\beta} .
 $$
+
 With zero torsion the Lorentz connection transports the coframe in the same way as the
 metric-preserving coordinate connection. Define its coefficients, the **Christoffel symbols**,
 by
+
 $$
-\varGamma^\rho_{\mu\nu}=\tfrac12G^{\rho\lambda}
-(\partial_\mu G_{\lambda\nu}+\partial_\nu G_{\lambda\mu}-\partial_\lambda G_{\mu\nu}).
+{\Gamma_{\rm coordinate}}^\rho_{\mu\nu}=\tfrac12G_{\rm induced}^{\rho\lambda} (\partial_\mu G_{{\rm induced},\lambda\nu}+\partial_\nu G_{{\rm induced},\lambda\mu}-\partial_\lambda G_{{\rm induced},\mu\nu}).
 $$
+
 Their curvature, called the **Riemann tensor**, is
+
 $$
-\begin{aligned}
-R^\rho{}_{\kappa\mu\nu}={}&\partial_\mu\varGamma^\rho_{\nu\kappa}
--\partial_\nu\varGamma^\rho_{\mu\kappa}\\
-&+\varGamma^\rho_{\mu\lambda}\varGamma^\lambda_{\nu\kappa}
--\varGamma^\rho_{\nu\lambda}\varGamma^\lambda_{\mu\kappa}.
-\end{aligned}
+\begin{aligned} R^\rho{}_{\kappa\mu\nu}={}&\partial_\mu{\Gamma_{\rm coordinate}}^\rho_{\nu\kappa} -\partial_\nu{\Gamma_{\rm coordinate}}^\rho_{\mu\kappa}\\ &+{\Gamma_{\rm coordinate}}^\rho_{\mu\lambda}{\Gamma_{\rm coordinate}}^\lambda_{\nu\kappa} -{\Gamma_{\rm coordinate}}^\rho_{\nu\lambda}{\Gamma_{\rm coordinate}}^\lambda_{\mu\kappa}. \end{aligned}
 $$
-Define its fully lowered version by $R_{\rho\kappa\mu\nu}=G_{\rho\lambda}R^\lambda{}_{\kappa\mu\nu}$.
+
+Define its fully lowered version by $R_{\rho\kappa\mu\nu}=G_{{\rm induced},\rho\lambda}R^\lambda{}_{\kappa\mu\nu}$.
 The **algebraic Bianchi identity** is the vanishing sum over cyclic permutations of the
 last three labels of this tensor. Substituting the Christoffel symbols verifies it by
 their symmetry in the lower labels. It is distinct from the differential curvature
 identity for the gauge connection.
 The **Ricci tensor** is $R_{\mu\nu}=R^\rho{}_{\mu\rho\nu}$ and the **Ricci scalar** is
-$R=G^{\mu\nu}R_{\mu\nu}$. Transporting the curvature commutator into the coframe and
+$R=G_{\rm induced}^{\mu\nu}R_{\mu\nu}$. Transporting the curvature commutator into the coframe and
 contracting the inverse frames gives
-$F[w]_{\alpha\beta\mu\nu}\mathsf e^\mu{}_\alpha\mathsf e^\nu{}_\beta=-\mathsf l^2 R$.
+$F[w_{\rm Lorentz}]_{\hat\alpha\hat\beta\mu\nu}\mathsf e^\mu{}_{\hat\alpha}\mathsf e^\nu{}_{\hat\beta}=-\mathsf l^2 R$.
 Inserting the negative oriented determinant gives the metric density
-$|\det G|^{1/2}(8\mathbf k_R R/\mathsf l^2-\Lambda/\mathsf l^4)$.
-Define the **Einstein tensor** as $R_{\mu\nu}-G_{\mu\nu}R/2$ and the vacuum curvature
-coefficient as $\mathfrak o=-\Lambda/(16\mathbf k_R\mathsf l^2)$.
+$|\det G_{\rm induced}|^{1/2}(8\mathbf k_R R/\mathsf l^2-\Lambda_{\rm volume}/\mathsf l^4)$.
+Define the **Einstein tensor** as $R_{\mu\nu}-G_{{\rm induced},\mu\nu}R/2$ and the vacuum curvature
+coefficient as $\mathfrak o=-\Lambda_{\rm volume}/(16\mathbf k_R\mathsf l^2)$.
 Varying the inverse metric gives the vacuum Einstein equation with this constant [5]:
-$$R_{\mu\nu}-\tfrac12G_{\mu\nu}R=\mathfrak o\,G_{\mu\nu},\qquad
-\mathfrak o=-\frac{\Lambda}{16\mathbf k_R\mathsf l^2}.$$
+
+$$
+R_{\mu\nu}-\tfrac12G_{{\rm induced},\mu\nu}R=\mathfrak o\,G_{{\rm induced},\mu\nu},\qquad \mathfrak o=-\frac{\Lambda_{\rm volume}}{16\mathbf k_R\mathsf l^2}.
+$$
 
 Let the **scale factor** $\mathfrak b(x^0)$ be a positive function that converts coordinate
 separations into spatial lengths on a flat spatial slice. The expanding metric is then
-$G=\mathrm{diag}(1,-\mathfrak b^2,-\mathfrak b^2,-\mathfrak b^2)$.
+$G_{\rm induced}=\mathrm{diag}(1,-\mathfrak b^2,-\mathfrak b^2,-\mathfrak b^2)$.
 The time component of its Einstein tensor
 is $3(\partial_0\mathfrak b/\mathfrak b)^2$; in vacuum with $\mathfrak o>0$ the scale factor
 is exponential. For a static spherical metric let $\mathfrak r$ be the **areal radius**:
@@ -1034,12 +1072,12 @@ connections. These are vacuum examples, not fitted cosmological histories.
 
 The spinor also has a **test-field equation** on this branch: it propagates on the curved
 metric without its own effect on that metric being retained. Define the curved Clifford matrices by
-$\mathsf D^\mu=\mathsf l^{-1}\sum_\alpha\mathsf e^\mu{}_\alpha
-g_{\alpha\alpha}\Gamma^\alpha\Gamma^5\Gamma^6$. Its anticommutator is $2G^{\mu\nu}1_8$.
-On spinors $D_\mu^{(w)}$ uses the eight-by-eight lift of the Lorentz spin connection.
+$\mathsf D^\mu=\mathsf l^{-1}\sum_{\hat\alpha}\mathsf e^\mu{}_{\hat\alpha} g_{{\rm frame},\hat\alpha\hat\alpha}\Gamma_{\rm split}^{\hat\alpha}\Gamma_{\rm split}^5\Gamma_{\rm split}^6$
+. Its anticommutator is $2G_{\rm induced}^{\mu\nu}1_8$.
+On spinors $D_\mu^{(w_{\rm Lorentz})}$ uses the eight-by-eight lift of the Lorentz spin connection.
 On the coordinate index of a derivative it also uses the Christoffel connection.
 With the compact connection and direct pair coupling zero, the operator
-is $\mathsf D^\mu D_\mu^{(w)}+4\Gamma^6/\mathsf l$. The mass matrix $\Gamma^6$ commutes
+is $\mathsf D^\mu D_\mu^{(w_{\rm Lorentz})}+4\Gamma_{\rm split}^6/\mathsf l$. The mass matrix $\Gamma_{\rm split}^6$ commutes
 with its kinetic term and squares to $-1_8$. Multiplying by the operator with the mass term
 subtracted gives a covariant Laplacian, the contraction of two covariant derivatives
 with the inverse metric, plus a mass squared and the curvature term $-R/4$.
@@ -1063,17 +1101,17 @@ for the fermion and the geometry or determine the energy of an excitation of the
 
 # Gravitational waves and the absence of a mass term
 
-Consider the flat solution with $\Lambda=0$. Take the background frame to have
+Consider the flat solution with $\Lambda_{\rm volume}=0$. Take the background frame to have
 $\mathsf l\mathsf z=1$ so the background metric is $\eta$. A **perturbation** is the
 coefficient of a small real parameter $\mathsf t$ in an expansion around this solution.
-Write $\mathsf y_{\alpha\mu}$ and $w^{(1)}_{\alpha\beta\mu}$ for the perturbations of
+Write $\mathsf y_{\hat\alpha\mu}$ and $w_{\rm Lorentz}^{(1)}{}_{\hat\alpha\hat\beta\mu}$ for the perturbations of
 the coframe and Lorentz connection, respectively. Their terms of order $\mathsf t^2$
 give the quadratic action whose variation determines the linear wave equations.
-The mixed term has a derivative of $w^{(1)}$ times $\mathsf y$; integrating by parts
+The mixed term has a derivative of $w_{\rm Lorentz}^{(1)}{}$ times $\mathsf y$; integrating by parts
 puts the derivative on $\mathsf y$. The rest of the connection-dependent part is
-quadratic in $w^{(1)}$ with no derivatives. The equation for its independent components
+quadratic in $w_{\rm Lorentz}^{(1)}{}$ with no derivatives. The equation for its independent components
 is a nonsingular linear system, so its unique solution can be substituted into the action.
-Let $\mathsf h_{\mu\nu}$ be the first-order metric perturbation, so $G_{\mu\nu}$ is
+Let $\mathsf h_{\mu\nu}$ be the first-order metric perturbation, so $G_{{\rm induced},\mu\nu}$ is
 $\eta_{\mu\nu}+\mathsf t\mathsf h_{\mu\nu}$ through first order. It follows by replacing
 one background coframe in the metric formula by $\mathsf y$ and summing the two replacements.
 For a wave traveling in the third direction, a **transverse** metric perturbation has zero
@@ -1090,12 +1128,11 @@ For our normalization, $\mathsf y_{1\,1}=-\mathsf y_{2\,2}=\mathsf H_+/2$
 and $\mathsf y_{1\,2}=\mathsf y_{2\,1}=\mathsf H_\times/2$, and the other
 coframe perturbations vanish. The quadratic term before multiplication by
 $\mathbf k_R$ is
+
 $$
-\begin{aligned}
--4\big(&(\partial_0\mathsf H_+)^2-(\partial_3\mathsf H_+)^2\\
-       &+(\partial_0\mathsf H_\times)^2-(\partial_3\mathsf H_\times)^2\big).
-\end{aligned}
+\begin{aligned} -4\big(&(\partial_0\mathsf H_+)^2-(\partial_3\mathsf H_+)^2\\ &+(\partial_0\mathsf H_\times)^2-(\partial_3\mathsf H_\times)^2\big). \end{aligned}
 $$
+
 The energy is obtained by multiplying each time derivative by the derivative
 of the Lagrangian with respect to it and subtracting the Lagrangian. It has the same
 factor $-4$ before multiplying by $\mathbf k_R$, now multiplying the sum of
@@ -1106,14 +1143,14 @@ $\mathsf H_\times$ in the constant background coframe. This is the flat form of 
 equation. There is no term proportional to an amplitude without a derivative.
 
 **Helicity** is the angular-momentum projection along the direction of propagation. Our sign
-convention is that helicity $+2$ transforms with phase $\exp(-2i\theta)$ under a rotation
-by $\theta$ about that direction. In the first two spatial directions a rotation acts on the two
+convention is that helicity $+2$ transforms with phase $\exp(-2i\theta_{\rm spatial})$ under a rotation
+by $\theta_{\rm spatial}$ about that direction. In the first two spatial directions a rotation acts on the two
 polarization matrices by multiplying by the rotation on the left and its transpose on the right.
-The first pattern plus $i$ times the second acquires $\exp(-2i\theta)$ because the two vector
-indices each contribute the phase $\exp(-i\theta)$ of the circular vector. The conjugate
-pattern acquires $\exp(2i\theta)$. Thus the two helicities are $+2$ and $-2$.
+The first pattern plus $i$ times the second acquires $\exp(-2i\theta_{\rm spatial})$ because the two vector
+indices each contribute the phase $\exp(-i\theta_{\rm spatial})$ of the circular vector. The conjugate
+pattern acquires $\exp(2i\theta_{\rm spatial})$. Thus the two helicities are $+2$ and $-2$.
 A transverse gauge vector carries only one such vector index, so its phases are
-$\exp(\mp i\theta)$; it cannot represent either tensor mode.
+$\exp(\mp i\theta_{\rm spatial})$; it cannot represent either tensor mode.
 
 Write $R^{(1)}_{\rho\kappa\mu\nu}$ for the first-order Riemann tensor.
 Retain the derivative terms of the curvature formula after inserting the perturbed
@@ -1122,25 +1159,25 @@ pair mean that both indices are raised with $\eta^{\mu\nu}$. Define the
 **Hodge dual on the first pair**, denoted by $\star$,
 by raising the first pair with the background metric $\eta$ and contracting with the
 oriented sign:
+
 $$
-(\star R^{(1)})_{\mu\nu\rho\kappa}
-=\tfrac12\,\mathrm{sgn}(\mu,\nu,\lambda,\lambda')\,
-R^{(1)\lambda\lambda'}{}_{\rho\kappa}.
+(\star R^{(1)})_{\mu\nu\rho\kappa} =\tfrac12\,\mathrm{sgn}(\mu,\nu,\lambda,\lambda')\, R^{(1)\lambda\lambda'}{}_{\rho\kappa}.
 $$
+
 On the circular waves $\mathsf H_\times=\pm i\mathsf H_+$, the dual equals the curvature
 times a single complex number. These numbers, the **duality eigenvalues**, are
 $i, -i$ in that order. The
 curvature of the first-order Lorentz connection has the same eigenvalues
-$i, -i$ under multiplication by $\gamma^5$.
+$i, -i$ under multiplication by $J_{\rm circle}$.
 GT28 tests both its equality to the metric curvature in the moving frame and the two
-duality conditions. We call the sign of the imaginary eigenvalue the **chirality** of
+duality conditions. We call the sign of the imaginary eigenvalue the **duality sign** of
 the curvature. It is not a charge under the quaternionic gauge factor.
 
 Let $\zeta^\mu$ be a small coordinate displacement and
 $\zeta_\nu=\eta_{\nu\mu}\zeta^\mu$ its lowered components. To first order, changing the
 coordinates by this infinitesimal amount gives the metric gauge transformation
-$\mathsf h_{\mu\nu}\mapsto\mathsf h_{\mu\nu}
-+\partial_\mu\zeta_\nu+\partial_\nu\zeta_\mu$.
+$\mathsf h_{\mu\nu}\mapsto\mathsf h_{\mu\nu} +\partial_\mu\zeta_\nu+\partial_\nu\zeta_\mu$
+.
 Define the trace $\mathsf h=\eta^{\mu\nu}\mathsf h_{\mu\nu}$, and use $\eta^{\mu\nu}$
 to raise the two indices of $\mathsf h_{\mu\nu}$. A local Lorentz-invariant mass term would be a combination of the two scalars
 $\mathsf h_{\mu\nu}\mathsf h^{\mu\nu}$ and $\mathsf h^2$, with no derivative.
@@ -1157,21 +1194,19 @@ about a quantum effective action.
 # The classical pair field and the surviving symmetry
 
 In unitary gauge the proposed pair matrix is
-$\Phi=\Phi_0\gamma^5\otimes\mathsf O^{\rm R}_{\mathbf q}$. A compact gauge transformation
-acts only on its quaternion index. At each event $U=\mathsf O^{\rm L}_{\mathbf a}$, so
-the identity of maps above gives $U\mathsf O^{\rm R}_{\mathbf q}U^{-1}=\mathsf O^{\rm R}_{\mathbf q}$.
+$\Phi_{\rm prescribed}=\Phi_{{\rm prescribed},0}J_{\rm circle}\otimes\mathsf O^{\rm R}_{\mathbf q}$. A compact gauge transformation
+acts only on its quaternion index. At each event $U_{\rm compact}=\mathsf O^{\rm L}_{\mathbf a}$, so
+the identity of maps above gives $U_{\rm compact}\mathsf O^{\rm R}_{\mathbf q}U_{\rm compact}^{-1}=\mathsf O^{\rm R}_{\mathbf q}$.
 Explicitly,
+
 $$
-\begin{aligned}
-(1_4\otimes U)\Phi(1_4\otimes U)^{-1}
-  &=\Phi_0\gamma^5\otimes(U\mathsf O^{\rm R}_{\mathbf q}U^{-1})\\
-  &=\Phi_0\gamma^5\otimes\mathsf O^{\rm R}_{\mathbf q}=\Phi .
-\end{aligned}
+\begin{aligned} (1_4\otimes U_{\rm compact})\Phi_{\rm prescribed}(1_4\otimes U_{\rm compact})^{-1} &=\Phi_{{\rm prescribed},0}J_{\rm circle}\otimes(U_{\rm compact}\mathsf O^{\rm R}_{\mathbf q}U_{\rm compact}^{-1})\\ &=\Phi_{{\rm prescribed},0}J_{\rm circle}\otimes\mathsf O^{\rm R}_{\mathbf q}=\Phi_{\rm prescribed} . \end{aligned}
 $$
+
 The proposed pair field therefore leaves the compact gauge group unbroken.
 A **global symmetry** uses the same transformation at every event,
 unlike a gauge transformation. There are independent global right rotations of the two spinor
-blocks. Let $\mathbf q_1,\mathbf q_2$ be the unit quaternions acting on $\psi$ and $\psi'$,
+blocks. Let $\mathbf q_1,\mathbf q_2$ be the unit quaternions acting on $\psi_{{\rm split},1}$ and $\psi_{{\rm split},2}$,
 respectively, from the right. The pair orientation changes
 as $\mathbf q\mapsto\bar{\mathbf q}_1\mathbf q\mathbf q_2$. At $\mathbf q=1$
 the fixed subgroup is $\mathbf q_1=\mathbf q_2$. The exact stabilizer calculation
@@ -1190,9 +1225,9 @@ An attractive channel lowers the pair energy compared with the corresponding sep
 A **regulator** prescribes how high-momentum contributions to the energy calculation are cut off
 or otherwise made finite. A **gap equation** is the condition that the appropriate energy or
 thermodynamic potential be stationary as a function of the pairing amplitude. Its stable solution,
-if any, can determine the **gap**, the minimum energy to excite a single fermionic mode above
-the paired state. The present action assumes $\Phi_0$ and does not perform that calculation. In particular
-the condition $\Lambda=0$ is a tuning for a flat expansion, not a prediction of the density of
+if any, can determine the **gap**, the infimum of the nonnegative single-fermion excitation energies above
+the paired state. The present action assumes $\Phi_{{\rm prescribed},0}$ and does not perform that calculation. In particular
+the condition $\Lambda_{\rm volume}=0$ is a tuning for a flat expansion, not a prediction of the density of
 dark energy.
 
 The **stress tensor** describes energy density, momentum density, and the fluxes of both.
@@ -1215,10 +1250,12 @@ massless hidden modes propagate at the speed of light and cannot simply be count
 
 ## Quantized dark matter and its gauge interaction
 
-The classical field in the preceding sections is not the quantized dark spinor.
+**Chiral basis.** Stack $\chi_{\rm Weyl,left}$ above $\phi_{\rm Weyl,right}$. Under a spin lift $S_{\rm lift}$ the upper column transforms by $(S_{\rm lift}^\dagger)^{-1}$ and the lower by $S_{\rm lift}$. The chirality eigenvalues in this order are $-1,+1$. A member $\widehat\Psi_{28,a}$ carries the additional doublet label $a=1,2$.
+
+The quantized hidden Dirac doublet and the classical split multiplet have different representations.
 A **Dirac spinor** combines two two-component complex columns with conjugate
 Lorentz actions. A **hidden doublet** has two copies with the same Lorentz
-action and a separate internal label. On M31 let $\Psi_a$ denote the
+action and a separate internal label. On M31 let $\widehat\Psi_{28,a}$ denote the
 four-component quantum field for hidden label $a=1,2$.
 Write $\gamma^\mu_{\rm LL}$ for the four complex Dirac matrices,
 which obey the Clifford relation with $\eta^{\mu\nu}$ and identity $1_4$.
@@ -1226,12 +1263,12 @@ The time matrix $\gamma^0_{\rm LL}$ has $1_2$ in both off-diagonal blocks.
 For each spatial direction $j$, the upper block of $\gamma^j_{\rm LL}$
 is $\sigma_j$ and the lower block is $-\sigma_j$. All diagonal blocks
 in these four matrices are zero. Define
-$\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL}
-\gamma^2_{\rm LL}\gamma^3_{\rm LL}$. Its two eigenvalues, minus one
+$\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL} \gamma^2_{\rm LL}\gamma^3_{\rm LL}$
+. Its two eigenvalues, minus one
 on the upper column and plus one on the lower, distinguish the
-**left** and **right** chiral spinor actions. Unlike $\gamma^5$ in
+**left** and **right** chiral spinor actions. Unlike $J_{\rm circle}$ in
 the split connection, this operator squares to plus the identity.
-The Dirac adjoint is $\bar\Psi_a=\Psi_a^\dagger\gamma^0_{\rm LL}$.
+The Dirac adjoint is $\overline{\widehat\Psi}_{28,a}=\widehat\Psi_{28,a}^\dagger\gamma^0_{\rm LL}$.
 A mode is one state in a chosen one-particle basis; its annihilation
 operator removes a fermion and its adjoint creates one. At fixed time
 their anticommutator is one for matching normalized modes and zero
@@ -1244,50 +1281,47 @@ The hidden group is $\mathrm U(2)$, the complex two-by-two matrices whose
 conjugate transpose equals their inverse. Each is a product of a determinant-one
 matrix and a common phase; changing both factors by a sign leaves their
 product fixed. Both spinor chiralities use the same hidden representation.
-The dark spinor carries none of the charges of the Standard Model,
+The hidden Dirac doublet carries none of the charges of the Standard Model,
 the gauge theory of the known strong, weak and electromagnetic interactions.
-Let $\mathsf{Wg}^j_\mu$ and $\mathsf{Bg}_\mu$ be the real potential coefficients of
+Let $\mathsf{Wg}^{\iota}_\mu$ and $\mathsf{Bg}_\mu$ be the real potential coefficients of
 the determinant-one and common-phase actions. Their real couplings are
-$\mathsf{gv}$ and $\mathsf{gf}$, respectively. If $\mathcal G_\mu$ is the spin
-connection with the convention $D_\mu=\partial_\mu-\mathcal G_\mu$ on a field
+$\mathsf{gv}$ and $\mathsf{gf}$, respectively. If $\Gamma_{{\rm spin},28,\mu}$ is the spin
+connection with the convention $D_\mu=\partial_\mu-\Gamma_{{\rm spin},28,\mu}$ on a field
 with no internal charge, the dark derivative is
+
 $$
-\begin{aligned}
-\mathsf{Dark}_\mu&=\tfrac12\mathsf{gv}\sum_j\mathsf{Wg}^j_\mu\sigma_j
-                 +\mathsf{gf}\,\mathsf{Bg}_\mu1_2,\\
-D_\mu\Psi_a&=(\partial_\mu-\mathcal G_\mu)\Psi_a
-             +i\sum_{b=1}^2(\mathsf{Dark}_\mu)_{ab}\Psi_b .
-\end{aligned}
+\begin{aligned} A_{28,\rm hidden,\mu}&=\tfrac12\mathsf{gv}\sum_{\iota}\mathsf{Wg}^{\iota}_\mu\tau_{\iota} +\mathsf{gf}\,\mathsf{Bg}_\mu1_2,\\ D_{28,\mu}\widehat\Psi_{28,a}&=(\partial_\mu-\Gamma_{{\rm spin},28,\mu})\widehat\Psi_{28,a} +i\sum_{b=1}^2(A_{28,\rm hidden,\mu})_{ab}\widehat\Psi_{28,b} . \end{aligned}
 $$
+
 In an inertial frame the spin term vanishes. Under a local unitary matrix
-$U$ the hidden connection becomes
-$U\mathsf{Dark}_\mu U^{-1}+i(\partial_\mu U)U^{-1}$.
+$U_{28,\rm hidden}$ the hidden connection becomes
+$U_{28,\rm hidden}A_{28,\rm hidden,\mu} U_{28,\rm hidden}^{-1}+i(\partial_\mu U_{28,\rm hidden})U_{28,\rm hidden}^{-1}$.
 The derivative of the transformed field cancels the last term, so the equation
-transforms in the same representation as $\Psi_a$.
+transforms in the same representation as $\widehat\Psi_{28,a}$.
 
 The spin factor for the local pair is the skew matrix
-$\mathsf{Sing}=i\gamma^2_{\rm LL}\gamma^0_{\rm LL}\gamma^{\rm ch}_{\rm LL}$
-has $-i\sigma_2$ in both diagonal blocks. The determinant-one Lorentz actions
+$B_{\rm spin}=i\gamma^2_{\rm LL}\gamma^0_{\rm LL}\gamma^{\rm ch}_{\rm LL}$,
+which has $-i\sigma_2$ in both diagonal blocks. The determinant-one Lorentz actions
 preserve this alternating form. The regulated local spin-zero pair matrix
-$\mathsf{Pair}_{ab}=\Psi_a^{\mathsf T}\mathsf{Sing}\Psi_b$ is symmetric in
+$\widehat P_{28,ab}=\widehat\Psi_{28,a}^{\mathsf T}B_{\rm spin}\widehat\Psi_{28,b}$ is symmetric in
 $a,b$: exchanging the odd variables and transposing the spin form each gives a
 minus sign. A **singlet** of a group is unchanged under every action of that
-group. The pair transforms by $U\mathsf{Pair}U^{\mathsf T}$ and is not a
-singlet of the full hidden group. With mass parameter $m\ge0$ and attractive contact
-coefficient $\mathsf{gp}>0$, a hidden gauge-invariant fermion density is
+group. The pair transforms by $U_{28,\rm hidden}\widehat P_{28}U_{28,\rm hidden}^{\mathsf T}$ and is not a
+singlet of the full hidden group. With mass parameter $m_{28,\rm fermion}\ge0$ and attractive contact
+coefficient $G_{28,\rm contact}>0$, a hidden gauge-invariant fermion density is
+
 $$
-\sum_{a=1}^2\bar\Psi_a(i\gamma^\mu_{\rm LL}D_\mu-m)\Psi_a
-+\tfrac12\mathsf{gp}\sum_{a,b=1}^2
- \mathsf{Pair}_{ab}^\dagger\mathsf{Pair}_{ab}.
+\sum_{a=1}^2\overline{\widehat\Psi}_{28,a}(i\gamma^\mu_{\rm LL}D_{28,\mu}-m_{28,\rm fermion})\widehat\Psi_{28,a} +\tfrac12G_{28,\rm contact}\sum_{a,b=1}^2 \widehat P_{28,ab}^\dagger\widehat P_{28,ab}.
 $$
-Its Hermitian kinetic form differs by a divergence. Let $\Psi_b^*$ be the
-column of adjoints of the individual components of $\Psi_b$. Varying the
+
+Its Hermitian kinetic form differs by a divergence. Let $\widehat\Psi_{28,b}^*$ be the
+column of adjoints of the individual components of $\widehat\Psi_{28,b}$. Varying the
 independent adjoint variables from the left gives
+
 $$
-(i\gamma^\mu_{\rm LL}D_\mu-m)\Psi_a
-+\mathsf{gp}\gamma^0_{\rm LL}\mathsf{Sing}^\dagger
- \sum_b\Psi_b^*\mathsf{Pair}_{ab}=0 ,
+(i\gamma^\mu_{\rm LL}D_{28,\mu}-m_{28,\rm fermion})\widehat\Psi_{28,a} +G_{28,\rm contact}\gamma^0_{\rm LL}B_{\rm spin}^\dagger \sum_b\widehat\Psi_{28,b}^*\widehat P_{28,ab}=0 ,
 $$
+
 The two variations in the pair adjoint contribute equally by the symmetry in
 $a,b$ and cancel the
 one-half factor. This is a nonlinear matter equation on flat M31, not a
@@ -1295,9 +1329,11 @@ quantization of the full gravitational connection.
 
 ## The regulated paired state
 
+**PAIR at 6444612.** On the normalized symmetric combination of the two opposite internal labels, the three products of the generators $\tau_\iota/2$ have expectation values $1/4,1/4,-1/4$, respectively. The product of the two unit number generators gives 1. These are internal matrix elements. Vector masses, screening and binding energies are NOT COMPUTED by this test.
+
 The leading weak-coupling contribution from one exchanged hidden vector,
 summed over the determinant-one directions, acts on two internal doublets
-through $\sum_h(\sigma_h/2)\otimes(\sigma_h/2)$, with $h=1,2,3$.
+through $\sum_{\iota}(\tau_{\iota}/2)\otimes(\tau_{\iota}/2)$, with ${\iota}=1,2,3$.
 The low-order static potential is a positive factor times this matrix
 divided by the separation, by inversion of the spatial Laplacian
 in the static field equation. The matrix is one half of exchange of
@@ -1310,12 +1346,12 @@ The spin singlet, the state invariant under rotating both spins, already supplie
 the exchange-odd factor. For one species
 and an even spatial state the hidden labels must therefore be symmetric.
 For the symmetric state of the two opposite hidden labels, the generator
-products for the three determinant-one vectors and the common-phase vector
+products for the three vectors of the hidden $\mathrm{SU}(2)$ subgroup and the common-phase vector
 give $1/4, 1/4, -1/4, 1$, in that order.
 The third lowers the energy by exchange because its constituent charges
 are opposite. The first two interchange the labels with a positive
 matrix element and the common phase has equal charges. We call the third
-vector the **zeugon**. Its hidden charge is generated by $\sigma_3/2$:
+vector the **zeugon**. Its hidden charge is generated by $\tau_3/2$:
 the two dark fermions have eigenvalues plus and minus one half.
 The common-phase generator $1_2$ instead gives each eigenvalue one.
 Neither is the ordinary electromagnetic generator, and we assume no
@@ -1329,15 +1365,15 @@ uses short-range attraction and does not infer condensation from exchange alone.
 A **Fermi surface** separates occupied and empty one-particle states
 in momentum space at zero temperature. Assume equal Fermi surfaces for
 the two hidden constituents and a stationary background that neutralizes the
-common gauge charge. Write $\mathsf{chem}>m$ for the chemical
+common gauge charge. Write $\mu_{{\rm chemical},28}>m_{28,\rm fermion}$ for the chemical
 potential, the energy needed to add a particle to the medium. In the
 unpaired relativistic gas the radius $\mathsf{mom}$ of the surface is
-$\sqrt{\mathsf{chem}^2-m^2}$. Let $r$ be particle energy measured from
-$\mathsf{chem}$.
+$\sqrt{\mu_{{\rm chemical},28}^2-m_{28,\rm fermion}^2}$. Let $r$ be particle energy measured from
+$\mu_{{\rm chemical},28}$.
 The **finite-shell benchmark** retains only momenta with energy within
 $r_2>0$ of that surface. Assume a constant net attractive coefficient
 $r_1>0$ within the shell and a constant density of states
-$r_3=\mathsf{mom}\,\mathsf{chem}/\pi^2>0$, the number of counted modes per
+$r_3=\mathsf{mom}\,\mu_{{\rm chemical},28}/\pi^2>0$, the number of counted modes per
 unit energy and volume. It counts half of the four physical particle labels
 in the doubled description of filled and unfilled modes.
 In a **mean-field approximation**, many pairs share a fixed trial amplitude;
@@ -1349,12 +1385,11 @@ chemical potential times particle number. Write $\mathsf{Loop}(r')$ for
 its fermion contribution relative to the unpaired state; it is the change
 from filling the lower eigenstates. The **anomalous density** $\mathsf{Dens}(r')$
 is the pair expectation for that trial source. In the projected model,
+
 $$
-\begin{aligned}
-\mathsf{Loop}(r') &=-2r_3\int_0^{r_2}(\mathsf{Energy}-r)\,dr,\\
-\mathsf{Dens}(r') &=r_3\int_0^{r_2}\frac{r'}{\mathsf{Energy}}\,dr.
-\end{aligned}
+\begin{aligned} \mathsf{Loop}(r') &=-2r_3\int_0^{r_2}(\mathsf{Energy}-r)\,dr,\\ \mathsf{Dens}(r') &=r_3\int_0^{r_2}\frac{r'}{\mathsf{Energy}}\,dr. \end{aligned}
 $$
+
 Use three approximations for this same regulated interaction. The **Hubbard--Stratonovich**
 construction introduces a field with a quadratic term of its own and a
 linear coupling to the pair; eliminating it by completing its square
@@ -1376,7 +1411,7 @@ The integral decreases strictly from infinity to zero, so the one
 positive solution is a minimum. Integrating the grand potential
 by parts and using this equation gives the negative shift
 $r_3r_2(r_2-\sqrt{r_2^2+(r')^2})$.
-For the benchmark $\exp(1/(r_1r_3))=9$, with $m=15r_2$ and chemical potential
+For the benchmark $\exp(1/(r_1r_3))=9$, with $m_{28,\rm fermion}=15r_2$ and chemical potential
 $25r_2$, the common gap in cutoff units is
 $0.22500000$ and the grand potential
 shift in units of $r_3r_2^2$ is $-0.02500000$.
@@ -1384,7 +1419,7 @@ The energy required to produce two fermion excitations at zero total
 momentum starts at twice the gap. A finite-density energy difference
 cannot fix the absolute energy of a Lorentz-invariant vacuum.
 
-At the minimum the polar gap matrix is proportional to $\sigma_1$.
+At the minimum the polar gap matrix is proportional to $\tau_1$.
 It has an unbroken $\mathrm U(1)$, the group of unit complex phases,
 acting with opposite phases on the two labels. The full stabilizer
 is isomorphic to $\mathrm O(2)$, the two-by-two real matrices whose
@@ -1395,8 +1430,8 @@ into $1_2$, after which a preserving transformation must have its
 adjoint equal to its transpose, hence must be real.
 There are three broken gauge directions. In the kinetic term of the
 condensate their contributions are the squared norms of
-$X\sigma_1+\sigma_1 X^{\mathsf T}$ with $X$ each normalized generator.
-The third direction vanishes because $\sigma_3$ anticommutes with $\sigma_1$.
+$X_{28,\rm hidden}\tau_1+\tau_1 X_{28,\rm hidden}^{\mathsf T}$ with $X_{28,\rm hidden}$ each normalized generator.
+The third direction vanishes because $\tau_3$ anticommutes with $\tau_1$.
 The remaining three give positive mass parameters in the evaluated
 spatial response. The **Higgs contribution** is the part of these
 mass parameters generated by the nonzero pair amplitude. The zeugon
@@ -1408,50 +1443,51 @@ signalling a separate excitation. This approximation gives no such pole
 below the two-excitation threshold. This spectrum is for a
 specified medium, not an unconditional prediction about the universe.
 
+**SPECTRUM at 6444612.** For offset $r$ and a real trial amplitude $\Delta$, the matrix with diagonal $(r,-r)$ and both off-diagonal entries $2\Delta$ squares to $(r^2+4\Delta^2)1_2$. The cross terms cancel and the two diagonal entries agree. For a comparison of these dispersion polynomials only, use $r'=2\lvert\Delta\rvert$ for the nonnegative shell gap. At zero offset the positive branch is twice the amplitude magnitude. This conversion does not identify the two regulators or their solutions.
+
 ## An exact rolling solution and its stress
 
 With the fermion, second frame and compact and circle connections zero,
 the derivative term of the pair field contains the following orientation
 term, where the dot between two quaternion coefficient vectors is the
 sum of products of corresponding real entries:
-$-8\mathbf k_\Phi\Phi_0^2|\det G|^{1/2}
-G^{\mu\nu}\partial_\mu\mathbf q\cdot\partial_\nu\mathbf q$,
+$-8\mathbf k_{\rm prescribed}\Phi_{{\rm prescribed},0}^2|\det G_{\rm induced}|^{1/2} G_{\rm induced}^{\mu\nu}\partial_\mu\mathbf q\cdot\partial_\nu\mathbf q$
+,
 The factor follows from
-$\mathrm{tr}((\gamma^5)^2)=-4$ and the trace pairing of right
+$\mathrm{tr}((J_{\rm circle})^2)=-4$ and the trace pairing of right
 multiplications, which is four times that coefficient pairing. The
 cross term with the connection commutator vanishes because
-$\mathrm{tr}(\gamma^5[\Omega_\mu,\gamma^5])=0$.
+$\mathrm{tr}(J_{\rm circle}[\Omega_{{\rm split},\mu},J_{\rm circle}])=0$.
 The square of the remaining commutator is already included in the
 constant volume coefficient. The unit quaternion may change along a great
-circle, $\mathbf q=\cos\theta\,\mathbf e_0+\sin\theta\,\mathbf e_1$,
-where $\theta$ is an internal angle depending only on time. The
-homogeneous equation from varying $\theta$ conserves
-$\mathfrak b^3\partial_0\theta$.
-The kinetic coefficient $-8\mathbf k_\Phi\Phi_0^2$ must be positive
+circle, $\mathbf q=\cos\theta_{\rm rolling}\,\mathbf e_0+\sin\theta_{\rm rolling}\,\mathbf e_1$,
+where $\theta_{\rm rolling}$ is an internal angle depending only on time. The
+homogeneous equation from varying $\theta_{\rm rolling}$ conserves
+$\mathfrak b^3\partial_0\theta_{\rm rolling}$.
+The kinetic coefficient $-8\mathbf k_{\rm prescribed}\Phi_{{\rm prescribed},0}^2$ must be positive
 for healthy orientation waves. Varying the inverse metric in this
 kinetic density gives equal stress energy density and pressure.
 The density therefore scales as $\mathfrak b^{-6}$; halving the scale
 factor does not change a vacuum density, but increases a cold-matter
-density as $\mathfrak b^{-3}$. Define the effective Newton constant $G_N$ by
-$8\pi G_N=-\mathsf l^2/(16\mathbf k_R)$, so it is positive when the tensor
+density as $\mathfrak b^{-3}$. Define the effective Newton constant $G_{\rm Newton}$ by
+$8\pi G_{\rm Newton}=-\mathsf l^2/(16\mathbf k_R)$, so it is positive when the tensor
 wave energy is positive. For $\mathfrak o=0$ the two Einstein
 equations with this source admit
+
 $$
-\begin{aligned}
-\mathfrak b&=(x^0/\mathsf l)^{1/3},\\
-\partial_0\theta&=\frac{\pm1}{x^0\sqrt{24\pi G_N(-8\mathbf k_\Phi\Phi_0^2)}}
-\end{aligned}
+\begin{aligned} \mathfrak b&=(x^0/\mathsf l)^{1/3},\\ \partial_0\theta_{\rm rolling}&=\frac{\pm1}{x^0\sqrt{24\pi G_{\rm Newton}(-8\mathbf k_{\rm prescribed}\Phi_{{\rm prescribed},0}^2)}} \end{aligned}
 $$
+
 for positive time. The time component of the mixed Einstein tensor
 is $1/(3(x^0)^2)$ and the spatial components are its negative.
-They equal the mixed stress components times $8\pi G_N$.
+They equal the mixed stress components times $8\pi G_{\rm Newton}$.
 This calculation verifies the rolling branch, not the formation of pairs.
 
 ![Density relative to today for a constant vacuum, cold matter, radiation
 (pressure one third of energy density), and a pair orientation changing
 with time (pressure equal to energy density). The horizontal axis measures
 relative spatial scale and the vertical scale is logarithmic. The curves
-are normalized to one today, not fitted to data.](../figures/dark_dilution){width=100%}
+are normalized to one today, not fitted to data.](application/density.png)
 
 Using published summary parameters for a flat reference cosmology [9],
 the present vacuum density is
@@ -1473,13 +1509,14 @@ density, including its coupling. Write $\mathsf{Bg}_{\mu\nu}$ for the common-pha
 $\mathsf{Bg}_{\mu\nu}=\partial_\mu\mathsf{Bg}_\nu-\partial_\nu\mathsf{Bg}_\mu$.
 The covariant divergence of this antisymmetric tensor is a volume-weighted
 coordinate divergence. With volume density $\mathfrak b^3$,
-indices raised by $G^{\mu\nu}$ and spatial label $j$ summed from one
+indices raised by $G_{\rm induced}^{\mu\nu}$ and spatial label $j$ summed from one
 to three, its time
 component is Gauss's law:
+
 $$
-\partial_j(\mathfrak b^3\mathsf{Bg}^{j0})
-=\mathfrak b^3(\mathsf{gf}\mathsf{nF}+\mathsf{Jbg}^0).
+\partial_j(\mathfrak b^3\mathsf{Bg}^{j0}) =\mathfrak b^3(\mathsf{gf}\mathsf{nF}+\mathsf{Jbg}^0).
 $$
+
 A homogeneous field
 has zero spatial divergence. The dense benchmark uses particles only,
 so $\mathsf{nF}>0$ cannot be supplied by that sector alone with
@@ -1490,7 +1527,7 @@ is empty, not a vacuum gap equation. Gauss's law by itself does not
 exclude a different, zero-charge paired state.
 
 An illustrative neutral expansion is possible if an additional
-pressureless species of mass $m_{\rm B}$ and common-phase charge minus
+pressureless species of mass $m_{\rm compensator}$ and common-phase charge minus
 two is independently conserved. The inverse determinant of a hidden
 unitary matrix supplies that charge while giving no determinant-one
 charge. Take one such particle per two dark fermions and equal
@@ -1503,36 +1540,33 @@ momentum times its speed. Sum this over two spin states and two
 hidden labels and subtract the minimum grand-potential shift
 derived above. Using $\mathsf{mom}'$ for the momentum integrated
 up to the Fermi radius $\mathsf{mom}$ and $r'$ at the minimum gives
+
 $$
-\begin{aligned}
-\mathsf{pC}={}&\frac{2}{3\pi^2}\int_0^{\mathsf{mom}}
-   \frac{(\mathsf{mom}')^4\,d\mathsf{mom}'}{\sqrt{(\mathsf{mom}')^2+m^2}}\\
- &+r_3r_2\big(\sqrt{r_2^2+(r')^2}-r_2\big).
-\end{aligned}
+\begin{aligned} \mathsf{pC}={}&\frac{2}{3\pi^2}\int_0^{\mathsf{mom}} \frac{(\mathsf{mom}')^4\,d\mathsf{mom}'}{\sqrt{(\mathsf{mom}')^2+m_{28,\rm fermion}^2}}\\ &+r_3r_2\big(\sqrt{r_2^2+(r')^2}-r_2\big). \end{aligned}
 $$
-Evaluate this at the local $\mathsf{chem}$. Hold $r_1$ and
+
+Evaluate this at the local $\mu_{{\rm chemical},28}$. Hold $r_1$ and
 $r_2$ fixed; the density of states $r_3$ follows the Fermi surface.
 Write $\mathsf{rhoC}$ for the total proper energy density, including
 the compensator rest energy. Number and energy from the zero-temperature
 pressure then satisfy
+
 $$
-\begin{aligned}
-\mathsf{nF}&=d\mathsf{pC}/d\mathsf{chem},\\
-\mathsf{rhoC}&=(\mathsf{chem}+m_{\rm B}/2)\mathsf{nF}-\mathsf{pC}.
-\end{aligned}
+\begin{aligned} \mathsf{nF}&=d\mathsf{pC}/d\mu_{{\rm chemical},28},\\ \mathsf{rhoC}&=(\mu_{{\rm chemical},28}+m_{\rm compensator}/2)\mathsf{nF}-\mathsf{pC}. \end{aligned}
 $$
+
 Conservation of fermion number gives
 $\mathfrak b^3\mathsf{nF}$ constant, so differentiating the energy shows
 the pressure performs expansion work. Let $\mathsf{Hcos}$ be
 the rate of change of the logarithm of $\mathfrak b$ with proper time.
 The flat Einstein time equation
-$\mathsf{Hcos}^2=8\pi G_N\mathsf{rhoC}/3$ then yields an expanding
+$\mathsf{Hcos}^2=8\pi G_{\rm Newton}\mathsf{rhoC}/3$ then yields an expanding
 solution when the energy is positive. Its acceleration has the opposite
 sign to $\mathsf{rhoC}+3\mathsf{pC}$, found by differentiating the
 time equation and using energy conservation.
 
-For $m_{\rm B}=2m$ and the earlier gap benchmark at $\mathfrak b=1$,
-following this branch to $\mathsf{chem}=22r_2$ gives
+For $m_{\rm compensator}=2m_{28,\rm fermion}$ and the earlier gap benchmark at $\mathfrak b=1$,
+following this branch to $\mu_{{\rm chemical},28}=22r_2$ gives
 $\mathfrak b=1.243081$ and a
 nonzero gap of $0.090016$ in
 units of $r_2$. The pressure and energy density are both positive.
@@ -1558,12 +1592,12 @@ short-distance attraction is determined from two-body scattering before
 the in-medium instability is tested; it is not the prescribed shell
 coupling. To test its cosmological interpretation, use the subscript
 zero for the present reference state, with Fermi momentum
-$\mathsf{mom}_0=m/2500$ and compensator mass $2m$. Four occupied
+$\mathsf{mom}_0=m_{28,\rm fermion}/2500$ and compensator mass $2m_{28,\rm fermion}$. Four occupied
 spin and hidden states for the dark particles give number density
 $2\mathsf{mom}_0^3/(3\pi^2)$. The compensator has two spin states and
 half that number density, with the same momentum radius. Matching the
 sum of their rest densities to the reference cold density from [9]
-then sets $m$ to $1.029572$
+then sets $m_{28,\rm fermion}$ to $1.029572$
 electronvolts in this example. This sets an input mass, not a relic abundance.
 **Redshift** is the observed wavelength divided by the emitted wavelength,
 minus one. At the reference epoch when matter and radiation have equal
@@ -1641,8 +1675,8 @@ gives measured dark-sector couplings or fits an observed cosmological history.
 # Conclusions and data availability
 
 The gauge construction supplies an invertible coframe from broken connection components,
-and its vacuum gravity branch has a positive-energy region with two massless, oppositely
-chiral helicity-two modes. The separate compact gauge factor does not carry these tensor
+and its vacuum gravity branch has a positive-energy region with two massless modes with
+helicities $+2$ and $-2$ and opposite curvature dualities. The separate compact gauge factor does not carry these tensor
 modes. The broken internal circle gives a useful charge decomposition of the coframe
 products. In the classical prototype the assumed pair leaves a distinct global diagonal group
 unbroken; in the quantized matter benchmark the pair leaves a hidden gauge circle.
@@ -1687,122 +1721,240 @@ the author's review of the distribution rights for the inputs.
 
 # Definitions
 
-**Complexified quaternion (bi-quaternion):** a quaternion with complex coefficients; the
-scalar imaginary unit commutes with the quaternion basis. **Complexified octonion
-(bi-octonion):** a pair of complexified quaternions with the Cayley--Dickson product.
+**Complexified quaternion (bi-quaternion):** a quaternion with complex coefficients; the scalar imaginary unit commutes with the quaternion basis.
+
+**Usage.** Allow complex scalar coefficients commuting with the quaternion units. Reserve a distinct name for a real quaternion of unit norm.
+
+**Complexified octonion (bi-octonion):** a pair of complexified quaternions with the Cayley--Dickson product.
+
+**Usage.** Use quaternion pairs over the complex numbers with the Cayley–Dickson multiplication. Translate the cyclic basis before comparing tables.
+
 **Loop:** a closed multiplication with an identity and unique left and right division.
-**Moufang loop:** a loop obeying the three-factor identity with a repeated outside factor
-given in the algebra construction. **Lorentz super-loop:** the norm-one complexified
-octonions with that product; the norm is the sum of the coefficient squares, not the
-sum of their modulus squares. **M31:** the full space of Hermitian complexified quaternions,
-whose norms are not restricted to one.
+
+**Usage.** Require both an identity and unique left and right division. Keep the order and parentheses of nonassociative products.
+
+**Moufang loop:** a loop obeying the three-factor identity with a repeated outside factor given in the algebra construction.
+
+**Usage.** Keep the three displayed identities and their parentheses. The choice of repeated variable is local to each identity.
+
+**Lorentz super-loop.** The smooth norm-one complex octonion loop with its selected spin subgroup, automorphism action and invariant spinor complement.
+
+**Usage.** Use the norm-one complex octonions together with the selected subgroup and automorphism action specified here.
+
+**M31:** the full space of Hermitian complexified quaternions, whose norms are not restricted to one.
+
+**Usage.** Use the full space of Hermitian complex quaternions with the determinant interval. Distinguish it from the norm-one loop.
 
 **Lorentz spin group:** $\mathrm{Spin}(3,1)$, the connected double cover of $\mathrm{SO}_0(3,1)$.
-**Euclidean spin group in four dimensions:** $\mathrm{Spin}(4)$, the double cover by two
-independent unit quaternions of the rotations $\mathrm{SO}(4)$.
-**Octonion triality:** the order-three permutation of the vector and two half-spin actions
-of $\mathrm{Spin}(8)$ obtained from the cyclic real trilinear form of octonion multiplication.
-**Split octonions:** the indefinite real form with four positive and four negative norm
-squares. **Completeness identity:** a sum over a frame and its adjoint giving the identity
-map times a trace; the two identities above use different spaces and matrix domains.
 
-**Adjugate:** the transpose of the cofactor matrix. Multiplying it by the matrix gives the matrix's determinant
-times the identity. **Coframe:** four one-forms that form a basis, defining components measured in a local
-Lorentz frame. **Torsion:** the antisymmetric covariant derivative of the coframe. A metric-compatible
-connection with zero torsion is the connection determined by the metric.
+**Usage.** Use the connected spin cover with the stated space and time ordering. Distinguish the full orthogonal group including reflections.
 
-**Tetrad (vierbein):** the four frame vectors dual to the coframe: each coframe
-one-form gives one on its matching vector and zero on the other three.
-**Spin connection:** the part of the connection that transports spinors between
-nearby Lorentz frames. **Change of representation:** a change of basis taking a
-matrix action to its conjugate; it does not change the multiplication law of the matrices.
+**Euclidean spin group in four dimensions:** $\mathrm{Spin}(4)$, the double cover by two independent unit quaternions of the rotations $\mathrm{SO}(4)$.
 
-**Gauge symmetry:** invariance under changes of internal basis that can be chosen independently at each
-event. **Connection:** the compensating matrix added to a derivative so that it transforms in the same way
-as the differentiated field. **Curvature:** the matrix multiplying a test field in the commutator of covariant
-derivatives. **Stabilizer:** the transformations that leave a given field value unchanged.
-**Unitary gauge:** a local choice of basis that makes the symmetry-breaking fields equal to their reference
-values. **Broken generator:** an infinitesimal transformation of the gauge group not in that stabilizer.
+**Usage.** Keep the rotation cover of positive definite four-space separate from the space-time Lorentz cover.
 
-**Graviton:** a quantum of the gravitational wave; only the underlying classical
-massless mode is derived here. Its two polarizations have helicities $+2$ and $-2$.
-**Helicity:** angular momentum
-along the direction of propagation, read from the phase under a rotation about that direction.
-**Chirality:** here, the sign of the imaginary eigenvalue of the duality map on the complex
-curvature of the wave. **Custodial symmetry:** a symmetry left by the order parameter; whether it
-protects a given observable must be checked by its action on that observable.
+**Octonion triality:** the order-three permutation of the vector and two half-spin actions of $\mathrm{Spin}(8)$ obtained from the cyclic real trilinear form of octonion multiplication.
 
-**Spin-zero pair:** a product of two fermion fields in a channel with total spin zero, with the antisymmetry
-required by exchange of fermions. **Condensate:** a collective paired state characterized by an order
-parameter. **Order parameter:** a field whose vacuum value records the magnitude and orientation of that
-state in a chosen gauge when the pair is gauge charged. **Superfluid:** a paired phase
-with a coherent order parameter and a nonzero stiffness against slow
-changes of its phase. An invariant spinor bilinear does not alone give such a phase. **Gap:** the minimum
-energy cost for a specified quasiparticle excitation above the paired state. **Dark energy:** a component
-that produces the observed accelerated expansion; a cosmological constant is a special case.
-**Cold dark matter:** a gravitating component that clusters and has negligible pressure on the scales of
-interest.
+**Usage.** Specify the permutation of vector and two half-spin actions. Keep the real form and any conjugation of the third map explicit.
 
-**Fermi--Dirac statistics:** the rule that a state admits at most one identical fermion.
-Condensation of pairs means ordering of pair amplitudes, not identical fermions occupying
-one single-particle state. **Cooper pair:** correlation between fermions near a Fermi surface,
-for example two opposite momenta with opposite spins. **Singlet:** a state unchanged
-by the indicated group. The antisymmetric two-spin combination is a singlet of spin
-rotations; singlets of an internal group refer to different indices.
-**Quasiparticle:** an excitation described by a particle-like mode of a medium;
-the positive-energy mode of the two-by-two pairing matrix above is an example.
-**Amplitude mode:** motion that changes the length of the collective amplitude rather
-than its orientation. **Composite scalar:** an object unchanged by Lorentz transformations
-and built from more basic fields, such as the local pair with an invariant Lorentz
-spin factor derived here. Spin zero under rotations alone would not ensure
-Lorentz invariance. A composite scalar need not
-be a propagating particle.
+**Split octonions:** the indefinite real form with four positive and four negative norm squares.
 
-**Spontaneous symmetry breaking:** a lowest-energy state has fewer symmetries than
-the equations. Specifying reference fields does not prove that such a state is selected.
-**Goldstone mode:** a massless fluctuation along a continuously degenerate set of
-symmetry-related vacua when the broken symmetry is global and the fluctuation has a
-kinetic term. **Higgs mechanism:** a gauge vector can acquire mass when a reference
-order parameter changes along that gauge generator; its extra polarization comes
-from the fluctuation that can be removed by a local basis choice. An orientation
-invariant under a gauge factor gives that factor no such mass.
+**Usage.** Specify the indefinite real form and its quadratic form. Reserve complexification for extension of the scalars.
 
-**Effective potential:** the energy per unit volume as a function of a uniform
-trial amplitude after the other variables have been treated according to a specified
-approximation. **Vacuum energy:** the energy density of the uniform vacuum; a difference
-between two candidate vacua is not its absolute value. **Mean field:** replace the
-interaction with the rest of the system by a field common to many constituents.
-**Hubbard--Stratonovich transformation:** introduce an auxiliary pair field with a
-quadratic term and a linear pair coupling so that integrating out that field restores
-the pair interaction. **Cornwall--Jackiw--Tomboulis method:** vary an effective action
-with respect to both the mean fields and their full two-point functions to obtain
-self-consistent equations. **Kohn--Sham method:** choose an auxiliary independent-particle
-system that reproduces densities of an interacting system. In the article's finite-density
-calculation all three methods use the same regulated interaction: the auxiliary-field saddle,
-the stationary pair-only two-point functional, and the constrained pair-density functional
-give the same paired minimum and excitation gap. Agreement within that shared approximation
-does not determine the microscopic vacuum or imply agreement away from the stationary point.
+**Completeness identity:** a sum over a frame and its adjoint giving the identity map times a trace; the two identities above use different spaces and matrix domains.
 
-**Dirac spinor:** the combination of two complex two-component spinors transforming
-in opposite Lorentz representations. **Left and right chiral:** the two inequivalent
-complex spinor actions that exchange under conjugation; for the wave curvature the
-handedness is read from the duality eigenvalue. **Spinor charge:** in the super-loop
-construction, an extra direction at the identity transforming as a spinor, for example
-the direction of $\mathbf e_4$. This term does not by itself assert a conserved
-physical charge. **Isodoublet:** two components transformed by the defining internal
-$\mathrm{SU}(2)$ matrices. **Isovector, or isospin triplet:** three components
-rotated in the internal action, as conjugation rotates the three imaginary unit
-directions of a real quaternion. An **isodoublet of Dirac spinors** attaches such a
-two-component internal label to a Dirac spinor without changing its Lorentz action.
+**Usage.** Name the vector and spinor domains and contraction. Keep the split eight-direction identity separate from the four-dimensional restriction.
+
+**Adjugate:** the transpose of the cofactor matrix. Multiplying it by the matrix gives the matrix's determinant times the identity.
+
+**Usage.** For a two-by-two matrix, exchange the diagonal entries and negate both off-diagonal entries.
+
+**Coframe:** four one-forms that form a basis, defining components measured in a local Lorentz frame.
+
+**Usage.** Use four independent covectors dual to the frame vectors. Keep both of the split model’s candidate coframes individually named.
+
+**Torsion:** the antisymmetric covariant derivative of the coframe. A metric-compatible connection with zero torsion is the connection determined by the metric.
+
+**Usage.** Use the antisymmetric part of the affine connection with the chosen factor in a coordinate basis. Distinguish contorsion, the connection difference.
+
+**Tetrad (vierbein):** the four frame vectors dual to the coframe: each coframe one-form gives one on its matching vector and zero on the other three.
+
+**Usage.** Use an orthonormal frame of four tangent vectors and explicitly name the dual coframe of covectors. State the metric used.
+
+**Spin connection:** the part of the connection that transports spinors between nearby Lorentz frames.
+
+**Usage.** Give the matrix acting on spinors, its frame convention, and the sign in the derivative. Retain a different name for the frame coefficients.
+
+**Change of representation:** a change of basis taking a matrix action to its conjugate; it does not change the multiplication law of the matrices.
+
+**Usage.** State whether the basis change is global or local. Transform the connections when derivatives act on a local basis. Distinguish a spin basis change from a change of coordinates.
+
+**Gauge symmetry:** invariance under changes of internal basis that can be chosen independently at each event.
+
+**Usage.** Specify which local change of basis acts on which fields. Distinguish redundancy of the description from a global action on states.
+
+**Connection:** the compensating matrix added to a derivative so that it transforms in the same way as the differentiated field.
+
+**Usage.** Specify the representation, derivative sign and whether the connection acts on a frame, spin index or internal index.
+
+**Curvature:** the matrix multiplying a test field in the commutator of covariant derivatives.
+
+**Usage.** Give the connection and index order. Distinguish the curvature of a gauge connection from the coordinate Riemann tensor and its contractions.
+
+**Stabilizer:** the transformations that leave a given field value unchanged.
+
+**Usage.** Use the transformations fixing the named field value or set of values. State whether the group is global, gauged or a quotient.
+
+**Unitary gauge:** a local choice of basis that makes the symmetry-breaking fields equal to their reference values.
+
+**Usage.** Name the chosen local representative and its remaining gauge freedom. Retain any hypothesis on the existence of that representative.
+
+**Broken generator:** an infinitesimal transformation of the gauge group not in that stabilizer.
+
+**Usage.** Specify the reference configuration and the generator whose infinitesimal action changes it. Distinguish a prescribed configuration from a selected vacuum.
+
+**Graviton:** a quantum of the gravitational wave; only the underlying classical massless mode is derived here. Its two polarizations have helicities $+2$ and $-2$.
+
+**Usage.** Reserve the word for a graviton quantum. Describe the classical wave calculation as a calculation of linearized tensor modes.
+
+**Helicity:** angular momentum along the direction of propagation, read from the phase under a rotation about that direction.
+
+**Usage.** Use angular momentum projected along the propagation direction, with the state or wave representation specified. Keep the duality convention separate.
+
+**Curvature duality.** The sign of the imaginary eigenvalue of the Hodge dual on the specified curvature index pair. Chirality of a spinor refers to its Dirac grading.
+
+**Usage.** For wave curvature reserve duality sign for the eigenvalue label of the Hodge dual. Reserve spinor chirality for the Dirac grading.
+
+**Custodial symmetry:** a symmetry left by the order parameter; whether it protects a given observable must be checked by its action on that observable.
+
+**Usage.** Identify both the surviving group and the observable. The classical diagonal action in the 28 November construction differs from the hidden isospin circle of the 30 November doublet.
+
+**Spin-zero pair:** a product of two fermion fields in a channel with total spin zero, with the antisymmetry required by exchange of fermions.
+
+**Usage.** Specify spin and orbital symmetry, internal representation and statistics. Keep the operator, its expectation and the pairing kernel separate.
+
+**Condensate:** a collective paired state characterized by an order parameter.
+
+**Usage.** Identify which operator or classical amplitude is used, the state, the approximation and any gauge choice. Separate macroscopic occupation from a chosen field expectation.
+
+**Order parameter:** a field whose vacuum value records the magnitude and orientation of that state in a chosen gauge when the pair is gauge charged.
+
+**Usage.** Use a quantity characterizing the order under a specified symmetry. Record the gauge and the distinction between an orientation and an invariant diagnostic.
+
+**Superfluid:** a paired phase with a coherent order parameter and a nonzero stiffness against slow changes of its phase. An invariant spinor bilinear does not alone give such a phase.
+
+**Usage.** For comparing models, specify phase coherence and a stiffness criterion. Record transport without friction as a separate physical question.
+
+**Gap.** The infimum of nonnegative single-fermion excitation energies on the specified branch. It may be zero.
+
+**Usage.** A trial amplitude and the energy of two excitations are distinct quantities.
+
+**Dark energy:** a component that produces the observed accelerated expansion; a cosmological constant is a special case.
+
+**Usage.** Use the observational acceleration criterion. State a constant vacuum contribution as one candidate mechanism.
+
+**Cold dark matter:** a gravitating component that clusters and has negligible pressure on the scales of interest.
+
+**Usage.** Apply the clustering and small-pressure criteria at the stated scale. Require separate evidence for abundance and production.
+
+**Fermi--Dirac statistics:** the rule that a state admits at most one identical fermion. Condensation of pairs means ordering of pair amplitudes, not identical fermions occupying one single-particle state.
+
+**Usage.** Use the fermionic occupation rule for identical one-particle states. Pair occupation is a separate question.
+
+**Cooper pair:** correlation between fermions near a Fermi surface, for example two opposite momenta with opposite spins.
+
+**Usage.** Use a correlated pair of fermions near a Fermi surface. State a vacuum bound-state condition separately whenever intended.
+
+**Singlet:** a state unchanged by the indicated group. The antisymmetric two-spin combination is a singlet of spin rotations; singlets of an internal group refer to different indices.
+
+**Usage.** Name the group under which the state is invariant. Spin, Lorentz and internal singlets are distinct tests.
+
+**Quasiparticle:** an excitation described by a particle-like mode of a medium; the positive-energy mode of the two-by-two pairing matrix above is an example.
+
+**Usage.** Use a mode of the specified medium. State its energy branch, background and degeneracy convention.
+
+**Amplitude mode:** motion that changes the length of the collective amplitude rather than its orientation.
+
+**Usage.** A change in the magnitude of a specified collective field. Label its background, normalization and dynamical approximation before attaching a frequency.
+
+**Composite scalar:** an object unchanged by Lorentz transformations and built from more basic fields, such as the local pair with an invariant Lorentz spin factor derived here. Spin zero under rotations alone would not ensure Lorentz invariance. A composite scalar need not be a propagating particle.
+
+**Usage.** Specify the Lorentz action on the product and separately any particle interpretation. State invariance under spatial rotations separately.
+
+**Spontaneous symmetry breaking:** a lowest-energy state has fewer symmetries than the equations. Specifying reference fields does not prove that such a state is selected.
+
+**Usage.** State which symmetry acts and how the state is selected. For a gauge model specify the stabilizer and physical diagnostic separately.
+
+**Goldstone mode:** a massless fluctuation along a continuously degenerate set of symmetry-related vacua when the broken symmetry is global and the fluctuation has a kinetic term.
+
+**Usage.** Specify the global broken direction and kinetic term. For a gauged direction identify the would-be mode separately.
+
+**Higgs mechanism:** a gauge vector can acquire mass when a reference order parameter changes along that gauge generator; its extra polarization comes from the fluctuation that can be removed by a local basis choice. An orientation invariant under a gauge factor gives that factor no such mass.
+
+**Usage.** Specify the broken gauge direction, reference field and vector mass term. Require independent evidence of the vacuum and spectrum.
+
+**Effective potential:** the energy per unit volume as a function of a uniform trial amplitude after the other variables have been treated according to a specified approximation.
+
+**Usage.** Name its arguments, regularization, variational approximation, reference energy and thermodynamic ensemble.
+
+**Vacuum energy:** the energy density of the uniform vacuum; a difference between two candidate vacua is not its absolute value.
+
+**Usage.** Specify the energy density of the chosen ground state, subtraction and additive constant. Keep finite-density grand-potential differences separate.
+
+**Mean field:** replace the interaction with the rest of the system by a field common to many constituents.
+
+**Usage.** Name the averaged operator, state and approximation used for its replacement. A trial field and its stationary value are separate arguments.
+
+**Hubbard--Stratonovich transformation:** introduce an auxiliary pair field with a quadratic term and a linear pair coupling so that integrating out that field restores the pair interaction.
+
+**Usage.** Use the auxiliary-field integral with its normalization and contour when specified. Specify any stationary approximation separately.
+
+**Cornwall--Jackiw--Tomboulis method:** vary an effective action with respect to both the mean fields and their full two-point functions to obtain self-consistent equations.
+
+**Usage.** Use a stationary functional of mean fields and full two-point functions. Specify the retained channels and truncation before comparing values.
+
+**Kohn--Sham method:** choose an auxiliary independent-particle system that reproduces densities of an interacting system. In the article's finite-density calculation all three methods use the same regulated interaction: the auxiliary-field saddle, the stationary pair-only two-point functional, and the constrained pair-density functional give the same paired minimum and excitation gap. Agreement within that shared approximation does not determine the microscopic vacuum or imply agreement away from the stationary point.
+
+**Usage.** Identify which densities the auxiliary independent-particle system must reproduce. Keep the auxiliary potential distinct from a measured gap.
+
+**Dirac spinor:** the combination of two complex two-component spinors transforming in opposite Lorentz representations.
+
+**Usage.** Use a four-component complex column built from one Weyl column of each chirality. Add internal multiplicity separately.
+
+**Left and right chiral:** the two inequivalent complex spinor actions that exchange under conjugation; for the wave curvature the handedness is read from the duality eigenvalue.
+
+**Usage.** For Dirac columns use the two chiral eigenspaces. For wave curvature use a named duality eigenspace instead.
+
+**Spinor charge:** in the super-loop construction, an extra direction at the identity transforming as a spinor, for example the direction of $\mathbf e_4$. This term does not by itself assert a conserved physical charge.
+
+**Usage.** Use a tangent direction transforming as a spinor. Mark any identification with an anticommuting field as a physical hypothesis.
+
+**Isodoublet:** two components transformed by the defining internal $\mathrm{SU}(2)$ matrices.
+
+**Usage.** Use two internal components with the stated two-dimensional representation. Name the acting group each time.
+
+**Isovector, or isospin triplet:** three components rotated in the internal action, as conjugation rotates the three imaginary unit directions of a real quaternion
+
+**Usage.** Use three internal components with the declared rotation action. Keep space rotations separate.
+
+**isodoublet of Dirac spinors** attaches such a two-component internal label to a Dirac spinor without changing its Lorentz action.
+
+**Usage.** Use a separate doublet index on the Dirac field. Place the Dirac index first in the ordered tensor product.
 
 # Symbols
 
-- $x^\mu$, $\eta_{\mu\nu}$: Minkowski chart coordinates and the reference metric. $g_{AB}$ and its
-  subblock $g_{\alpha\beta}$: auxiliary and Lorentz-frame metrics. $A,B$, $\alpha,\beta,\alpha',\beta'$,
+- $x^\mu$, $\eta_{\mu\nu}$: Minkowski chart coordinates and the reference metric. $g_{{\rm auxiliary},AB}$ and its
+  subblock $g_{{\rm frame},\hat\alpha\hat\beta}$: auxiliary and Lorentz-frame metrics. $A,B$, $\hat\alpha,\hat\beta,\hat\alpha',\hat\beta'$,
   and $\mu,\nu,\rho,\kappa,\lambda,\lambda'$ label the auxiliary, frame, and coordinate directions,
   respectively; $a,b$ label matrix components and $h$ labels the three imaginary quaternion directions.
+
+  **Interpretation.** Use coordinates and reference metric of M31. Name the other metrics auxiliary and auxiliary frame. Distinguish six-direction indices, four frame indices and four coordinate indices. Reserve matrix row and column here. Name the quaternion direction separately.
+
 - $1_4,1_8$, $i$, $\delta$, $\mathrm{sgn}$: unit matrices, the imaginary unit, the Kronecker symbol,
   and the permutation sign. $\sigma_\mu$: the Hermitian basis matrices of M31.
+
+  **Interpretation.** Keep the size on each identity matrix and the scalar imaginary unit. Specify the index set of a Kronecker delta and the length of a permutation. Keep the Pauli subscript as a label.
+
 - $\mathbb R$, $\mathbb C$, $\mathbb H$: real numbers, complex numbers and real quaternions.
   $\mathbb O$, $\mathbb B_{\rm LL}$ and $\mathbb L_{\rm LL}$: real octonions, complexified
   octonions and the complex norm-one loop.
@@ -1818,72 +1970,107 @@ two-component internal label to a Dirac spinor without changing its Lorentz acti
   imaginary basis units. On a quaternion input $\mathbf c$,
   $\mathsf O^{\rm L}_{\mathbf q}$ gives $\mathbf q\mathbf c$ and
   $\mathsf O^{\rm R}_{\mathbf q}$ gives $\mathbf c\mathbf q$.
-- $s^h,t^h$, $\Gamma^A$, $\Gamma^7$, $\gamma^{AB}$, $\gamma^5$, $\mathcal C$: the skew blocks,
+
+  **Interpretation.** Keep the scalar fields of numbers, quaternion and octonion algebras, norm-one loop and matrix map in the context conventions. Name the norm by its number of arguments. Distinguish factors, ambient elements and the unit group element. Name quaternion conjugation, coefficient conjugation and Hermitian conjugation separately. Give each quaternion multiplication map its side and argument.
+
+- $s^h,t^h$, $\Gamma_{\rm split}^A$, $\Gamma_{\rm split}^7$, $\gamma_{\rm split}^{AB}$, $J_{\rm circle}$, $C_{\rm split}$: the skew blocks,
   Clifford generators, their volume element, the two-generator blocks, the circle generator and the
   invariant bilinear form. $X,Y,X',Y',v$: matrices or a column of the sizes stated in the text.
-- $S,U,S_0,S_8,X_8$, $\Theta_h$: gauge transformations, an orbit representative, the block lift of a group
-  element or a Lie-algebra element, and the compact generators. $\Omega_\mu,\mathcal W_\mu$, $D_\mu$,
-  $\partial_\mu$, $F_{\mu\nu}$ and $F^h_{\mu\nu}\Theta_h$: the two connections, covariant and ordinary
-  derivatives, and their curvatures. $F^{\mathfrak z}$: the circle projection of the split curvature.
+
+  **Interpretation.** Name the two skew block families separately. Use split Clifford generator, six-generator volume element, split bivector, circle generator and invariant block form respectively. Local test matrices and columns carry their proposition and argument position.
+
+- $S_{\rm split},U_{\rm compact},S_{{\rm split},0},S_{{\rm split},8},X_{{\rm split},8}$, $\Theta_h$: gauge transformations, an orbit representative, the block lift of a group
+  element or a Lie-algebra element, and the compact generators. $\Omega_{{\rm split},\mu},\mathcal W_\mu$, $D_\mu$,
+  $\partial_\mu$, $F_{\rm split}{}_{\mu\nu}$ and $F_{\rm compact}^{h}{}_{\mu\nu}\Theta_h$: the two connections, covariant and ordinary
+  derivatives, and their curvatures. $F_{\rm circle}{}$: the circle projection of the split curvature.
+
+  **Interpretation.** Name the two transformations split and compact. The representative, group lift and algebra lift retain their indices. Use compact quaternion generator, split connection and compact connection. Qualify each covariant derivative by the acted-on field, and each curvature by its connection. The final projection is on the internal circle.
+
 - $\mathsf g_{\mathsf a\mathsf b}$ and $\mathsf g^{\mathsf a\mathsf b}$ are the split eight-direction
   vector form and its inverse. $X_{\mathsf a}$ and $Y_{\mathsf a}$ in the fundamental identity are
   the two mutually adjoint Clifford blocks, not the four-direction Lorentz connection.
-- $\Upsilon_{\rm R2},\psi,\psi'$, $\Phi,\Phi_0$, $\mathsf Z,\mathsf Y^A,\mathsf Y_8,\mathsf l$:
-  the dark spinor and its blocks, the pair matrix and its assumed magnitude, and the two breaking fields,
+
+  **Interpretation.** Use eight-direction split metric and its inverse. Keep the two adjoint Clifford blocks separate by source and target space. Preserve the sans-serif vector label.
+
+- $\Upsilon_{\rm split},\psi_{{\rm split},1},\psi_{{\rm split},2}$, $\Phi_{\rm prescribed},\Phi_{{\rm prescribed},0}$, $\mathsf Z,\mathsf Y^A,\mathsf Y_8,\mathsf l$:
+  the classical split multiplet and its blocks, the pair matrix and its assumed magnitude, and the two breaking fields,
   the six-vector lift, and its constraint length. $\otimes$ is the tensor product of actions;
   $\langle\cdot,\cdot\rangle$ is the invariant pair-field form.
-- $\mathsf E_\mu$, $\mathsf e_{\alpha\mu}$, $\mathsf f_{\alpha\mu}$,
-  $w_{\alpha\beta\mu}$, $\Omega^5_\mu$: the frame matrices, the selected and second coframes, the
-  spin connection and its circle component. $G_{\mu\nu},G^{\mu\nu}$ are the induced metric and its inverse;
-  $\mathsf e^\mu{}_\alpha$ is the inverse frame. $\theta,\theta',\mathcal A,c_{\mathcal A\mu\nu}$:
-  rotation angle, six-vector orientation, circle charge and coefficient of that charge.
+
+  **Interpretation.** Use classical split multiplet, first block, second block, prescribed pair map and prescribed magnitude. Name the two breaking fields, the lifted second field and its constraint length. Label the tensor product by factor order and the pairing by its argument space.
+
+- $\mathsf E_\mu$, $\mathsf e_{\hat\alpha\mu}$, $\mathsf f_{\hat\alpha\mu}$,
+  $w_{\rm Lorentz}{}_{\hat\alpha\hat\beta\mu}$, $\Omega_{{\rm circle},\mu}$: the frame matrices, the selected and second coframes, the
+  spin connection and its circle component. $G_{{\rm induced},\mu\nu},G_{\rm induced}^{\mu\nu}$ are the induced metric and its inverse;
+  $\mathsf e^\mu{}_{\hat\alpha}$ is the inverse frame. $\theta_{\rm circle},\theta_{\rm orientation},q_{\rm circle},c_{q_{\rm circle}\mu\nu}$:
+  rotation angle, six-vector orientation, circle charge and coefficient of that charge. The angles $\theta_{\rm spatial}$ and $\theta_{\rm rolling}$ denote the spatial rotation and the time-dependent pair orientation.
+
+  **Interpretation.** Use frame matrix, selected coframe, second coframe, Lorentz connection coefficient, circle coefficient, induced metric, inverse metric and inverse selected frame. Distinguish the transformation angle, orientation angle, circle eigenvalue label and its tensor coefficient.
+
 - $\mathbb I_1,\mathbb I_2,\mathbb I_3$, $\mathbb P$, $\mathbf k_1,\mathbf k_2,\mathbf k_3$,
-  $\mathbf k_\Phi,\mathbf k_\psi,\mathbf k_{\mathcal W},\mathbf k_{\mathfrak z}$:
+  $\mathbf k_{\rm prescribed},\mathbf k_{\rm split},\mathbf k_{\mathcal W},\mathbf k_{\mathfrak z}$:
   the gravitational densities, their contraction and the real action coefficients.
   $\mathbf H^{\mu\nu}$ is the inverse metric with the quarter-power volume factor;
-  $\mathbf M^\kappa$ is the spinor kinetic matrix. $\Lambda$ and $\mathsf z$ are the total volume coefficient and
+  $\mathbf M^\kappa$ is the spinor kinetic matrix. $\Lambda_{\rm volume}$ and $\mathsf z$ are the total volume coefficient and
   the constant background coframe amplitude.
+
+  **Interpretation.** Keep the three gravitational contractions numbered. Name the bilinear contraction by its two array arguments. Name each coefficient by its density, including pair, spinor, compact and circle terms. Distinguish densitized inverse metric, spinor kinetic matrix, volume coefficient and background coframe amplitude.
+
 - $\mathsf h_{\mu\nu},\mathsf h$, $\mathsf H_+,\mathsf H_\times$, $R^{(1)}$, $\star$, $\zeta^\mu$:
   the linear metric perturbation, its trace, the two polarization amplitudes, the linear Riemann tensor,
   its dual and an infinitesimal coordinate displacement.
-- $\mathsf t$ is the perturbation parameter, $\mathsf y_{\alpha\mu}$ and $w^{(1)}_{\alpha\beta\mu}$
-  are the first-order coframe and connection coefficients. $\varGamma^\rho_{\mu\nu}$ denotes a
+
+  **Interpretation.** Name the linear metric change and its trace separately. Keep plus and cross polarizations distinct. Specify linear curvature, dual on the first index pair and coordinate displacement. Helicity is a rotation label.
+
+- $\mathsf t$ is the perturbation parameter, $\mathsf y_{\hat\alpha\mu}$ and $w_{\rm Lorentz}^{(1)}{}_{\hat\alpha\hat\beta\mu}$
+  are the first-order coframe and connection coefficients. ${\Gamma_{\rm coordinate}}^\rho_{\mu\nu}$ denotes a
   Christoffel symbol; $R^\rho{}_{\kappa\mu\nu}$, $R_{\mu\nu}$ and $R$ are the coordinate curvature,
   its Ricci tensor and its scalar, respectively.
+
+  **Interpretation.** Name perturbation parameter, coframe variation and connection variation. Use coordinate Christoffel coefficients, coordinate Riemann curvature, Ricci contraction and Ricci scalar. Keep the contraction order.
+
 - $\mathbf k_R$, $\mathfrak o$, $\mathfrak b$, $\mathfrak r$, $\mathfrak g$, $\mathfrak f$:
   the curvature coefficient of the broken action, the geometric vacuum coefficient, the flat spatial
   scale factor, the areal radius, the static mass length and the static lapse squared.
-  $\mathsf D^\mu$ is the curved Clifford matrix; $D_\mu^{(w)}$ is the torsion-free covariant derivative.
-- $m$, $\mathsf{chem}$, $\mathsf{mom}$, $r$, $r'$: the dark fermion mass, chemical
+  $\mathsf D^\mu$ is the curved Clifford matrix; $D_\mu^{(w_{\rm Lorentz})}$ is the torsion-free covariant derivative.
+
+  **Interpretation.** Use curvature coefficient, geometric vacuum coefficient, spatial scale, areal radius, mass length and lapse squared. Name the last pair curved Clifford matrix and torsion-free spin derivative.
+
+- $m_{28,\rm fermion}$, $\mu_{{\rm chemical},28}$, $\mathsf{mom}$, $r$, $r'$: the hidden doublet mass, chemical
   potential, Fermi momentum, energy from the Fermi surface and trial gap magnitude.
   $\mathsf{mom}'$ is the radial momentum integrated up to $\mathsf{mom}$.
   $\mathsf{mom}_0$ is its present reference value in the dilute-gas comparison.
   $r_1,r_2,r_3$ are the projected attraction, energy shell half-width and pairing
   density of states. $\mathsf{Energy}$, $\mathsf{Loop}$ and $\mathsf{Dens}$ are the
   positive mode energy, the fermion grand-potential shift and the pair density.
-- $\gamma^\mu_{\rm LL}$, $\gamma^{\rm ch}_{\rm LL}$ and $\mathcal G_\mu$:
-  the complex Dirac matrices, their chirality matrix and the spin connection on them.
-  $\Psi_a$ is the quantized spinor for hidden label $a$, $\bar\Psi_a$ is its Dirac
-  adjoint and $\Psi_a^*$ is the column of its component adjoints.
-  $\mathsf{Sing}$ is the invariant skew spin factor, $\mathsf{Pair}_{ab}$ is its
-  symmetric hidden pair matrix and $\mathsf{gp}$ is the local attraction.
+
+  **Interpretation.** Use doublet fermion mass, chemical potential, Fermi momentum, energy offset and trial excitation gap. Use radial integration momentum and reference Fermi momentum for the decorated momenta. Distinguish projected attraction, shell half-width and density of states. Name the three functions mode energy, fermion grand-potential change and anomalous pair density.
+
+- $\gamma^\mu_{\rm LL}$, $\gamma^{\rm ch}_{\rm LL}$ and $\Gamma_{{\rm spin},28,\mu}$:
+  the complex Dirac matrices, their Dirac chirality matrix and the spin connection on them.
+  $\widehat\Psi_{28,a}$ is the quantized spinor for hidden label $a$, $\overline{\widehat\Psi}_{28,a}$ is its Dirac
+  adjoint and $\widehat\Psi_{28,a}^*$ is the column of its component adjoints. The member indices run from one to two.
+  $B_{\rm spin}$ is the invariant skew spin factor, $\widehat P_{28,ab}$ is its
+  symmetric hidden pair matrix and $G_{28,\rm contact}$ is the local attraction.
   These are not the real classical spinor and prescribed pair field above.
-- $\mathsf{Wg}^j_\mu$ denotes the determinant-one hidden potentials, with
+
+  **Interpretation.** Keep the chiral Dirac matrices and chirality operator of the context. Use doublet spin connection, hidden-member Dirac operator field, adjoint row and column of component adjoints. Distinguish the spin pairing matrix, symmetric hidden-pair operator and contact strength.
+
+- $\mathsf{Wg}^{\iota}_\mu$ denotes the hidden $\mathrm{SU}(2)$ potentials, with
   coupling $\mathsf{gv}$. $\mathsf{Bg}_\mu$ and $\mathsf{Bg}_{\mu\nu}$ denote
   the common hidden phase potential and its field strength; $\mathsf{gf}$ is
-  its coupling. $\mathsf{Dark}_\mu$ is the combined hidden connection on the doublet.
+  its coupling. $A_{28,\rm hidden,\mu}$ is the combined hidden connection on the doublet.
   $\mathsf{nF}$ is the net proper dark fermion number density,
   $\mathsf{Jbg}^0$ is the additional hidden phase charge density including its
-  coupling, and $m_{\rm B}$ is the compensating species mass.
+  coupling, and $m_{\rm compensator}$ is the compensating species mass.
   $\mathsf{pC}$, $\mathsf{rhoC}$ and $\mathsf{Hcos}$ give the neutral medium's pressure,
   its total proper energy density and the rate of homogeneous expansion.
   $\mathsf{csC}^2$ is the squared speed of compression waves that preserve local neutrality.
-  $G_N$ is the Newton constant in the reduced Einstein equation.
+  $G_{\rm Newton}$ is the Newton constant in the reduced Einstein equation.
 
-::: {.symbol-definitions}
-<!-- symbols: begin check -->
+  **Interpretation.** Use gauge potentials of the hidden $\mathrm{SU}(2)$ subgroup and their coupling, common phase vector, phase curvature and coupling, combined doublet potential, net number density, background charge density, compensator mass, pressure, energy density, expansion rate, squared compression speed and Newton constant in that order.
+  The derivative $D_{28,\mu}$ acts on the quantum doublet. $U_{28,\rm hidden}$ is its unitary action. $X_{28,\rm hidden}$ is a generator in the stabilizer equation.
+
 | Name | Meaning | Definition |
 |------|----------|------------------|
-| GT01, ..., GT28 | the named checks of the gauge theory $\mathrm{Spin}(3,3)\times\mathrm{SU}(2)$ of the dark spinor | 28 checks: the eight components of the dark spinor and the group (Nash's matrices, the invariant form, the vector representation, the group $\mathrm{SU}(2)$ on the quaternions); the gauge covariant derivatives of the dark spinor, of a field in the Lie algebra, of a vector and of the pair field, and their covariance under exact local transformations; the field strengths, their change, the identity of Bianchi and their parts on the generators; the breaking: what the two breaking fields keep, the gauge in which they are constant, the frame and the metric that they make, the expansion of the metric in the eigenstates of the charge of $\gamma^5$, and what the pair field keeps; the Lagrangian in that gauge: the trace identities, the three gravitational terms, the determinant of the frame, the terms of the dark spinor and its masses, and the energy of the compact gauge fields; the field equations, every one written with gauge covariant derivatives, and the vacuum; the currents of the global symmetries and the variation of the metric by the frame; the plane waves of the dark spinor and of the gauge field of $\mathrm{SU}(2)$, and the graviton: its quadratic Lagrangian, its two helicities and their chirality |
-<!-- symbols: end -->
-:::
+| GT01, ..., GT28 | the named checks of the gauge theory $\mathrm{Spin}(3,3)\times\mathrm{SU}(2)$ of the classical split multiplet | 28 checks: the two blocks of the classical split multiplet and the group (Nash's matrices, the invariant form, the vector representation, the group $\mathrm{SU}(2)$ on the quaternions); the gauge covariant derivatives of the classical split multiplet, of a field in the Lie algebra, of a vector and of the pair field, and their covariance under exact local transformations; the field strengths, their change, the identity of Bianchi and their parts on the generators; the breaking: what the two breaking fields keep, the gauge in which they are constant, the frame and the metric that they make, the expansion of the metric in the eigenstates of the charge of $J_{\rm circle}$, and what the pair field keeps; the Lagrangian in that gauge: the trace identities, the three gravitational terms, the determinant of the frame, the terms of the classical split multiplet and its masses, and the energy of the compact gauge fields; the field equations, every one written with gauge covariant derivatives, and the vacuum; the currents of the global symmetries and the variation of the metric by the frame; the plane waves of the classical split multiplet and of the gauge field of $\mathrm{SU}(2)$, and the linear tensor wave and its quadratic Lagrangian, its two helicities and their curvature duality |

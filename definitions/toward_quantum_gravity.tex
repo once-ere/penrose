@@ -1,769 +1,305 @@
-\documentclass[aps,prd,twocolumn,superscriptaddress,nofootinbib,floatfix,longbibliography]{revtex4-2}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\usepackage[hidelinks]{hyperref}
-\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setlength{\emergencystretch}{3em}
-\sloppy
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Toward Quantum Gravity / 30 November}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Source claims without a project check are NOT COMPUTED}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\clearpage\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
 \begin{document}
-\title{Toward Quantum Gravity}
-\author{Patrick Lee Nash, Ph.D.}
-\affiliation{PROJECT QuantumGravity}
-\date{30 November 2026}
-\begin{abstract}
-We study the hypothesis that a hidden fermion field, the dark spinor,
-condenses into a superfluid of spin-zero pairs that could be dark
-matter, dark energy, or both. The dark spinor is an isodoublet of Dirac
-fields on the space-time M31 of the Lorentz super-loop, with gauge group
-SU(2) x U(1) x SU(2,2); SU(2,2) contains the Poincare group. A
-self-interaction Vds breaks the symmetry twice. An isovector
-pseudoscalar condensate leaves SL(2,C) x UNK x U(1)\_custodial, gives
-the dark spinor a mass and two isospin bosons masses, and leaves
-massless the zeugon, the only gauge boson that attracts a spin-zero
-pair. At finite density the pairs condense; three methods
-(Hubbard-Stratonovich, Cornwall-Jackiw-Tomboulis, Kohn-Sham) give the
-same gap, and a second Higgs mechanism leaves SL(2,C) x U(1)\_custodial.
-At the benchmark density Vds drives the pairing; at low density and in
-the vacuum the zeugon binds the pairs. An oscillating condensate dilutes
-like dust, the ground state sources no torsion, and the vacuum energy
-has the observed magnitude for a cutoff near 10 meV but the opposite
-sign. We re-derive E. A. Lord's gauge theory of gravitation and state
-what is not yet established.
-\end{abstract}
-\maketitle
-\tableofcontents
-
-\section{Introduction}\label{introduction}
-
-Most of the matter of the universe and most of its energy are not made
-of the particles of the Standard Model of particle physics. The
-\textbf{dark matter} clusters under gravity like ordinary matter but
-emits no light; the \textbf{dark energy} fills space uniformly and
-accelerates the expansion of the universe {[}1{]}. This article examines
-one hypothesis about both: that a hidden fermion field, which we call
-the \textbf{dark spinor}, forms pairs of total spin zero; that the pairs
-condense into a \textbf{superfluid}; and that this superfluid, or the
-massive particles that appear when it forms, is the dark matter, the
-dark energy, or both.
-
-The article is written for a reader who knows quantum mechanics, special
-relativity and the Dirac equation, and who meets the other notions here
-for the first time. Every term that such a reader may not know is
-defined where it first appears and again in the appendix
-``Definitions''; every symbol is listed in the appendix ``Symbols''. The
-programs that check every computed statement, in the Rust language, in
-Python and in the Wolfram Language, and their reports, are in the
-repository named in the Data Availability statement.
-
-The algebraic constructions behind the space-time M31 and the spinor
-charges go back to earlier work {[}9-12{]}; every result that this
-article uses is derived here in full.
-
-The plan is as follows. Section II defines the space-time M31 and its
-algebraic origin. Section III defines the dark spinor and its gauge
-group. Section IV gives the Lagrangian, the self-interaction Vds and the
-field equations. Section V shows the first breaking of the symmetry, at
-the level of the zeugon. Section VI computes the superfluid by three
-methods and the second breaking. Section VII couples the dark spinor to
-gravitation following E. A. Lord {[}2{]}. Section VIII discusses dark
-matter and dark energy, and Section IX summarizes what is established
-and what is not.
-
-\section{The space-time M31 and the Lorentz
-super-loop}\label{the-space-time-m31-and-the-lorentz-super-loop}
-
-\textbf{Quaternions.} The quaternions are the numbers
-\(q=q_0+q_1\mathrm i+q_2\mathrm j+q_3\mathrm k\) with real \(q_\mu\) and
-\(\mathrm i^2=\mathrm j^2=\mathrm k^2=\mathrm{ijk}=-1\). They are not
-commutative: \(\mathrm{ij}=\mathrm k\) but \(\mathrm{ji}=
--\mathrm k\). The \textbf{complexified quaternions} (bi-quaternions)
-allow complex \(q_\mu\); they are represented faithfully by complex
-\(2\times2\) matrices, \(\mathrm i\mapsto-i\sigma_1\),
-\(\mathrm j\mapsto-i\sigma_2\), \(\mathrm k\mapsto-i\sigma_3\), with the
-Pauli matrices \(\sigma_a\).
-
-\textbf{Octonions and loops.} The octonions have a basis
-\(e_0=1,e_1,\dots,e_7\) with \(e_a^2=-1\) and, in one standard
-convention, \(e_ae_b=e_c\) for the cyclic triples \((a,b,c)\) =
-\((1,2,4)\), \((2,3,5)\), \((3,4,6)\), \((4,5,7)\), \((5,6,1)\),
-\((6,7,2)\), \((7,1,3)\) (and \(e_be_a=-e_c\)). They are not
-associative: \((e_1e_2)e_3=e_4e_3=-e_6\), while
-\(e_1(e_2e_3)=e_1e_5=+e_6\). A \textbf{loop} is a set with a product
-that has a unit element and unique solutions \(x\), \(y\) of \(a x=b\)
-and \(y a=b\), but need not be associative; a group is an associative
-loop. A \textbf{Moufang loop} is a loop in which \((xy)(zx)=x((yz)x)\)
-for all \(x,y,z\); the octonions of length one form a Moufang loop that
-is not a group. A \textbf{super-loop}, in the author's sense, is a loop
-whose elements contain, besides a Lie group, further directions that
-transform as spin one-half under that group; the \textbf{Lorentz
-super-loop} is the super-loop of the complexified octonions whose
-Lie-group part is \(\mathrm{SL}(2,\mathbb C)\), the unit bi-quaternions.
-
-\textbf{M31.} A point of M31 is the Hermitian matrix
-\(X=x^0\mathbb 1_2+x^1\sigma_1+x^2\sigma_2+x^3\sigma_3\), with
-\(\det X=(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2\), the interval of special
-relativity: three space directions and one time direction, metric
-\(\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)\). A unit bi-quaternion
-\(S\in\mathrm{SL}(2,\mathbb C)\) acts by \(X\to SXS^\dagger\) and
-preserves \(\det X\): it is a Lorentz transformation. Example:
-\(S=\mathrm{diag}(e^{\eta/2},
-e^{-\eta/2})\) maps \((x^0,x^3)\) to
-\((x^0\cosh\eta+x^3\sinh\eta,\ x^0\sinh\eta+x^3\cosh\eta)\), a boost
-along \(x^3\).
-
-\textbf{Spinors and spinor charges.} A two-component spinor transforms
-as \(\phi\to S\phi\). A \textbf{Dirac spinor} is a pair of two-component
-spinors of opposite chirality (left-handed, \(\phi\to S\phi\);
-right-handed, \(\chi\to(S^\dagger)^{-1}\chi\)), with the Dirac matrices
-\(\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix}\),
-\(\sigma^\mu=(\mathbb 1_2,
-\sigma_a)\), \(\bar\sigma^\mu=(\mathbb 1_2,-\sigma_a)\). An
-\textbf{isodoublet} is a pair of fields labelled \(\mathrm u\) and
-\(\mathrm d\) that an SU(2) group (isospin) rotates into each other; an
-\textbf{isovector} (isospin triplet) is a triple that the same group
-rotates like a vector. An isodoublet of Dirac spinors has \(2\times4=8\)
-components: these are the \textbf{eight spinor charges} that the Lorentz
-super-loop attaches to each point of M31.
-
-\section{The dark spinor and its gauge
-group}\label{the-dark-spinor-and-its-gauge-group}
-
-\textbf{Definition.} The \textbf{dark spinor} \(\Upsilon_{\rm ds}\) is
-an isodoublet of quantized four-component Dirac fields on M31, whose
-components are complex-valued \textbf{Grassmann} operators (operators
-that anticommute, so that two dark spinors cannot occupy the same
-state). It has a mass \(m\ge0\), which may be zero, and a
-self-interaction (Section IV).
-
-\textbf{The gauge group.} A \textbf{gauge group} is a group of
-transformations that may be chosen independently at each point;
-invariance under it requires one \textbf{gauge field} (a vector field)
-for each of its generators, whose quanta are the gauge bosons. A Lie
-group is \textbf{compact} when its elements form a closed and bounded
-set (rotations, phases); the Lorentz group is not compact. We take
-
-\begin{widetext}
-$$G=\mathrm{cg}\times\mathrm{ncg},\qquad \mathrm{cg}=\mathrm{SU}(2)_{\rm I}\times\mathrm U(1)_{\rm N},\qquad
-\mathrm{ncg}=\mathrm{SU}(2,2).$$
-\end{widetext}
-
-\(\mathrm{SU}(2)_{\rm I}\) rotates the isospin index (generators
-\(T_a=\tfrac12\sigma_a\)); \(\mathrm U(1)_{\rm N}\) multiplies the dark
-spinor by a phase (fermion number \(N\)). SU(2,2) is the group of
-complex \(4\times4\) matrices \(U\) of determinant one with
-\(U^\dagger\gamma^0U=\gamma^0\); it preserves
-\(\bar\psi\psi=\psi^\dagger\gamma^0\psi\) and acts on the four Dirac
-components. Its 15 generators are the Lorentz generators
-\(L_{\mu\nu}=\tfrac14[\gamma_\mu,\gamma_\nu]\), the translations
-\(P_\mu=i\gamma_\mu P_{\rm L}\), the special conformal generators
-\(K_\mu=i\gamma_\mu P_{\rm R}\) and the dilation \(D=\tfrac12\gamma_5\),
-with \(P_{\rm L,R}=\tfrac12(\mathbb 1\mp\gamma_5)\),
-\(\gamma_5=i\gamma^0\gamma^1\gamma^2\gamma^3\). Because
-\(P_\mu P_\nu=0\), the translations commute and
-\(\exp(a^\mu P_\mu)=\mathbb 1+a^\mu P_\mu\); with the Lorentz generators
-they form the Poincare algebra, so \textbf{ncg contains the Poincare
-group} (more precisely its double cover; the reflections of O(3,1) act
-as discrete symmetries, not as gauge transformations). The trace form
-\(\mathrm{tr}(XY)\) on the generators has 8 positive and 7 negative
-directions: SU(2,2) is not compact, and its action on the four
-components is not unitary. The two factors act on different indices and
-commute: \(G\) is a direct product of dimension 19.
-
-\textbf{The gauge-covariant derivative} is
-\(D_\mu\Upsilon_{\rm ds}=(\partial_\mu-ig_{\rm I}W^a_\mu T_a-ig_{\rm N}B_\mu-
-\mathcal A^A_\mu X_A)\Upsilon_{\rm ds}\), with the gauge fields
-\(W^a_\mu\), \(B_\mu\), \(\mathcal A^A_\mu\) of the three factors. Under
-\(\Upsilon_{\rm ds}\to g(x)\Upsilon_{\rm ds}\) the whole connection
-\(\mathbb A_\mu\) changes to \(g\mathbb A_\mu g^{-1}-
-(\partial_\mu g)g^{-1}\), and then
-\(D_\mu\Upsilon_{\rm ds}\to gD_\mu\Upsilon_{\rm ds}\). The fields of the
-Standard Model are singlets of cg (this is what ``dark'' means here):
-for each of the three generations the covariant derivative is the usual
-one,
-\(D_\mu f=(\partial_\mu-\Sigma_\mu-ig_3G^A_\mu t^A-ig_2W'^a_\mu\tau^a-ig_1YB'_\mu)f\),
-where \(\Sigma_\mu\) is the spin connection; the dark spinor and the
-Standard Model interact only through gravitation.
-
-\section{The Lagrangian, the potential Vds and the field
-equations}\label{the-lagrangian-the-potential-vds-and-the-field-equations}
-
-The Lagrangian density is
-
-\begin{widetext}
-$$\mathcal L=\bar\Upsilon_{\rm ds}(i\gamma^\mu D_\mu-m)\Upsilon_{\rm ds}-V_{\rm ds}-\tfrac14W^a_{\mu\nu}W^{a\mu\nu}
--\tfrac14B_{\mu\nu}B^{\mu\nu}+(\text{gravitational sector}),$$
-\end{widetext}
-
-with the quadratic term \(m\bar\psi\psi\) and the quartic potential
-
-\begin{widetext}
-$$V_{\rm ds}=-G_S(\bar\psi\psi)^2-G_A\kappa^{AB}\sum_aJ^a_AJ^a_B-G_D\sum_a\Phi^{a\dagger}H\Phi^a$$
-\end{widetext}
-
-(we write \(\psi\) for \(\Upsilon_{\rm ds}\)). Here
-\(J^a_A=i\bar\psi(X_A\otimes\tau_a)\psi\) are isovector currents of
-SU(2,2), \(\kappa^{AB}\) the inverse of the trace form; \(\Phi^a\)
-collects the six pairs
-\(\psi^{\rm T}(b_j\otimes i\sigma_2\sigma_a)\psi\) with
-\(b=(C,C\gamma_5,C\gamma^\mu\gamma_5)\), \(C=i\gamma^2\gamma^0\); and
-\(H=\mathrm{diag}(-1,1,1,-1,-1,-1)\) is the unique (up to a factor)
-Hermitian form on the six pairs that SU(2,2) leaves invariant. A
-\textbf{spin-zero pair} must be an isospin triplet: by the
-anticommutation of the components, \(\psi^{\rm T}\mathcal M\psi\) keeps
-only the antisymmetric part of \(\mathcal M\). For example
-\(\psi^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_3)\psi=-2\psi_{\mathrm u}^{\rm T}C\gamma_5\psi_{\mathrm d}\)
-binds one \(\mathrm u\) and one \(\mathrm d\).
-
-\textbf{Field equations.} The Euler-Lagrange equation with respect to
-\(\bar\psi\) (left derivative) is
-
-\begin{widetext}
-$$(i\gamma^\mu D_\mu-m)\psi+2G_S(\bar\psi\psi)\psi+2G_P(\bar\psi i\gamma_5\tau_3\psi)i\gamma_5\tau_3\psi
-+2G_D\sum_a\big[(A^a_{\rm P}\bar\psi^{\rm T})\Phi^a_{\rm P}-(A^a_{\rm S}\bar\psi^{\rm T})\Phi^a_{\rm S}\big]+\dots=0,$$
-\end{widetext}
-
-written for the Lorentz-scalar channels, with \(G_P=G_A/4\) and
-\(A^a=\gamma^0M^{a\dagger}\gamma^0\) the matrices of the conjugate
-pairs. Each term was verified in an exact Grassmann algebra of sixteen
-generators by two independent programs. Three analytic solutions: free
-plane waves of mass \(m\); plane waves of mass
-\(M=\sqrt{(m+\sigma)^2+\pi^2}\) in a constant scalar and pseudoscalar
-background, obtained by the rotation
-\(\psi=e^{-i\vartheta\gamma_5\tau_3/2}\chi\); and the static field
-\(g q\,e^{-m_Vr}/(4\pi r)\) of a point charge of the dark sector, which
-attracts opposite charges.
-
-\section{The first breaking: the zeugon
-level}\label{the-first-breaking-the-zeugon-level}
-
-\textbf{Spontaneous symmetry breaking} occurs when the laws are
-symmetric but the ground state is not. To see it in Vds we use the
-\textbf{Hubbard-Stratonovich} identity \(G O^2=-s^2/(4G)-sO\) at
-\(s=-2GO\), which trades each quartic term for a coupling to a boson
-field. With the scalar mean field \(\sigma\) and the isovector
-pseudoscalar mean field \(\pi\) along the isospin axis 3, and a sharp
-cutoff \(\Lambda\) on the momentum, the energy density of the vacuum is
-the \textbf{effective potential}
-
-\begin{widetext}
-$$V(\sigma,\pi)=\frac{\sigma^2}{4G_S}+\frac{\pi^2}{4G_P}-4\big[I(M)-I(0)\big],\qquad
-I(M)=\frac1{2\pi^2}\int_0^\Lambda k^2\sqrt{k^2+M^2}\,dk .$$
-\end{widetext}
-
-For \(G_P\) above the \textbf{critical coupling}
-\(G_c=\pi^2/(2\Lambda^2)\)=4.9348022005 \(\Lambda^{-2}\) and
-\(G_P>G_S\), the minimum lies at \(\pi_0=M_0\neq0\): for \(m=0\),
-\(G_P=1.2G_c\), \(G_S=0.8G_c\), \(M_0\)=0.3656043945 \(\Lambda\) and
-\(V_{\min}\)=-4.581435e-4 \(\Lambda^4\). The potential is a double well
-along \(\pi\) (a ``Mexican hat'' tilted toward the pseudoscalar
-direction); the dark spinor acquires the mass \(M_0\) although \(m=0\).
-
-The condensate \(\langle\bar\psi i\gamma_5\tau_3\psi\rangle\) is
-unchanged by the Lorentz generators, by \(D\), by \(T_3\) and by \(N\),
-and changed by \(P_\mu\), \(K_\mu\), \(T_1\), \(T_2\). The gauge group
-therefore breaks to
-
-\begin{widetext}
-$$\mathrm{SL}(2,\mathbb C)\times\mathrm{UNK}\times\mathrm U(1)_{\rm custodial},\qquad \mathrm U(1)_{\rm custodial}=
-\mathrm U(1)_{T_3},\quad \mathrm{UNK}\supset\mathrm{SO}(1,1)_D\times\mathrm U(1)_{\rm N},$$
-\end{widetext}
-
-an algebra of dimension 9. In the \textbf{Higgs mechanism}, a gauge
-field of a broken generator absorbs the would-be massless
-\textbf{Goldstone mode} of that generator and becomes massive: \(W^1\),
-\(W^2\) become massive vector bosons. In the variables \(\chi\) of
-ordinary mass, \(\psi=e^{-i\pi\gamma_5\tau_3/4}\chi\), they couple to
-the axial currents \(\mp\bar\chi\gamma^\mu\gamma_5\tau_{2,1}\chi\),
-which the mass does not conserve; the energy of the vacuum in a constant
-potential of \(W^1\) gives \(m_{W^1}^2=m_{W^2}^2=g_{\rm I}^2f_W^2\) with
-\(f_W^2=(M_0^2/2\pi^2)\int_0^\Lambda k^2(k^2+M_0^2)^{-3/2}dk\), so
-\(m_{W^{1,2}}\)=0.073234\(\,\Lambda\) for \(g_{\rm I}=1\). \(W^3\), the
-\textbf{zeugon}, couples to the conserved vector current
-\(\bar\chi\gamma^\mu\tau_3\chi\) and stays massless: the unbroken gauge
-symmetry \(\mathrm U(1)_{\rm custodial}\) protects its mass. (A
-\textbf{custodial symmetry} is a symmetry that survives the breaking and
-protects a property of the spectrum; in the Standard Model it fixes the
-ratio of the masses of the W and Z bosons.) The broken generators
-\(P_\mu\), \(K_\mu\) belong to the gravitational sector (Section VII).
-
-\textbf{The zeugon attracts.} Exchange of a vector boson between charges
-\(q_1,q_2\) gives the potential \(\propto+q_1q_2/r\). In the
-\(\mathrm{u}\)-\(\mathrm{d}\) pair,
-\(\langle t_3^{(1)}t_3^{(2)}\rangle\)=-1/4, while
-\(\langle t_1^{(1)}t_1^{(2)}\rangle=\langle t_2^{(1)}t_2^{(2)}\rangle\)=1/4:
-the zeugon is the one gauge boson that attracts the two members of the
-pair; \(W^{1,2}\) and the fermion-number boson repel, and after the
-first breaking \(W^{1,2}\) are massive, so their repulsion has a finite
-range. The charge \(T_3\) is a charge of the dark sector, not the
-electric charge.
-
-\section{The superfluid: three methods and the second
-breaking}\label{the-superfluid-three-methods-and-the-second-breaking}
-
-In the vacuum of the first breaking,
-\(\psi=e^{-i\pi\gamma_5\tau_3/4}\chi\) with \(\chi\) of ordinary mass
-\(M\); this rotation leaves the \(\mathrm u\)-\(\mathrm d\) pairs
-unchanged. At finite density (chemical potential \(\mu>M\), Fermi
-momentum \(k_F=\sqrt{\mu^2-M^2}\)=0.4757451279 \(\Lambda\) for
-\(\mu\)=0.60 \(\Lambda\)) the attraction in the pair channel
-\(\Phi=\chi^{\rm T}(C\gamma_5\otimes i\sigma_2\sigma_3)\chi\) (spin
-zero, s wave, \(T_3=0\)), with strength \(G=G_D+G_Z\)=3.155906
-\(\Lambda^{-2}\), binds \textbf{Cooper pairs}, and the pairs condense:
-\textbf{Fermi-Dirac condensation}. The \textbf{order parameter} is the
-pair field \(\Delta\propto\langle\Phi\rangle\); its size measures the
-condensate.
-
-\textbf{Quasiparticles.} In the Nambu-Gorkov form (particles and holes
-in one 16-component column) the excitations of the paired state, the
-\textbf{quasiparticles}, have energies
-\(E_\mp=\sqrt{(\varepsilon_k\mp\mu)^2+4\Delta^2}\),
-\(\varepsilon_k=\sqrt{k^2+M^2}\), each four times; three programs verify
-this spectrum (by diagonalization, by null spaces without
-diagonalization, and in the Wolfram Language).
-
-\textbf{Three methods.} (i) \textbf{Hubbard-Stratonovich:} the effective
-potential \(\Omega_{\rm HS}(\Delta)=\Delta^2/G-2\sum_k[(E_--
-|\varepsilon_k-\mu|)+(E_+-(\varepsilon_k+\mu))]\), minimized by the gap
-equation \(1/G=4\sum_k(1/E_-+1/E_+)\). (ii)
-\textbf{Cornwall-Jackiw-Tomboulis} {[}3{]}: the effective action as a
-functional of the full propagator; at two loops for the contact
-attraction, \(\Gamma_{\rm CJT}(\Delta_t)=E_g-2\Delta_tF-GF^2\) with the
-anomalous density \(F=\langle\Phi\rangle\). The identity
-\(\Omega_{\rm HS}-\Gamma_{\rm CJT}=(\Delta+GF)^2/G\) shows that both are
-stationary at the same gap with the same value. (iii) \textbf{Kohn-Sham}
-{[}4{]}: the energy as a functional of \(F\),
-\(T_s[F]-GF^2+\lambda F^4\); the Kohn-Sham equation
-\(\Delta_s=-GF+2\lambda F^3\); for \(\lambda=0\) it coincides with CJT,
-and \(\lambda\) (a change of the Kohn-Sham potential) lowers the gap.
-
-\textbf{Results.} All three methods give the ground state with
-\(\Delta_0\)=0.06402055, energy density \(\Omega_0\)=-2.409218e-4
-\(\Lambda^4\) below the unpaired gas, and the \textbf{gap}
-\(2\Delta_0\)=0.12804111 \(\Lambda\): the first excited state is one
-quasiparticle at \(k_F\) with this energy. For \(\mu>M\) any attraction
-pairs the dark spinors (the Cooper instability). The \textbf{effective
-Lagrangian} of the superfluid, to second order in derivatives, is
-
-\begin{widetext}
-$$\mathcal L_{\rm eff}=Z_t|D_t\Delta|^2-Z_s|D_i\Delta|^2-V_{\rm eff}(|\Delta|),$$
-\end{widetext}
-
-the \textbf{kinetic part} with
-\(Z_t=\sum_k(E_-^{-3}+E_+^{-3})\)=1.802051 and \(Z_s\) =0.539903 (from
-the energy of a phase-twisted condensate), and the \textbf{potential
-part} \(V_{\rm eff}=\Omega_{\rm HS}\), with its minimum on the circle
-\(|\Delta|=\Delta_0\): a Mexican hat. The phase oscillation (the
-Goldstone mode) travels at \(v_s=\sqrt{Z_s/Z_t}\)=0.547361; the
-oscillation of the size of the condensate, the \textbf{amplitude mode},
-has frequency 0.256079 \(\Lambda\), twice the gap. At the level of the
-mean field the three effective Lagrangians share their kinetic parts at
-the minimum and differ in their potential parts away from it.
-
-\textbf{The second breaking.} The pair has \(N=2\) and is moved by
-\(D\); it has \(T_3=0\). It breaks \(\mathrm U(1)_{\rm N}\) and the
-dilations, and the fermion-number boson acquires the mass
-\(m_B\)=0.039916 \(\Lambda\) (for \(g_N=0.3\)) by the second Higgs
-mechanism; the pair also adds \(m_{W,\rm pair}\)=0.066526 \(\Lambda\) to
-the masses of \(W^{1,2}\). The surviving group is
-\(\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}\), and the
-zeugon remains massless. In the benchmark the zeugon supplies
-\(G_Z\)=0.155906 of the pair strength \(G\) (assumed masses of the other
-vectors). With computed masses (Debye screening of the zeugon,
-\(m_D\)=0.1203 \(\Lambda\); \(m_W\)=0.0989 \(\Lambda\)) and the axial
-coupling of \(W^{1,2}\), whose exchange in the spin-zero pair is twice
-as strong as that of a vector-coupled boson, the gauge bosons together
-repel (-0.5441 against \(G_D\)=3.0000): at this density the pairing is
-driven by Vds. The zeugon dominates only at low density,
-\(k_F<k_F^*\)=0.014887 \(\Lambda\), where its attraction grows while the
-repulsion of \(W^{1,2}\) saturates. The exchange of the absorbed
-Goldstone mode adds a contact term whose relation to Vds (double
-counting) is not yet settled. In the vacuum, where nothing screens the
-zeugon, it binds a u-d pair of spin zero with the Coulomb strength
-\(\alpha_{\rm net}=(g_{\rm I}^2/4-g_N^2)/(4\pi)\)=0.012732 (attractive
-for \(g_N<g_{\rm I}/2\)) and binding energy -1.4295e-5 \(\Lambda\)
-(radial Schroedinger equation, reduced mass \(M_0/2\), with the
-short-range repulsion of \(W^{1,2}\)): at low density the superfluid is
-a Bose-Einstein condensate of pairs bound by the zeugon.
-
-\section{Gravitation: Lord's gauge
-theory}\label{gravitation-lords-gauge-theory}
-
-E. A. Lord {[}2{]} showed that the freedom to change the representation
-of the Dirac matrices, made local, requires a connection, and that its
-non-linear completion is the affine connection of general relativity. We
-re-derived his Section 4 and checked each equation against his
-definitions with three programs. The equations (4.3)-(4.5), (4.24),
-(4.25), (4.43), (4.45) and (4.46) hold as printed; four do not follow
-from his definitions as printed: the inhomogeneous term of the
-transformation of the spinor connection must be
-\(+(\partial_a\mathbb S)\mathbb S^{-1}\) (his (4.14), (4.31)); the
-transformation of the Yang-Mills fields carries the factor \(-1/(4g)\)
-(his (4.16), (4.32)); the frame coefficients are
-\(\mathcal C_{ba}{}^e=2g\,a_{ab}{}^e+\tfrac14\mathrm{tr}[(\partial_a\gamma_b)\gamma^e]\)
-(his (4.20)); and the curvature of the spinor connection is
-\(\tfrac14R_{\mu\nu\rho\sigma}\gamma^{\rho\sigma}\) with the summation
-convention (his (4.48)). None of these changes his conclusions.
-
-In the gauge where the Dirac matrices are constant, Lord's local group
-of changes of representation is exactly the local SL(2,C) that acts on
-the spinor index of the dark spinor and on the frame index of the
-\textbf{tetrad} \(e_a{}^\mu\) (four reference vectors at each point,
-with \(g^{\mu\nu}=e_a{}^\mu e^{a\nu}\)). The dark spinor in a curved
-space-time obeys \((i\gamma^ae_a{}^\mu\mathcal D_\mu-M)\chi=0\) with
-\(\mathcal D_\mu=\partial_\mu-\Sigma_\mu-\dots\) and the \textbf{spin
-connection} \(\Sigma_\mu=-\tfrac14\omega_{\mu ab}\gamma^{ab}\), which
-our programs confirm is the connection that keeps the Dirac matrices
-covariantly constant. In our gauge group this SL(2,C) is the Lorentz
-part of SU(2,2), and the gauge fields of the broken generators
-\(P_\mu\), \(K_\mu\) of the first breaking are candidates for the
-tetrad, in the manner of MacDowell and Mansouri {[}5{]} and Stelle and
-West {[}6{]}. The dynamics of this gravitational sector is not yet
-computed. Three parts are: (i) in a flat
-Friedmann-Lemaitre-Robertson-Walker (FLRW) universe, an oscillating
-condensate dilutes like pressureless matter (Section VIII); (ii)
-\textbf{torsion}: with an independent connection (Einstein-Cartan, or
-Lord's theory before its torsion-free condition) the torsion is fixed
-algebraically by the spin density, the axial current
-\(J_5^\mu=\bar\psi\gamma^\mu\gamma_5\psi\) (unchanged by the stage-I
-rotation), and eliminating it adds the contact term
-\(-(3\pi G/2)J_{5\mu}J_5^\mu\). In the spin-zero ground state
-\(\langle J_5^\mu\rangle=0\) (computed from the Nambu-Gorkov matrix and
-forced by rotation and parity), so the condensate is no source of
-torsion; torsion appears only with excitations that carry spin, and its
-contact term is suppressed by Newton's constant. (iii) a static example:
-a cold, self-gravitating ball of condensed pairs is, in the Newtonian
-limit, the ground state of the Schroedinger-Poisson equations; its
-radius containing 99 per cent of the mass is
-\(R_{99}=c_{99}\hbar^2/(GM_{\rm b}m^2)\) with \(c_{99}\)=9.948 for a
-ball of mass \(M_{\rm b}\) made of pairs of mass \(m\).
-
-\section{Dark matter and dark energy}\label{dark-matter-and-dark-energy}
-
-\textbf{Dark energy.} A uniform Lorentz-invariant condensate has the
-energy-momentum tensor \(T_{\mu\nu}=-\rho_{\rm vac}g_{\mu\nu}\), the
-equation of state of a \textbf{cosmological constant}. Both
-condensations computed here lower the energy (\(V_{\min}<0\),
-\(\Omega_0<0\)): by themselves they give a negative contribution to the
-vacuum energy, the wrong sign for the observed dark energy. A positive
-dark energy would need a positive offset of the zero of the vacuum
-energy (the cosmological constant problem, which this model does not
-solve), a metastable state, or a condensate that changes in time; none
-of these is established here.
-
-\textbf{An estimate of the cosmological constant.} We combine the
-condensation energy with the zero-point energy that quantum field theory
-assigns to the vacuum. With a momentum cutoff \(\Lambda\), each massless
-degree of freedom contributes \(\pm\Lambda^4/(16\pi^2)\) (plus for
-bosons, minus for fermions), so \(\rho_{\rm vac}=c\,\Lambda^4\) with
-\(c=(N_B-N_F)/(16\pi^2)+V_{\min}\). In the dark sector the four massless
-vectors of SU(2) x U(1) (\(N_B=8\)) and the isodoublet of Dirac fields
-(\(N_F=8\)) cancel the \(\Lambda^4\) term exactly, and
-\(c_{\rm dark}=V_{\min}\)=-4.5814e-4. The observed density
-\(\rho_\Lambda\)=(2.2404 meV)\(^4\) {[}1{]} is matched in magnitude for
-\(\Lambda_*\)=15.313 meV; adding the Standard Model (\(N_B-N_F=-62\))
-gives \(c_{\rm all}\)=-3.9308e-1 and \(\Lambda_*\)=2.829 meV, while a
-cutoff at the Planck mass overshoots by \(10^{122.5}\) {[}13{]}. Both
-estimates are negative: the magnitude is natural for a cutoff of order
-10 meV, but the sign is opposite to the observed one, so the
-condensation alone does not explain the dark energy. The superfluid
-energy \(\Omega_0\) belongs to matter at finite density, not to the
-vacuum, and is not included; the zero-point terms of the massive
-\(W^{1,2}\) (order \(m_W^2\Lambda^2\)) are not yet included.
-
-\textbf{Dark matter.} A homogeneous oscillation of the pair condensate
-about its ground state has the averaged equation of state
-\(w\)=-0.000211 for a small amplitude (-0.02316 after a quench to half
-the ground-state value), and in a flat FLRW universe its energy density
-dilutes as \(a^{-3}\): it behaves like cold, pressureless matter. The
-candidates are also the massive particles of the two breakings: the
-vectors \(W^{1,2}\), the fermion-number boson and the dilation field;
-the amplitude mode; the gapped quasiparticles; and bound pairs. Each is
-dark (no Standard Model charge) and couples to ordinary matter only
-through gravity. The massless zeugon would be dark radiation, bounded by
-the measured number of relativistic species. Their stability, production
-in the early universe, relic density and self-interaction are not yet
-computed; we list them as the tests that the hypothesis must pass.
-
-\section{Summary}\label{summary}
-
-Established, with programs in three languages: the gauge group and its
-two-stage breaking to SL(2,C) x U(1)\_custodial; the zeugon as the only
-attractive gauge boson, massless and protected by U(1)\_custodial; the
-field equations of the dark spinor; the first breaking by Vds with a
-dynamical mass; the superfluid by three methods with the same gap, its
-quasiparticles, its effective Lagrangian, its amplitude mode and the
-masses of the second Higgs mechanism; Lord's gauge theory of gravitation
-with corrected equations and its identification with the Lorentz part of
-the gauge group; the masses of \(W^{1,2}\) at the first breaking; the
-share of each gauge boson in the pairing with computed masses (at the
-benchmark density the gauge bosons together repel and Vds drives the
-pairing; the zeugon dominates at low density and binds spin-zero pairs
-in the vacuum); the evolution of the pair field in time; the dust-like
-dilution of an oscillating condensate in a flat FLRW universe; the
-absence of a torsion source in the ground state; a static
-self-gravitating ball of pairs (Newtonian); and an estimate of the
-vacuum energy whose magnitude matches the observed dark energy for a
-cutoff of order 10 meV but whose sign is negative. Not established: the
-gravitational dynamics of the broken non-compact gauge fields, a
-relativistic self-gravitating example, the relic abundance, the status
-of the contact term of the absorbed Goldstone mode, and any quantitative
-identification with dark matter or dark energy; the sign of the vacuum
-energy argues against the condensate as dark energy by itself.
-
-See Supplemental Material at {[}URL will be inserted by publisher{]} for
-the derivations in full, the programs and their reports.
-
-\textbf{Data Availability.} The programs, their reports and the
-documents are openly available in the repository
-https://github.com/once-ere/qg.
-
-\section{Appendix A: Definitions}\label{appendix-a-definitions}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Amplitude mode:} the oscillation of the size of a condensate
-  about its value in the ground state (the analogue of the Higgs
-  particle).
-\item
-  \textbf{Chirality, left and right chiral:} the two eigenspaces of
-  \(\gamma_5\); a left-chiral (right-chiral) spinor transforms as
-  \(\phi\to S\phi\) (\(\chi\to(S^\dagger)^{-1}\chi\)) under SL(2,C).
-\item
-  \textbf{Clifford algebra:} the algebra generated by matrices with
-  \(\gamma^\mu\gamma^\nu+\gamma^\nu\gamma^\mu=2\eta^{\mu\nu}\).
-\item
-  \textbf{Change of representation:} the replacement
-  \(\gamma^\mu\to S\gamma^\mu S^{-1}\), \(\psi\to S\psi\), which leaves
-  the Dirac equation unchanged.
-\item
-  \textbf{Compact group:} a Lie group whose elements form a closed and
-  bounded set.
-\item
-  \textbf{Composite scalar:} a spin-zero field built from a product of
-  fermion fields, such as a pair.
-\item
-  \textbf{Condensate:} a macroscopic number of bosons (here pairs) in
-  one quantum state; its expectation value is non-zero.
-\item
-  \textbf{Connection:} the field in a covariant derivative that compares
-  quantities at neighbouring points.
-\item
-  \textbf{Cooper pair:} a bound pair of fermions formed by an attraction
-  in the presence of a filled Fermi sea.
-\item
-  \textbf{Cornwall-Jackiw-Tomboulis method:} computation of the energy
-  as a functional of the full propagator, including its anomalous (pair)
-  part.
-\item
-  \textbf{Cosmological constant:} a constant energy density of empty
-  space, with equation of state \(p=-\rho\).
-\item
-  \textbf{Custodial symmetry:} a symmetry that survives a breaking and
-  protects a property of the spectrum; here \(\mathrm U(1)_{T_3}\),
-  which keeps the zeugon massless.
-\item
-  \textbf{Dark energy, dark matter:} the uniform component that
-  accelerates the expansion; the clustering component that emits no
-  light.
-\item
-  \textbf{Dark spinor:} the isodoublet of quantized Dirac fields of the
-  hidden sector studied here.
-\item
-  \textbf{Effective potential:} the energy density of the vacuum as a
-  function of constant mean fields.
-\item
-  \textbf{Equation of state:} the ratio \(w=p/\rho\) of pressure to
-  energy density.
-\item
-  \textbf{Fermi-Dirac condensation:} the condensation of pairs of
-  fermions into one state.
-\item
-  \textbf{Gap:} the smallest energy needed to create an excitation of
-  the paired state.
-\item
-  \textbf{Gauge group, gauge-covariant derivative:} a group of local
-  transformations; the derivative that transforms like the field.
-\item
-  \textbf{Goldstone mode:} the massless oscillation along a direction of
-  a broken continuous symmetry.
-\item
-  \textbf{Graviton:} the quantum of the gravitational field, of helicity
-  \(\pm2\).
-\item
-  \textbf{Helicity:} the component of the spin along the momentum.
-\item
-  \textbf{Higgs mechanism:} a gauge field of a broken generator absorbs
-  the Goldstone mode and becomes massive.
-\item
-  \textbf{Hubbard-Stratonovich method:} the replacement of a quartic
-  interaction by a boson field.
-\item
-  \textbf{Kohn-Sham method:} density-functional theory with an auxiliary
-  system of non-interacting particles.
-\item
-  \textbf{Lorentz super-loop, M31, Moufang loop, super-loop, spinor
-  charge:} Section II.
-\item
-  \textbf{Mean field:} the replacement of a fluctuating product of
-  fields by expectation values.
-\item
-  \textbf{Order parameter:} a quantity that vanishes in the symmetric
-  state and not in the broken one.
-\item
-  \textbf{Quasiparticle:} an excitation of an interacting system that
-  behaves like a particle.
-\item
-  \textbf{Singlet, spin-zero (S = 0) pair:} invariant under a group; a
-  pair of total spin zero.
-\item
-  \textbf{Spin connection:} the connection of the local Lorentz group
-  acting on spinors and frames.
-\item
-  \textbf{Spontaneous symmetry breaking:} a ground state less symmetric
-  than the laws.
-\item
-  \textbf{Superfluid:} a condensate that flows without friction.
-\item
-  \textbf{Tetrad (vierbein):} four orthonormal reference vectors at each
-  point.
-\item
-  \textbf{Vacuum energy:} the energy density of the ground state.
-\item
-  \textbf{Zeugon:} the gauge boson of \(\mathrm U(1)_{\rm custodial}\),
-  which attracts the two dark spinors of a pair.
-\end{itemize}
-
-\section{Appendix B: Symbols}\label{appendix-b-symbols}
-
-\begin{itemize}
-\tightlist
-\item
-  \(\Upsilon_{\rm ds}\), \(\psi\), \(\chi\): dark spinor; the same; in
-  the variables of ordinary mass
-\item
-  \(\mathrm u\), \(\mathrm d\): the two members of the isodoublet
-\item
-  \(\eta_{\mu\nu}\), \(X\), \(x^\mu\): metric of M31; point as a
-  Hermitian matrix; coordinates
-\item
-  \(\sigma_a\), \(\gamma^\mu\), \(\gamma_5\), \(C\), \(P_{\rm L,R}\):
-  Pauli, Dirac and chirality matrices; charge conjugation; projectors
-\item
-  \(G\), cg, ncg: gauge group, compact factor, non-compact factor
-\item
-  \(T_a\), \(N\), \(L_{\mu\nu}\), \(P_\mu\), \(K_\mu\), \(D\), \(X_A\):
-  generators
-\item
-  \(W^a_\mu\), \(B_\mu\), \(\mathcal A^A_\mu\), \(\mathbb A_\mu\): gauge
-  fields; whole connection
-\item
-  \(g_{\rm I}\), \(g_{\rm N}\), \(g_N\): gauge couplings
-\item
-  \(m\), \(M\), \(M_0\): bare mass; mass after the first breaking
-\item
-  \(V_{\rm ds}\), \(G_S\), \(G_A\), \(G_P\), \(G_D\), \(G_Z\), \(G\):
-  the potential Vds and its couplings; zeugon share; total pair coupling
-\item
-  \(J^a_A\), \(\kappa^{AB}\), \(\Phi^a\), \(b_j\), \(H\), \(A^a\),
-  \(\tau_a\): currents; inverse trace form; pairs; pair basis; invariant
-  form; conjugate-pair matrices; isospin matrices
-\item
-  \(\sigma\), \(\pi\), \(V\), \(I(M)\), \(\Lambda\), \(G_c\): mean
-  fields, effective potential, its integral, cutoff, critical coupling
-\item
-  \(\mu\), \(k_F\), \(\varepsilon_k\), \(E_\mp\): chemical potential,
-  Fermi momentum, energies
-\item
-  \(\Delta\), \(\Delta_0\), \(\Delta_t\), \(\Delta_s\), \(F\),
-  \(\lambda\): pair field, its value, trial gap, KS potential, anomalous
-  density, KS parameter
-\item
-  \(\Omega_{\rm HS}\), \(\Gamma_{\rm CJT}\), \(E_g\), \(T_s\),
-  \(\Omega_0\): the three functionals; ground-state energy
-\item
-  \(Z_t\), \(Z_s\), \(v_s\), \(V_{\rm eff}\): kinetic coefficients,
-  Goldstone speed, effective potential of the superfluid
-\item
-  \(\alpha_{\rm net}\): Coulomb strength of the zeugon attraction minus
-  the repulsion of the fermion-number boson
-\item
-  \(m_B\), \(m_{W,\rm pair}\), \(m_V\), \(r\), \(m_D\), \(m_W\),
-  \(k_F^*\): vector masses; distance; screening mass of the zeugon;
-  total mass of \(W^{1,2}\); edge of the zeugon-dominated window
-\item
-  \(f_W\), \(m_{W^{1,2}}\), \(k\): decay constant of the would-be
-  Goldstone mode of the first breaking; mass of \(W^1\), \(W^2\);
-  momentum
-\item
-  \(e_a{}^\mu\), \(\omega_{\mu ab}\), \(\Sigma_\mu\),
-  \(R_{\mu\nu\rho\sigma}\), \(\mathbb S\): tetrad, spin connection,
-  spinor connection, curvature, change of representation
-\item
-  \(G^A_\mu\), \(W'^a_\mu\), \(B'_\mu\), \(t^A\), \(\tau^a\), \(Y\),
-  \(f\): gluon, weak and hypercharge fields, generators, hypercharge, a
-  Standard Model field
-\item
-  \(\mathcal C_{ba}{}^e\), \(a_{ab}{}^e\), \(g\) (Lord): Lord's frame
-  coefficients, Yang-Mills fields and coupling
-\item
-  \(T_{\mu\nu}\), \(\rho_{\rm vac}\), \(w\), \(a\): energy-momentum
-  tensor, vacuum energy density, equation of state, scale factor
-\item
-  \(J_5^\mu\), \(G\) (Newton): axial current (spin density); Newton's
-  constant
-\item
-  \(R_{99}\), \(c_{99}\), \(M_{\rm b}\), \(m\) (pair), \(\hbar\): radius
-  with 99 per cent of the mass of a ball of pairs, its coefficient, mass
-  of the ball, mass of a pair, reduced Planck constant
-\item
-  \(\rho_\Lambda\), \(N_B\), \(N_F\), \(c\), \(c_{\rm dark}\),
-  \(c_{\rm all}\), \(\Lambda_*\): observed dark-energy density; numbers
-  of bosonic and fermionic degrees of freedom; vacuum energy in units of
-  \(\Lambda^4\) (dark sector; with the Standard Model); cutoff that
-  reproduces \(\rho_\Lambda\)
-\item
-  \(e_0,\dots,e_7\), \(q\), \(\mathrm{i},\mathrm{j},\mathrm{k}\), \(S\),
-  \(\eta\): octonion units, a quaternion and its units, unit
-  bi-quaternion, rapidity
-\end{itemize}
-
-\section{References}\label{references}
-
-{[}1{]} Planck Collaboration, ``Planck 2018 results. VI. Cosmological
-parameters'', Astron. Astrophys. 641, A6 (2020).
-
-{[}2{]} E. A. Lord, ``General relativity from gauge invariance'', Proc.
-Camb. Phil. Soc. 69, 423 (1971).
-
-{[}3{]} J. M. Cornwall, R. Jackiw and E. Tomboulis, ``Effective action
-for composite operators'', Phys. Rev.~D 10, 2428 (1974).
-
-{[}4{]} L. N. Oliveira, E. K. U. Gross and W. Kohn, ``Density-functional
-theory for superconductors'', Phys. Rev.~Lett. 60, 2430 (1988).
-
-{[}5{]} S. W. MacDowell and F. Mansouri, Phys. Rev.~Lett. 38, 739
-(1977).
-
-{[}6{]} K. S. Stelle and P. C. West, Phys. Rev.~D 21, 1466 (1980).
-
-{[}7{]} Y. Nambu and G. Jona-Lasinio, Phys. Rev.~122, 345 (1961).
-
-{[}8{]} J. Bardeen, L. N. Cooper and J. R. Schrieffer, Phys. Rev.~108,
-1175 (1957).
-
-{[}9{]} P. L. Nash, ``Identities satisfied by the generators of the
-Dirac algebra'', J. Math. Phys. 25, 204 (1984).
-
-{[}10{]} P. L. Nash, ``A new spin-1/2 wave equation'', J. Math. Phys.
-26, 1363 (1985).
-
-{[}11{]} P. L. Nash, ``On the structure of the split octonion algebra'',
-Nuovo Cimento B 105, 31 (1990).
-
-{[}12{]} P. L. Nash, ``Second gravity'', J. Math. Phys. 51, 042501
-(2010).
-
-{[}13{]} S. Weinberg, ``The cosmological constant problem'', Rev.~Mod.
-Phys. 61, 1 (1989).
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries Toward Quantum Gravity\par}\vspace{8pt}
+Patrick Lee Nash, Ph.D.\par
+30 November 2026\par
+\vspace{14pt}
+\hyperref[unit0]{\color{sea}\fontsize{8.7}{10}\selectfont I   Introduction\hfill\pageref*{unit0}}\par\vspace{6pt}
+\hyperref[unit1]{\color{sea}\fontsize{8.7}{10}\selectfont II   The space\char45{}time M31 and the Lorentz super\char45{}loop\hfill\pageref*{unit1}}\par\vspace{6pt}
+\hyperref[unit2]{\color{sea}\fontsize{8.7}{10}\selectfont III   The hidden Dirac doublet and its gauge group\hfill\pageref*{unit2}}\par\vspace{6pt}
+\hyperref[unit3]{\color{sea}\fontsize{8.7}{10}\selectfont IV   The Lagrangian, quartic potential and field equations\hfill\pageref*{unit3}}\par\vspace{6pt}
+\hyperref[unit4]{\color{sea}\fontsize{8.7}{10}\selectfont V   The first breaking: the zeugon level\hfill\pageref*{unit4}}\par\vspace{6pt}
+\hyperref[unit5]{\color{sea}\fontsize{8.7}{10}\selectfont VI   The superfluid: three methods and the second breaking\hfill\pageref*{unit5}}\par\vspace{6pt}
+\hyperref[unit6]{\color{sea}\fontsize{8.7}{10}\selectfont VII   Gravitation: Lord\char39{}s gauge theory\hfill\pageref*{unit6}}\par\vspace{6pt}
+\hyperref[unit7]{\color{sea}\fontsize{8.7}{10}\selectfont VIII   Dark matter and dark energy\hfill\pageref*{unit7}}\par\vspace{6pt}
+\hyperref[unit8]{\color{sea}\fontsize{8.7}{10}\selectfont IX   Summary\hfill\pageref*{unit8}}\par\vspace{6pt}
+\hyperref[unit9]{\color{sea}\fontsize{8.7}{10}\selectfont Appendix A: Definitions\hfill\pageref*{unit9}}\par\vspace{6pt}
+\hyperref[unit10]{\color{sea}\fontsize{8.7}{10}\selectfont Appendix B: Symbols\hfill\pageref*{unit10}}\par\vspace{6pt}
+\hyperref[unit11]{\color{sea}\fontsize{8.7}{10}\selectfont References\hfill\pageref*{unit11}}\par\vspace{6pt}
+\clearpage
+\minor{Abstract}
+We examine a proposed hidden Dirac doublet on M31. Its direct product gauge group has hidden isospin, hidden number and a noncompact factor. We study a proposed pseudoscalar condensate, pairing at finite density, a candidate gravitational connection and cosmological estimates. The calculation of the pairing gap assumes a specified regulator and background. The exchange estimate depends on screening. The quoted vacuum energy estimate has the opposite sign to the observed positive density. These are manuscript hypotheses and historical results, NOT COMPUTED in this edition except for the explicitly identified algebraic checks.\par\vspace{10pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Penrose project edition.} The source is Patrick L. Nash’s Toward Quantum Gravity of 30 November 2026. This edition applies project conventions to the argument, equations, definitions and symbol tables. The changes are editorial and carry no claim of author endorsement.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Evidence.} Unless an explicit project check and revision accompany a statement, all inherited physical assertions, calculations, proofs, numerical examples, captions and interpretations, including the abstract, have status NOT COMPUTED in this edition. Historical test names describe the author\char39{}s records. Definitions and the additional notation are assumptions. A named calculation verifies only its stated scope.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Field content assumed in this edition.} The Penrose dark spinor $\widehat\chi_{\rm Penrose}$ is one quantized four\char45{}component Dirac field. Its mass is nonnegative, its scalar self\char45{}interaction is nonzero and it couples to gravity. It carries no Standard Model charge, flavor or color. Its weights $(1,-1)$ refer solely to two independent phase rotations with potentials $X^1_\mu,X^2_\mu$. The independent scalars $\Phi_{\rm Penrose}$ and $\Sigma_{\rm Penrose}$ have respective weights $(3,0)$ and $(2,2)$. Neither manuscript doublet is this field.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Indices.} Coordinates on flat M31 run from 0 to 3 with time first and metric $\eta=\mathrm{diag}(1,-1,-1,-1)$. A hat on an index denotes an orthonormal frame. A hat on a whole field denotes an operator. A Dirac index precedes any internal doublet index in a tensor product. Write $\sigma_j$ for spin and $\tau_\iota$ for internal Pauli matrices, with $j,\iota=1,2,3$. The subscript LL denotes the Lorentz super\char45{}loop convention. The number 28 or 30 on a field identifies the November 2026 construction. Test matrices are local to their defining statement.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Operator convention.} Quantized fermions are odd operator\char45{}valued distributions evaluated against test functions. The Dirac adjoint is the adjoint row multiplied by the time Dirac matrix. In variational expressions the corresponding Grassmann representatives are used for the indicated fermion fields. Local products require a regulator or an additional prescription.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} STABILIZER at 6444612.} Use angles in turns. With both scalar values nonzero and weights $(3,0)$ and $(2,2)$, the determinant of their row matrix is six. Its inverse has denominators dividing six. On the resulting grid the simultaneous stabilizer consists of $(2h,h)/6$ modulo whole turns for $h=0,\ldots,5$. The spinor weight $(1,-1)$ pairs with this generator to give $1/6$. If a further nonzero pair amplitude of twice the spinor weight is required to be fixed, only $h=0,3$ remain. This tests a condition on field values.\par\vspace{5pt}
+Formation of that pair and the continuum phase are NOT COMPUTED.\par\vspace{5pt}
+\major{I   Introduction}{unit0}\pdfbookmark[0]{I   Introduction}{navunit0}
+Most of the matter of the universe and most of its energy are not made of the particles of the Standard Model of particle physics. The {\bfseries\color{sea} dark matter} clusters under gravity like ordinary matter but emits no light; the {\bfseries\color{sea} dark energy} fills space uniformly and accelerates the expansion of the universe [1]. This article examines one hypothesis about both: that a hidden fermion field, which we call the {\bfseries\color{sea} hidden Dirac doublet}, forms pairs of total spin zero; that the pairs condense into a {\bfseries\color{sea} superfluid}; and that this superfluid, or the massive particles that appear when it forms, is the dark matter, the dark energy, or both.\par\vspace{5pt}
+The article is written for a reader who knows quantum mechanics, special relativity and the Dirac equation, and who meets the other notions here for the first time. Every term that such a reader may not know is defined where it first appears and in the appendices on definitions and symbols. Earlier program reports are historical attributions.\par\vspace{5pt}
+The constructions of M31 and spinor charges have their origins in earlier work [9\char45{}12].\par\vspace{5pt}
+The plan is as follows. Section II defines the space\char45{}time M31 and its algebraic origin. Section III defines the hidden Dirac doublet and its gauge group. Section IV gives the Lagrangian, the quartic self\char45{}interaction and the field equations. Section V shows the first breaking of the symmetry, at the level of the zeugon. Section VI computes the superfluid by three methods and the second breaking. Section VII couples the hidden Dirac doublet to gravitation following E. A. Lord [2]. Section VIII discusses dark matter and dark energy, and Section IX summarizes what is established and what is not.\par\vspace{5pt}
+\major{II   The space\char45{}time M31 and the Lorentz super\char45{}loop}{unit1}\pdfbookmark[0]{II   The space-time M31 and the Lorentz super-loop}{navunit1}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Quaternions.} The quaternions are the numbers $q=q_0+q_1\mathrm i+q_2\mathrm j+q_3\mathrm k$ with real $q_\mu$ and $\mathrm i^2=\mathrm j^2=\mathrm k^2=\mathrm{ijk}=-1$. They are not commutative: $\mathrm{ij}=\mathrm k$ but $\mathrm{ji}= -\mathrm k$ . The {\bfseries\color{sea} complexified quaternions} (bi\char45{}quaternions) allow complex $q_\mu$; they are represented faithfully by complex $2\times2$ matrices, $\mathrm i\mapsto-i\sigma_1$, $\mathrm j\mapsto-i\sigma_2$, $\mathrm k\mapsto-i\sigma_3$, with the Pauli matrices $\sigma_j$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Octonions and loops.} The octonions have a basis $f_0=1,f_1,\dots,f_7$ with $f_a^2=-1\ (1\le a\le7)$ and, in one standard convention, $f_af_b=f_c$ for the cyclic triples $(a,b,c)$ = $(1,2,4)$, $(2,3,5)$, $(3,4,6)$, $(4,5,7)$, $(5,6,1)$, $(6,7,2)$, $(7,1,3)$ (and $f_bf_a=-f_c$). They are not associative: $(f_1f_2)f_3=f_4f_3=-f_6$, while $f_1(f_2f_3)=f_1f_5=+f_6$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} OCTONION at 6444612.} Let $e_p$ denote the context units and $f_p$ the cyclic units of 30 November, including their identity at index zero. In order from zero to seven the images of the $f_p$ are $(e_0,e_1,e_2,e_4,e_3,e_6,-e_7,e_5)$. The map sends the later product $f_1f_2=f_4$ to $e_1e_2=e_3$. All 64 ordered products agree after conversion. A signed permutation is invertible. Extending by linearity and using bilinearity therefore transports every product. This choice fixes the images of the first, second and third cyclic imaginary units. The cyclic quaternion subalgebra uses $f_1,f_2,f_4$. The images of $(f_1 f_2)f_3$ and $f_1(f_2 f_3)$ are $+e_7$ and $-e_7$ respectively. Here $e_p=\mathbf e_p$ is the context unit.\par\vspace{5pt}
+A {\bfseries\color{sea} loop} is a set with a product that has a unit element and unique solutions $x$, $y$ of $a x=b$ and $y a=b$, but need not be associative; a group is an associative loop. A {\bfseries\color{sea} Moufang loop} is a loop in which $(xy)(zx)=x((yz)x)$ for all $x,y,z$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Loop and spinor conventions.} A loop has an identity and unique left and right division. For loop elements $x,y,z$ we impose the three Moufang identities\par\vspace{5pt}
+\fitmath{
+\begin{aligned}
+z(x(zy))&=((zx)z)y,\\
+((yz)x)z&=y(z(xz)),\\
+(zx)(yz)&=(z(xy))z .
+\end{aligned}
+}
+The alternative bracketing of the last expression uses flexibility $(zu)z=z(uz)$ for $u=xy$. The Lorentz super\char45{}loop includes the smooth loop of unit quadratic norm in the complex octonions, its connected subgroup of unit complex quaternions, and a specified action by automorphisms. For quaternion coefficients $\mathbf a,\mathbf b$ and subgroup element $\mathbf g$, the action sends $\mathbf a+\mathbf b\mathbf e_4$ to $\mathbf g\mathbf a\bar{\mathbf g}+(\mathbf b\bar{\mathbf g})\mathbf e_4$. The second summand supplies the invariant tangent complement to the subgroup algebra. The coordinates of these directions commute. The directions are called spinor charges. Identification with quantum fields would be an additional physical hypothesis.\par\vspace{5pt}
+For a complex quaternion the bar reverses the imaginary quaternion units, the star conjugates scalar coefficients and the dagger combines both operations. Write $M_{\rm LL}$ for the complex\char45{}linear matrix map taking $\mathbf e_0$ to $1_2$ and $\mathbf e_j$ to $-i\sigma_j$ for $j=1,2,3$. An event is a Hermitian complex quaternion $\mathbf x$ with matrix $X_{\rm event}=M_{\rm LL}(\mathbf x)$ and unrestricted determinant. Its transformation is $X_{\rm event}\mapsto S_{\rm lift}X_{\rm event}S_{\rm lift}^\dagger$ for $S_{\rm lift}=M_{\rm LL}(\mathbf g)$. The spin lift and the automorphism of the loop act on different spaces.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} M31.} A point of M31 is the Hermitian matrix $X_{\rm event}=x^0\mathds 1_2+x^1\sigma_1+x^2\sigma_2+x^3\sigma_3$, with $\det X_{\rm event}=(x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2$, the interval of special relativity: three space directions and one time direction, metric $\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)$. A unit bi\char45{}quaternion $S_{\rm lift}\in\mathrm{SL}(2,\mathbb C)$ acts by $X_{\rm event}\to S_{\rm lift}X_{\rm event}S_{\rm lift}^\dagger$ and preserves $\det X_{\rm event}$: the induced action is a Lorentz transformation. Example: $S_{\rm lift}=\mathrm{diag}(e^{\vartheta/2}, e^{-\vartheta/2})$ maps $(x^0,x^3)$ to $(x^0\cosh\vartheta+x^3\sinh\vartheta,\ x^0\sinh\vartheta+x^3\cosh\vartheta)$, a boost along $x^3$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Chiral basis.} Stack $\chi_{\rm Weyl,left}$ above $\phi_{\rm Weyl,right}$. Under a spin lift $S_{\rm lift}$ the upper column transforms by $(S_{\rm lift}^\dagger)^{-1}$ and the lower by $S_{\rm lift}$. The chirality eigenvalues in this order are $-1,+1$. The rotated Dirac doublet $\widehat\Psi_{30,\rm rotated}$ carries an additional internal index.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Spinors and spinor charges.} A two\char45{}component spinor transforms as $\phi_{\rm Weyl,right}\to S_{\rm lift}\phi_{\rm Weyl,right}$. A {\bfseries\color{sea} Dirac spinor} is a pair of two\char45{}component spinors of opposite chirality (lower right\char45{}handed, $\phi_{\rm Weyl,right}\to S_{\rm lift}\phi_{\rm Weyl,right}$ and upper left\char45{}handed, $\chi_{\rm Weyl,left}\to(S_{\rm lift}^\dagger)^{-1}\chi_{\rm Weyl,left}$), with the Dirac matrices \within{\gamma_{\rm LL}^\mu=\begin{pmatrix}0&\sigma^\mu\\\bar\sigma^\mu&0\end{pmatrix}}, $\sigma^\mu=(\mathds 1_2, \sigma_j)$ , $\bar\sigma^\mu=(\mathds 1_2,-\sigma_j)$. An {\bfseries\color{sea} isodoublet} is a pair of fields labelled $\mathrm u$ and $\mathrm d$ that an SU(2) group (isospin) rotates into each other; an {\bfseries\color{sea} isovector} (isospin triplet) is a triple that the same group rotates like a vector. An isodoublet of Dirac spinors has $4\times2=8$ components. The four complex entries of a tangent Weyl doublet are commuting coordinates. An identification with the eight complex operator components of a Dirac doublet requires a separate physical hypothesis.\par\vspace{5pt}
+\major{III   The hidden Dirac doublet and its gauge group}{unit2}\pdfbookmark[0]{III   The hidden Dirac doublet and its gauge group}{navunit2}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Definition.} The {\bfseries\color{sea} hidden Dirac doublet} $\widehat\Psi_{30}$ is an isodoublet of quantized four\char45{}component Dirac fields on M31, under the hidden internal action. Their components are complex fermionic operators, odd under fermion parity. It has a mass $m_{30,\rm bare}\ge0$, which may be zero, and a self\char45{}interaction (Section IV).\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} The gauge group.} A {\bfseries\color{sea} gauge group} is a group of transformations that may be chosen independently at each point; invariance under it requires one {\bfseries\color{sea} gauge field} (a vector field) for each of its generators, whose quanta are the gauge bosons. In a finite\char45{}dimensional matrix realization a Lie group is {\bfseries\color{sea} compact} when its elements form a closed and bounded set (rotations, phases); the Lorentz group is not compact. We take\par\vspace{5pt}
+\fitmath{\begin{gathered}
+G_{\rm group}=G_{30,\rm compact}\times{G_{30,\rm noncompact}},\\{} G_{30,\rm compact}=\mathrm{SU}(2)_{\rm I}\times\mathrm U(1)_{\rm N},\\{} {G_{30,\rm noncompact}}=\mathrm{SU}(2,2).
+\end{gathered}}
+$\mathrm{SU}(2)_{\rm I}$ rotates the isospin index (generators $T_{{\rm hidden},\iota}=\tfrac12\tau_\iota$); $\mathrm U(1)_{\rm N}$ multiplies the hidden Dirac doublet by a phase (fermion number $N_{\rm hidden}$). SU(2,2) is the group of complex $4\times4$ matrices $U$ of determinant one with $U^\dagger\gamma_{\rm LL}^0U=\gamma_{\rm LL}^0$; it preserves \within{\overline{\widehat\Psi}_{30}\widehat\Psi_{30}=\widehat\Psi_{30}^\dagger\gamma_{\rm LL}^0\widehat\Psi_{30}} and acts on the four Dirac components. Its 15 generators are the Lorentz generators $L_{\mu\nu}=\tfrac14[\gamma_{{\rm LL},\mu},\gamma_{{\rm LL},\nu}]$, the translations $P_\mu=i\gamma_{{\rm LL},\mu} P_{\rm L}$, the special conformal generators $K_\mu=i\gamma_{{\rm LL},\mu} P_{\rm R}$ and the dilation $D_{\rm dilation}=\tfrac12\gamma^{\rm ch}_{\rm LL}$, with $P_{\rm L,R}=\tfrac12(\mathds 1\mp\gamma^{\rm ch}_{\rm LL})$, \within{\gamma^{\rm ch}_{\rm LL}=i\gamma_{\rm LL}^0\gamma_{\rm LL}^1\gamma_{\rm LL}^2\gamma_{\rm LL}^3}. Because $P_\mu P_\nu=0$, the translations commute and $\exp(\mathsf a^\mu P_\mu)=\mathds 1+\mathsf a^\mu P_\mu$; with the Lorentz generators they form the Poincare algebra, so {\bfseries\color{sea} the noncompact factor contains the Poincare group} (more precisely its double cover; the reflections of O(3,1) act as discrete symmetries, not as gauge transformations). The trace form $\mathrm{tr}(XY)$ on the generators has 8 positive and 7 negative directions: SU(2,2) is not compact, and its action on the four components is not unitary. The two factors act on different indices and commute: $G_{\rm group}$ is a direct product of dimension 19.\par\vspace{5pt}
+Write $D_{30,\mu}=\partial_\mu+K_{30,\mu}$. The entire signed coefficient is $K_{30,\mu}$. A bare $K_\mu$ denotes the special conformal generator. The suffix SM marks the Standard Model fields and its color, weak and hypercharge actions. The comparison assumes only gravitational coupling between sectors.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} The gauge\char45{}covariant derivative} is \within{D_{30,\mu}\widehat\Psi_{30}=(\partial_\mu-ig_{\rm I}W^{\iota}_\mu T_{{\rm hidden},\iota}-ig_{\rm N}B_\mu- \mathcal A^A_\mu X_{{\rm generator},A})\widehat\Psi_{30}} , with the gauge fields $W^{\iota}_\mu$, $B_\mu$, $\mathcal A^A_\mu$ of the three factors. Under $\widehat\Psi_{30}\to g_{\rm change}(x)\widehat\Psi_{30}$ the whole connection $K_{30,\mu}$ changes to \within{g_{\rm change}K_{30,\mu} g_{\rm change}^{-1}- (\partial_\mu g_{\rm change})g_{\rm change}^{-1}} , and then $D_{30,\mu}\widehat\Psi_{30}\to g_{\rm change}D_{30,\mu}\widehat\Psi_{30}$. The fields of the Standard Model are singlets of the compact factor (this is what \char34{}dark\char34{} means here): for each of the three generations the covariant derivative is the usual one, \within{D_{{\rm SM},\mu} f_{\rm SM}=(\partial_\mu-\Gamma_{{\rm spin},30,\mu}-ig_3G_{\rm SM}^A{}_\mu t_{\rm color}^A-ig_2W_{\rm SM}^a{}_\mu\tau_{\rm weak}^a-ig_1Y_{\rm hypercharge}B_{\rm SM}{}_\mu)f_{\rm SM}}, where $\Gamma_{{\rm spin},30,\mu}$ is the spin connection; the hidden Dirac doublet and the Standard Model interact only through gravitation.\par\vspace{5pt}
+\major{IV   The Lagrangian, quartic potential and field equations}{unit3}\pdfbookmark[0]{IV   The Lagrangian, quartic potential and field equations}{navunit3}
+The Lagrangian density is\par\vspace{5pt}
+\fitmath{
+\mathcal L=\overline{\widehat\Psi}_{30}(i\gamma_{\rm LL}^\mu D_{30,\mu}-m_{30,\rm bare})\widehat\Psi_{30}-V_{30}-\tfrac14W^{\iota}_{\mu\nu}W^{\iota\mu\nu} -\tfrac14B_{\mu\nu}B^{\mu\nu}+(\text{gravitational sector}),
+}
+with the quadratic term $m_{30,\rm bare}\overline{\widehat\Psi}_{30}\widehat\Psi_{30}$ and the quartic potential\par\vspace{5pt}
+\fitmath{
+V_{30}=-G_{30,\rm scalar}(\overline{\widehat\Psi}_{30}\widehat\Psi_{30})^2-G_{30,\rm current}\kappa^{AB}\sum_{\iota}J^{\iota}_AJ^{\iota}_B-G_{30,\rm pair}\sum_{\iota}\Phi_{30,\rm channels}^{\iota\dagger}H\Phi_{30,\rm channels}^{\iota}
+}
+Here \within{J^{\iota}_A=i\overline{\widehat\Psi}_{30}(X_{{\rm generator},A}\otimes\tau_\iota)\widehat\Psi_{30}} are isovector currents of SU(2,2), $\kappa^{AB}$ the inverse of the trace form; $\Phi_{30,\rm channels}^{\iota}$ collects the six pairs $\widehat\Psi_{30}^{\rm T}(b_j\otimes i\tau_2\tau_\iota)\widehat\Psi_{30}$ with \within{b=(C_{\rm LL},C_{\rm LL}\gamma^{\rm ch}_{\rm LL},C_{\rm LL}\gamma_{\rm LL}^\mu\gamma^{\rm ch}_{\rm LL})}, $C_{\rm LL}=i\gamma_{\rm LL}^2\gamma_{\rm LL}^0$; and $H=\mathrm{diag}(-1,1,1,-1,-1,-1)$ is the unique (up to a factor) Hermitian form on the six pairs that SU(2,2) leaves invariant. A {\bfseries\color{sea} spin\char45{}zero pair} must be an isospin triplet: by the anticommutation of the components, $\widehat\Psi_{30}^{\rm T}\mathcal M\widehat\Psi_{30}$ keeps only the antisymmetric part of $\mathcal M$. For example \within{\widehat\Psi_{30}^{\rm T}(C_{\rm LL}\gamma^{\rm ch}_{\rm LL}\otimes i\tau_2\tau_3)\widehat\Psi_{30}=-2\widehat\Psi_{30,\mathrm u}^{\rm T}C_{\rm LL}\gamma^{\rm ch}_{\rm LL}\widehat\Psi_{30,\mathrm d}} binds one $\mathrm u$ and one $\mathrm d$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} PAIR at 6444612.} Let $C_{\rm LL}=i\gamma_{\rm LL}^2\gamma_{\rm LL}^0$ and $B_{\rm spin}=C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$. Write $E_{\rm spin}=i\sigma_2$ and $E_{\rm internal}=i\tau_2$ for the alternating matrices on the two factors. They have identical numerical entries. Then $B_{\rm spin}=-\mathrm{diag}(E_{\rm spin},E_{\rm spin})$. Take the Dirac factor first. The kernel $B_{\rm spin}\otimes E_{\rm internal}$ is symmetric. Each $B_{\rm spin}\otimes E_{\rm internal}\tau_\iota$ is antisymmetric, with $\tau_\iota$ the internal Pauli matrices. Mutually anticommuting components select the antisymmetric part under exchange. The third internal factor is $-\tau_1$. For a symmetric hidden pair matrix the contraction therefore takes minus twice the off\char45{}diagonal entry.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Field equations.} The Euler\char45{}Lagrange equation with respect to $\overline{\widehat\Psi}_{30}$ (left derivative) is\par\vspace{5pt}
+\fitmath{\begin{gathered}
+(i\gamma_{\rm LL}^\mu D_{30,\mu}-m_{30,\rm bare})\widehat\Psi_{30}\\{}+2G_{30,\rm scalar}(\overline{\widehat\Psi}_{30}\widehat\Psi_{30})\widehat\Psi_{30}\\{}+2G_{30,\rm pseudoscalar}(\overline{\widehat\Psi}_{30} i\gamma^{\rm ch}_{\rm LL}\tau_3\widehat\Psi_{30})i\gamma^{\rm ch}_{\rm LL}\tau_3\widehat\Psi_{30} \\{}+2G_{30,\rm pair}\sum_{\iota}\big[(A^{\iota}_{\rm P}\overline{\widehat\Psi}_{30}^{\rm T})\Phi_{30,\rm channels,P}^{\iota}-(A^{\iota}_{\rm S}\overline{\widehat\Psi}_{30}^{\rm T})\Phi_{30,\rm channels,S}^{\iota}\big]+\dots=0,
+\end{gathered}}
+where $M_{\rm pair\,basis}^{\iota}$ denotes the matrix of a chosen pair bilinear. The equation is written for the Lorentz\char45{}scalar channels, with $G_{30,\rm pseudoscalar}=G_{30,\rm current}/4$ and $A^{\iota}=\gamma_{\rm LL}^0M_{\rm pair\,basis}^{\iota\dagger}\gamma_{\rm LL}^0$ the matrices of the conjugate pairs. Each term was verified in an exact Grassmann algebra of sixteen generators by two independent programs. Three analytic solutions: free plane waves of mass $m_{30,\rm bare}$; plane waves of mass $M_{\rm background}=\sqrt{(m_{30,\rm bare}+\sigma_{\rm mean})^2+\pi_{\rm mean,3}^2}$ in a constant scalar and pseudoscalar background, obtained by the rotation \within{\widehat\Psi_{30}=e^{-i\vartheta_{\rm mass}\gamma^{\rm ch}_{\rm LL}\tau_3/2}\widehat\Psi_{30,\rm rotated}}; and the static field $g_{\rm source} q_{\rm source}\,e^{-m_Vr_{\rm separation}}/(4\pi r_{\rm separation})$ of a point charge of the dark sector, which attracts opposite charges.\par\vspace{5pt}
+\major{V   The first breaking: the zeugon level}{unit4}\pdfbookmark[0]{V   The first breaking: the zeugon level}{navunit4}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Spontaneous symmetry breaking.} We specify an order parameter and ask which transformations leave its chosen value fixed. In the auxiliary\char45{}field approximation to the quartic potential, for a bilinear represented by a commuting scalar $O$ and nonzero $G_{\rm auxiliary}$, we use the stationary {\bfseries\color{sea} Hubbard\char45{}Stratonovich} substitution $G_{\rm auxiliary} O^2=-s_{\rm auxiliary}^2/(4G_{\rm auxiliary})-s_{\rm auxiliary}O$ at $s_{\rm auxiliary}=-2G_{\rm auxiliary}O$, which trades each quartic term for a coupling to a boson field.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} AUXILIARY at 6444612.} The difference of the two scalar expressions is $(s_{\rm auxiliary}+2G_{\rm auxiliary}O)^2/(4G_{\rm auxiliary})$. Equality here requires the stated substitution. The integral transformation requires its own contour and normalization.\par\vspace{5pt}
+With the scalar mean field $\sigma_{\rm mean}$ and the isovector pseudoscalar mean field $\pi_{\rm mean,3}$ along the isospin axis 3, and a sharp cutoff $\Lambda_{\rm cutoff}$ on the momentum, the energy density of the vacuum is the {\bfseries\color{sea} effective potential}\par\vspace{5pt}
+\fitmath{\begin{gathered}
+V(\sigma_{\rm mean},\pi_{\rm mean,3})=\frac{\sigma_{\rm mean}^2}{4G_{30,\rm scalar}}+\frac{\pi_{\rm mean,3}^2}{4G_{30,\rm pseudoscalar}}-4\big[I(M_{\rm background})-I(0)\big],\\{} I(M_{\rm background})=\frac1{2\pi^2}\int_0^{\Lambda_{\rm cutoff}} k^2\sqrt{k^2+M_{\rm background}^2}\,dk .
+\end{gathered}}
+For $G_{30,\rm pseudoscalar}$ above the {\bfseries\color{sea} critical coupling} $G_{30,\rm critical}=\pi^2/(2\Lambda_{\rm cutoff}^2)$=4.9348022005 $\Lambda_{\rm cutoff}^{-2}$ and $G_{30,\rm pseudoscalar}>G_{30,\rm scalar}$, the minimum lies at $\pi_{{\rm mean},3,0}=M_{{\rm background},0}\neq0$: for $m_{30,\rm bare}=0$, $G_{30,\rm pseudoscalar}=1.2G_{30,\rm critical}$, $G_{30,\rm scalar}=0.8G_{30,\rm critical}$, $M_{{\rm background},0}$=0.3656043945 $\Lambda_{\rm cutoff}$ and $V_{\min}$=\char45{}4.581435e\char45{}4 $\Lambda_{\rm cutoff}^4$. The potential is a double well along $\pi_{\rm mean,3}$ (a \char34{}Mexican hat\char34{} tilted toward the pseudoscalar direction); the hidden Dirac doublet acquires the mass $M_{{\rm background},0}$ although $m_{30,\rm bare}=0$.\par\vspace{5pt}
+The condensate $\langle\overline{\widehat\Psi}_{30} i\gamma^{\rm ch}_{\rm LL}\tau_3\widehat\Psi_{30}\rangle$ is unchanged by the Lorentz generators, by $D_{\rm dilation}$, by $T_{{\rm hidden},3}$ and by $N_{\rm hidden}$, and changed by $P_\mu$, $K_\mu$, $T_{{\rm hidden},1}$, $T_{{\rm hidden},2}$. The gauge group therefore breaks to\par\vspace{5pt}
+\fitmath{\begin{gathered}
+\mathrm{SL}(2,\mathbb C)\times\mathrm{UNK}\times\mathrm U(1)_{\rm custodial},\\{} \mathrm U(1)_{\rm custodial}= \mathrm U(1)_{T_{{\rm hidden},3}},\quad \mathrm{UNK}\supset\mathrm{SO}(1,1)_{D_{\rm dilation}}\times\mathrm U(1)_{\rm N},
+\end{gathered}}
+where UNK is the original placeholder for an incompletely specified stabilizer factor. The proposed dimension nine and global group are NOT COMPUTED. In the {\bfseries\color{sea} Higgs mechanism}, a gauge field of a broken generator absorbs the would\char45{}be massless {\bfseries\color{sea} Goldstone mode} of that generator and becomes massive: $W^1$, $W^2$ become massive vector bosons. In the variables $\widehat\Psi_{30,\rm rotated}$ of ordinary mass, $\widehat\Psi_{30}=e^{-i\pi\gamma^{\rm ch}_{\rm LL}\tau_3/4}\widehat\Psi_{30,\rm rotated}$, they couple to the axial currents \within{\mp\overline{\widehat\Psi}_{30,\rm rotated}\gamma_{\rm LL}^\mu\gamma^{\rm ch}_{\rm LL}\tau_{2,1}\widehat\Psi_{30,\rm rotated}}, which the mass does not conserve; the energy of the vacuum in a constant potential of $W^1$ gives $m_{W^1}^2=m_{W^2}^2=g_{\rm I}^2f_W^2$ with \within{f_W^2=(M_{{\rm background},0}^2/2\pi^2)\int_0^{\Lambda_{\rm cutoff}} k^2(k^2+M_{{\rm background},0}^2)^{-3/2}dk}, so $m_{W^{1,2}}$=0.073234$\,\Lambda_{\rm cutoff}$ for $g_{\rm I}=1$. $W^3$, the {\bfseries\color{sea} zeugon}, couples to the conserved vector current \within{\overline{\widehat\Psi}_{30,\rm rotated}\gamma_{\rm LL}^\mu\tau_3\widehat\Psi_{30,\rm rotated}} and is assumed massless in this approximation. A custodial symmetry here means the unbroken hidden circle. Protection of a particular mass requires a separate calculation. The broken generators $P_\mu$, $K_\mu$ belong to the gravitational sector (Section VII).\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Hidden vector exchange.} In a proposed unscreened approximation the two hidden weights are $q_{{\rm hidden},1},q_{{\rm hidden},2}$. The potential is proportional to $+q_{{\rm hidden},1}q_{{\rm hidden},2}/r_{\rm separation}$. Superscripts $(1),(2)$ mark actions on the first and second member of a pair.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} PAIR at 6444612.} On the normalized symmetric combination of the two opposite internal labels, the three products of the generators $\tau_\iota/2$ have expectation values $1/4,1/4,-1/4$, respectively. The product of the two unit number generators gives 1. These are internal matrix elements. Vector masses, screening and binding energies are NOT COMPUTED by this test.\par\vspace{5pt}
+In the $\mathrm{u}$\char45{}$\mathrm{d}$ pair, $\langle T_{{\rm hidden},3}^{(1)}T_{{\rm hidden},3}^{(2)}\rangle$=\char45{}1/4, while \within{\langle T_{{\rm hidden},1}^{(1)}T_{{\rm hidden},1}^{(2)}\rangle=\langle T_{{\rm hidden},2}^{(1)}T_{{\rm hidden},2}^{(2)}\rangle}=1/4: the zeugon is the one gauge boson that attracts the two members of the pair; $W^{1,2}$ and the fermion\char45{}number boson repel, and after the first breaking $W^{1,2}$ are massive, so their repulsion has a finite range. The charge $T_{{\rm hidden},3}$ is a charge of the dark sector, not the electric charge.\par\vspace{5pt}
+\major{VI   The superfluid: three methods and the second breaking}{unit5}\pdfbookmark[0]{VI   The superfluid: three methods and the second breaking}{navunit5}
+\Needspace{4\baselineskip}{\bfseries\color{sea} SPECTRUM at 6444612.} For offset $r$ and a real trial amplitude $\Delta$, the matrix with diagonal $(r,-r)$ and both off\char45{}diagonal entries $2\Delta$ squares to $(r^2+4\Delta^2)1_2$. The cross terms cancel and the two diagonal entries agree. For a comparison of these dispersion polynomials only, use $r'=2\lvert\Delta\rvert$ for the nonnegative shell gap. At zero offset the positive branch is twice the amplitude magnitude. This conversion does not identify the two regulators or their solutions.\par\vspace{5pt}
+The shell offset is $r=\varepsilon_k-\mu_{\rm chemical}$. The real amplitude $\Delta$ is distinct from the nonnegative excitation gap. The comparison assumes a momentum at zero offset is available. The fitted value, regulator and exchange approximation belong to this construction alone.\par\vspace{5pt}
+In the vacuum of the first breaking, $\widehat\Psi_{30}=e^{-i\pi\gamma^{\rm ch}_{\rm LL}\tau_3/4}\widehat\Psi_{30,\rm rotated}$ with $\widehat\Psi_{30,\rm rotated}$ of ordinary mass $M_{\rm background}$; this rotation leaves the $\mathrm u$\char45{}$\mathrm d$ pairs unchanged. At finite density (chemical potential $\mu_{\rm chemical}>M_{\rm background}$, Fermi momentum $k_F=\sqrt{\mu_{\rm chemical}^2-M_{\rm background}^2}$=0.4757451279 $\Lambda_{\rm cutoff}$ for $\mu_{\rm chemical}$=0.60 $\Lambda_{\rm cutoff}$) the attraction in the pair channel \within{\Phi_{30,\rm polar}=\widehat\Psi_{30,\rm rotated}^{\rm T}(C_{\rm LL}\gamma^{\rm ch}_{\rm LL}\otimes i\tau_2\tau_3)\widehat\Psi_{30,\rm rotated}} (spin zero, s wave, $T_{{\rm hidden},3}=0$), with strength $G_{30,\rm total}=G_{30,\rm pair}+G_{30,\rm exchange}$=3.155906 $\Lambda_{\rm cutoff}^{-2}$, binds {\bfseries\color{sea} Cooper pairs}, and the pairs condense: {\bfseries\color{sea} fermion\char45{}pair condensation}. The {\bfseries\color{sea} order parameter} is the pair field $\Delta\propto\langle\Phi_{30,\rm polar}\rangle$; its size measures the condensate.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Quasiparticles.} In the Nambu\char45{}Gorkov form (particles and holes in one 16\char45{}component column) the excitations of the paired state, the {\bfseries\color{sea} quasiparticles}, have energies $E_\mp=\sqrt{(\varepsilon_k\mp\mu_{\rm chemical})^2+4\Delta^2}$, $\varepsilon_k=\sqrt{k^2+M_{\rm background}^2}$, each four times. The quoted degeneracy is NOT COMPUTED here.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Three methods.} (i) {\bfseries\color{sea} Hubbard\char45{}Stratonovich:} the effective potential \within{\Omega_{\rm HS}(\Delta)=\Delta^2/G_{30,\rm total}-2\sum_k[(E_-- |\varepsilon_k-\mu_{\rm chemical}|)+(E_+-(\varepsilon_k+\mu_{\rm chemical}))]} , minimized by the gap equation $1/G_{30,\rm total}=4\sum_k(1/E_-+1/E_+)$. (ii) {\bfseries\color{sea} Cornwall\char45{}Jackiw\char45{}Tomboulis} [3]: the effective action as a functional of the full propagator; at two loops for the contact attraction, \within{\Gamma_{\rm functional}(\Delta_t)=E_g-2\Delta_tF_{\rm anomalous}-G_{30,\rm total}F_{\rm anomalous}^2} with the anomalous density $F_{\rm anomalous}=\langle\Phi_{30,\rm polar}\rangle$. The identity \within{\Omega_{\rm HS}-\Gamma_{\rm functional}=(\Delta+G_{30,\rm total}F_{\rm anomalous})^2/G_{30,\rm total}} shows that both are stationary at the same gap with the same value. (iii) {\bfseries\color{sea} Kohn\char45{}Sham} [4]: the energy as a functional of $F_{\rm anomalous}$, \within{T_s[F_{\rm anomalous}]-G_{30,\rm total}F_{\rm anomalous}^2+\lambda_{\rm density} F_{\rm anomalous}^4}; the Kohn\char45{}Sham equation $\Delta_s=-G_{30,\rm total}F_{\rm anomalous}+2\lambda_{\rm density} F_{\rm anomalous}^3$; for $\lambda_{\rm density}=0$ it coincides with the Cornwall\char45{}Jackiw\char45{}Tomboulis expression, and $\lambda_{\rm density}$ (a change of the Kohn\char45{}Sham potential) lowers the gap.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Results.} The benchmark reports the ground state with $\Delta_0$=0.06402055, energy density $\Omega_0$=\char45{}2.409218e\char45{}4 $\Lambda_{\rm cutoff}^4$ below the unpaired gas, and the {\bfseries\color{sea} gap} $2\lvert\Delta_0\rvert$=0.12804111 $\Lambda_{\rm cutoff}$: the first excited state is one quasiparticle at $k_F$ with this energy. For $\mu_{\rm chemical}>M_{\rm background}$ any attraction pairs the hidden fermions (the Cooper instability). The {\bfseries\color{sea} effective Lagrangian} of the superfluid, to second order in derivatives, is\par\vspace{5pt}
+\fitmath{
+\mathcal L_{\rm eff}=Z_t|D_t\Delta|^2-Z_s|D_i\Delta|^2-V_{\rm eff}(|\Delta|),
+}
+the {\bfseries\color{sea} kinetic part} with $Z_t=\sum_k(E_-^{-3}+E_+^{-3})$=1.802051 and $Z_s$ =0.539903 (from the energy of a phase\char45{}twisted condensate), and the {\bfseries\color{sea} potential part} $V_{\rm eff}=\Omega_{\rm HS}$, with its minimum on the circle $|\Delta|=\Delta_0$: a Mexican hat. The phase oscillation (the Goldstone mode) travels at $v_s=\sqrt{Z_s/Z_t}$=0.547361; the oscillation of the size of the condensate, the {\bfseries\color{sea} amplitude mode}, has frequency 0.256079 $\Lambda_{\rm cutoff}$, twice the gap. At the level of the mean field the three effective Lagrangians share their kinetic parts at the minimum and differ in their potential parts away from it.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} The second breaking.} The pair has $N_{\rm hidden}=2$ and is moved by $D_{\rm dilation}$; it has $T_{{\rm hidden},3}=0$. It breaks $\mathrm U(1)_{\rm N}$ and the dilations, and the fermion\char45{}number boson acquires the mass $m_{\rm number\,vector}$=0.039916 $\Lambda_{\rm cutoff}$ (for $g_{\rm N}=0.3$) by the second Higgs mechanism; the pair also adds $m_{W,\rm pair}$=0.066526 $\Lambda_{\rm cutoff}$ to the masses of $W^{1,2}$. The surviving group is $\mathrm{SL}(2,\mathbb C)\times\mathrm U(1)_{\rm custodial}$, and the zeugon is assumed massless in this approximation. In the benchmark the zeugon supplies $G_{30,\rm exchange}$=0.155906 of the pair strength $G_{30,\rm total}$ (assumed masses of the other vectors). In a separate exchange estimate with different masses (Debye screening of the zeugon, $m_{\rm screening}$=0.1203 $\Lambda_{\rm cutoff}$; $m_W$=0.0989 $\Lambda_{\rm cutoff}$) and the axial coupling of $W^{1,2}$, whose exchange in the spin\char45{}zero pair is twice as strong as that of a vector\char45{}coupled boson, the gauge bosons together repel (\char45{}0.5441 against $G_{30,\rm pair}$=3.0000): at this density the pairing is driven by the quartic potential. The zeugon dominates only at low density, $k_F<k_F^*$=0.014887 $\Lambda_{\rm cutoff}$, where its attraction grows while the repulsion of $W^{1,2}$ saturates. The exchange of the absorbed Goldstone mode adds a contact term whose relation to the quartic potential (double counting) is not yet settled. In the vacuum, where nothing screens the zeugon, it binds a u\char45{}d pair of spin zero with the Coulomb strength $\alpha_{\rm net}=(g_{\rm I}^2/4-g_{\rm N}^2)/(4\pi)$=0.012732 (attractive for $g_{\rm N}<g_{\rm I}/2$) and binding energy \char45{}1.4295e\char45{}5 $\Lambda_{\rm cutoff}$ (radial Schroedinger equation, reduced mass $M_{{\rm background},0}/2$, with the short\char45{}range repulsion of $W^{1,2}$): at low density the superfluid is a Bose\char45{}Einstein condensate of pairs bound by the zeugon.\par\vspace{5pt}
+\major{VII   Gravitation: Lord\char39{}s gauge theory}{unit6}\pdfbookmark[0]{VII   Gravitation: Lord's gauge theory}{navunit6}
+E. A. Lord [2] considers a local change of the representation of Dirac matrices. Let $d_{\hat a}$ differentiate in frame direction $\hat a$. For the active law $\psi'=S_{\rm basis}\psi$ and $D_{\hat a}=d_{\hat a}-\Gamma_{{\rm spin},\hat a}$, use\par\vspace{5pt}
+\fitmath{
+\Gamma'_{{\rm spin},\hat a}=S_{\rm basis}\Gamma_{{\rm spin},\hat a}S_{\rm basis}^{-1}+(d_{\hat a}S_{\rm basis})S_{\rm basis}^{-1}.
+}
+\Needspace{4\baselineskip}{\bfseries\color{sea} G1 at f4c40ef and c3f7688.} The opposite inhomogeneous sign in equations 4\char45{}14 and 4\char45{}31 leaves $2(d_{\hat a}S_{\rm basis})\psi$ in the covariance residual. The basis change acts on the spin index.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} G2 at f4c40ef and c3f7688.} Equation 4\char45{}19 uses a four\char45{}component trace with $\mathrm{tr}(\gamma_{{\rm LL},\hat b}\gamma_{\rm LL}^{\hat e})=4\delta_{\hat b}{}^{\hat e}$. Contracting the coefficient of each Dirac matrix gives the projection for equation 4\char45{}20,\par\vspace{5pt}
+\fitmath{
+C_{\hat b\hat a}{}^{\hat e}=\tfrac14\mathrm{tr}\!\left[\left(d_{\hat a}\gamma_{{\rm LL},\hat b}-[\Gamma_{{\rm spin},\hat a},\gamma_{{\rm LL},\hat b}]\right)\gamma_{\rm LL}^{\hat e}\right].
+}
+Here brackets denote commutators. A decomposition using $a_{{\rm Lord},\hat a\hat b}{}^{\hat e}$ requires a specified bivector normalization. The proposed auxiliary term, the Yang\char45{}Mills coefficients in 4\char45{}16 and 4\char45{}32 and the coefficient of curvature in 4\char45{}48 are NOT COMPUTED. No verification of the remaining equations is implied.\par\vspace{5pt}
+In the gauge where the Dirac matrices are constant, Lord\char39{}s local group of changes of representation is exactly the local SL(2,C) that acts on the spinor index of the hidden Dirac doublet and on the frame index of the {\bfseries\color{sea} tetrad} $e_{\hat a}{}^\mu$ (four reference vectors at each point, with $g^{\mu\nu}=e_{\hat a}{}^\mu e^{\hat a\nu}$). The hidden Dirac doublet in a curved space\char45{}time obeys \within{(i\gamma_{\rm LL}^{\hat a}e_{\hat a}{}^\mu\mathcal D_{30,\mu}-M_{\rm background})\widehat\Psi_{30,\rm rotated}=0} with $\mathcal D_{30,\mu}=\partial_\mu-\Gamma_{{\rm spin},30,\mu}-\dots$ and the {\bfseries\color{sea} spin connection} $\Gamma_{{\rm spin},30,\mu}=-\tfrac14\omega_{\mu\hat a\hat b}\gamma_{\rm LL}^{\hat a\hat b}$. This is a convention for the antisymmetric products of Dirac matrices. Its compatibility with the chosen normalization is NOT COMPUTED. In the proposed group this Lorentz factor lies in SU(2,2). The gauge fields of the broken generators $P_\mu$, $K_\mu$ of the first breaking are candidates for the tetrad, in the manner of MacDowell and Mansouri [5] and Stelle and West [6]. The dynamics of this gravitational sector is not yet computed. Three parts are: (i) in a flat Friedmann\char45{}Lemaitre\char45{}Robertson\char45{}Walker (FLRW) universe, an oscillating condensate dilutes like pressureless matter (Section VIII); (ii) {\bfseries\color{sea} torsion}: with an independent connection (Einstein\char45{}Cartan, or Lord\char39{}s theory before its torsion\char45{}free condition) the torsion is fixed algebraically by the spin density, the axial current \within{J_5^\mu=\overline{\widehat\Psi}_{30}\gamma_{\rm LL}^\mu\gamma^{\rm ch}_{\rm LL}\widehat\Psi_{30}} (unchanged by the stage\char45{}I rotation), and eliminating it adds the contact term $-(3\pi G_{\rm Newton}/2)J_{5\mu}J_5^\mu$. In the spin\char45{}zero ground state $\langle J_5^\mu\rangle=0$ (computed from the Nambu\char45{}Gorkov matrix and forced by rotation and parity), so the condensate is no source of torsion; torsion appears only with excitations that carry spin, and its contact term is suppressed by Newton\char39{}s constant. (iii) a static example: a cold, self\char45{}gravitating ball of condensed pairs is, in the Newtonian limit, the ground state of the Schroedinger\char45{}Poisson equations; its radius containing 99 per cent of the mass is $R_{99}=c_{99}\hbar^2/(G_{\rm Newton}M_{\rm ball}m_{\rm pair}^2)$ with $c_{99}$=9.948 for a ball of mass $M_{\rm ball}$ made of pairs of mass $m_{\rm pair}$.\par\vspace{5pt}
+\major{VIII   Dark matter and dark energy}{unit7}\pdfbookmark[0]{VIII   Dark matter and dark energy}{navunit7}
+\Needspace{4\baselineskip}{\bfseries\color{sea} VACUUM at 6444612.} With the time\char45{}first metric $\eta=\mathrm{diag}(1,-1,-1,-1)$ take the rest vector $(1,0,0,0)$. For stress $T=A\eta$, raising the first index gives $A1_4$. Thus $T_{00}=A$ and the pressure is $-A$. The later printed $T=-\rho_{\rm vac}g$ gives rest density $-\rho_{\rm vac}$ in this convention when $g=\eta$. If the name denotes measured energy density, use $T=\rho_{\rm energy}g$. If the printed minus is retained, call its parameter minus the energy density. Do not reverse the sign of a reported potential minimum by renaming its variable.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Dark energy.} A uniform Lorentz\char45{}invariant condensate has the energy\char45{}momentum tensor $T_{\mu\nu}=\rho_{\rm energy}g_{\mu\nu}$, corresponding to the equation of state of a {\bfseries\color{sea} cosmological constant}. In the quoted approximation the negative minimum $V_{\min}<0$ contributes to the vacuum estimate. The shift $\Omega_0<0$ is measured relative to an unpaired gas at finite density. It is excluded from the vacuum estimate, which has the wrong sign for the observed dark energy. A positive dark energy would need a positive offset of the zero of the vacuum energy (the cosmological constant problem, which this model does not solve), a metastable state, or a condensate that changes in time; none of these is established here.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} An estimate of the cosmological constant.} We combine the condensation energy with the zero\char45{}point energy that quantum field theory assigns to the vacuum. With a momentum cutoff $\Lambda_{\rm cutoff}$, each massless degree of freedom contributes $\pm\Lambda_{\rm cutoff}^4/(16\pi^2)$ (plus for bosons, minus for fermions), so $\rho_{\rm energy}=c_{\rm vacuum}\,\Lambda_{\rm cutoff}^4$ with $c_{\rm vacuum}=(N_B-N_F)/(16\pi^2)+V_{\min}/\Lambda_{\rm cutoff}^4$. Here the minimum is an energy density, divided by the fourth power of the cutoff to form a dimensionless number. In the dark sector the four massless vectors of SU(2) x U(1) ($N_B=8$) and the isodoublet of Dirac fields ($N_F=8$) cancel the $\Lambda_{\rm cutoff}^4$ term exactly, and $c_{\rm vacuum,dark}=V_{\min}/\Lambda_{\rm cutoff}^4$=\char45{}4.5814e\char45{}4. The observed density $\rho_{\rm target}$=(2.2404 meV)$^4$ [1] is matched in magnitude for $\Lambda_{\rm match}$=15.313 meV; adding the Standard Model ($N_B-N_F=-62$) gives $c_{\rm vacuum,all}$=\char45{}3.9308e\char45{}1 and $\Lambda_{\rm match}$=2.829 meV, while a cutoff at the Planck mass overshoots by $10^{122.5}$ [13]. Both estimates are negative: the magnitude is natural for a cutoff of order 10 meV, but the sign is opposite to the observed one, so the condensation alone does not explain the dark energy. The superfluid energy $\Omega_0$ belongs to matter at finite density, not to the vacuum, and is not included; the zero\char45{}point terms of the massive $W^{1,2}$ (order $m_W^2\Lambda_{\rm cutoff}^2$) are not yet included.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Dark matter.} A homogeneous oscillation of the pair condensate about its ground state has the reported ratio of pressure to energy density $w$=\char45{}0.000211 for a small amplitude (\char45{}0.02316 after a quench to half the ground\char45{}state value), and in a flat FLRW universe its energy density dilutes as $a_{\rm scale}^{-3}$: it behaves like cold, pressureless matter. The candidates are also the massive particles of the two breakings: the vectors $W^{1,2}$, the fermion\char45{}number boson and the dilation field; the amplitude mode; the gapped quasiparticles; and bound pairs. Each is dark (no Standard Model charge) and couples to ordinary matter only through gravity. The massless zeugon would be dark radiation, bounded by the measured number of relativistic species. Their stability, production in the early universe, relic density and self\char45{}interaction are not yet computed; we list them as the tests that the hypothesis must pass.\par\vspace{5pt}
+\major{IX   Summary}{unit8}\pdfbookmark[0]{IX   Summary}{navunit8}
+The source reports the following proposals and estimates, NOT COMPUTED here except where explicitly marked. They include a two\char45{}stage breaking to the Lorentz factor and a hidden circle, the hypothesis of an unscreened third vector in the stated regime, and the field equations of the hidden Dirac doublet; the first breaking by the quartic potential with a dynamical mass; the superfluid by three methods with the same gap, its quasiparticles, its effective Lagrangian, its amplitude mode and the masses of the second Higgs mechanism; Lord\char39{}s gauge theory of gravitation with corrected equations and its identification with the Lorentz part of the gauge group; the masses of $W^{1,2}$ at the first breaking; the share of each gauge boson in the pairing with computed masses (at the benchmark density the gauge bosons together repel and the quartic potential drives the pairing; the zeugon dominates at low density and binds spin\char45{}zero pairs in the vacuum); the evolution of the pair field in time; the dust\char45{}like dilution of an oscillating condensate in a flat FLRW universe; the absence of a torsion source in the ground state; a static self\char45{}gravitating ball of pairs (Newtonian); and an estimate of the vacuum energy whose magnitude matches the observed dark energy for a cutoff of order 10 meV but whose sign is negative. Not established: the gravitational dynamics of the broken non\char45{}compact gauge fields, a relativistic self\char45{}gravitating example, the relic abundance, the status of the contact term of the absorbed Goldstone mode, and any quantitative identification with dark matter or dark energy; the sign of the vacuum energy argues against the condensate as dark energy by itself.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Data availability.} Numerical values are attributed to the dated manuscript. They have not been promoted to verified predictions in this edition.\par\vspace{5pt}
+\major{Appendix A: Definitions}{unit9}\pdfbookmark[0]{Appendix A: Definitions}{navunit9}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Amplitude mode:} the oscillation of the size of a condensate about its value in the ground state (the analogue of the Higgs particle).\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} A change in the magnitude of a specified collective field. Label its background, normalization and dynamical approximation before attaching a frequency.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Chirality, left and right chiral.} In the chiral basis the upper left\char45{}handed eigenspace of $\gamma^{\rm ch}_{\rm LL}$ has eigenvalue $-1$ and transforms by $(S_{\rm lift}^\dagger)^{-1}$. The lower right\char45{}handed eigenspace has eigenvalue $+1$ and transforms by $S_{\rm lift}$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use the upper left\char45{}handed and lower right\char45{}handed eigenblocks.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Clifford algebra:} the algebra generated by matrices with $\gamma_{\rm LL}^\mu\gamma_{\rm LL}^\nu+\gamma_{\rm LL}^\nu\gamma_{\rm LL}^\mu=2\eta^{\mu\nu}$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify the quadratic form, generator range and whether the representation is real or complex. Preserve the separate split and space\char45{}time constructions.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Change of representation:} the replacement $\gamma_{\rm LL}^\mu\to S_{\rm basis}\gamma_{\rm LL}^\mu S_{\rm basis}^{-1}$, $\widehat\Psi_{30}\to S_{\rm basis}\widehat\Psi_{30}$, which leaves the Dirac equation unchanged.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} State whether the basis change is global or local. Transform the connections when derivatives act on a local basis. Distinguish a spin basis change from a change of coordinates.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Compact group.} A group compact in its topology. For a finite\char45{}dimensional matrix group with the subspace topology this means closed and bounded in the ambient matrix space.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use compactness in the group topology. Apply the closed and bounded description only in the specified finite\char45{}dimensional matrix space.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Composite scalar:} a spin\char45{}zero field built from a product of fermion fields, such as a pair.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify the Lorentz action on the product and separately any particle interpretation. State invariance under spatial rotations separately.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Condensate.} A macroscopic ordered state described here by a chosen field expectation in a stated gauge.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Identify which operator or classical amplitude is used, the state, the approximation and any gauge choice. Separate macroscopic occupation from a chosen field expectation.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Connection:} the field in a covariant derivative that compares quantities at neighbouring points.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify the representation, derivative sign and whether the connection acts on a frame, spin index or internal index.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Cooper pair.} A correlated pair of fermions near a Fermi surface.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use a correlated pair of fermions near a Fermi surface. State a vacuum bound\char45{}state condition separately whenever intended.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Cornwall\char45{}Jackiw\char45{}Tomboulis method:} computation of the energy as a functional of the full propagator, including its anomalous (pair) part.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use a stationary functional of mean fields and full two\char45{}point functions. Specify the retained channels and truncation before comparing values.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Cosmological constant:} a constant energy density of empty space, with equation of state $p=-\rho$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify a geometric coefficient in the gravitational equation or a matter energy density, with sign and normalization for moving the term between sides.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Custodial symmetry.} The surviving hidden circle generated by $T_{{\rm hidden},3}$. The proposed protection of the third vector mass is NOT COMPUTED.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Identify both the surviving group and the observable. The classical diagonal action in the 28 November construction differs from the hidden isospin circle of the 30 November doublet.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Dark energy, dark matter:} the uniform component that accelerates the expansion; the clustering component that emits no light.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Separate the expansion and clustering tests. Neither a particle label nor a condensate label establishes a cosmological identification.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Hidden Dirac doublet.} Two four\char45{}component Dirac fields assembled into $\widehat\Psi_{30}$. The Penrose dark spinor is the single field $\widehat\chi_{\rm Penrose}$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Preserve the four\char45{}component Penrose field. Qualify each manuscript’s larger multiplet by date and by classical or quantum status.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Effective potential:} the energy density of the vacuum as a function of constant mean fields.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Name its arguments, regularization, variational approximation, reference energy and thermodynamic ensemble.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Equation of state.} A relation between thermodynamic variables. For nonzero density $\rho$, the ratio $w=p/\rho$ is its pressure\char45{}to\char45{}density parameter.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use the relation between pressure and energy density. Use the pressure\char45{}to\char45{}density ratio only as a parameter where density is nonzero.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} fermion\char45{}pair condensation:} the condensation of pairs of fermions into one state.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use fermion\char45{}pair condensation. Retain the exclusion rule for individual fermion states.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Gap.} The infimum of nonnegative single\char45{}fermion excitation energies on the specified branch. It may be zero.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} A trial amplitude and the energy of two excitations are distinct quantities.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Gauge group, gauge\char45{}covariant derivative:} a group of local transformations; the derivative that transforms like the field.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Give the global group including any central quotient, its representation, and the sign of the matrix added to ordinary differentiation.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Goldstone mode:} the massless oscillation along a direction of a broken continuous symmetry.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify the global broken direction and kinetic term. For a gauged direction identify the would\char45{}be mode separately.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Graviton:} the quantum of the gravitational field, of helicity $\pm2$.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Reserve the word for a graviton quantum. Describe the classical wave calculation as a calculation of linearized tensor modes.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Helicity:} the component of the spin along the momentum.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use angular momentum projected along the propagation direction, with the state or wave representation specified. Keep the duality convention separate.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Higgs mechanism:} a gauge field of a broken generator absorbs the Goldstone mode and becomes massive.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify the broken gauge direction, reference field and vector mass term. Require independent evidence of the vacuum and spectrum.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Hubbard\char45{}Stratonovich method:} the replacement of a quartic interaction by a boson field.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Name the auxiliary variable and the factor it couples to. Distinguish a stationary substitution from the full integral transformation.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Kohn\char45{}Sham method:} density\char45{}functional theory with an auxiliary system of non\char45{}interacting particles.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Identify which densities the auxiliary independent\char45{}particle system must reproduce. Keep the auxiliary potential distinct from a measured gap.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Lorentz super\char45{}loop, M31, Moufang loop, super\char45{}loop, spinor charge:} The loop has unique left and right division and an identity. The three Moufang identities hold. The Lorentz super\char45{}loop has a selected spin subgroup and an automorphism action on the complementary spinor directions. M31 is the full Hermitian event space.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} The coordinates of the tangent spinor directions commute. A quantum\char45{}field interpretation is an additional hypothesis.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Mean field:} the replacement of a fluctuating product of fields by expectation values.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Name the averaged operator, state and approximation used for its replacement. A trial field and its stationary value are separate arguments.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Order parameter:} a quantity that vanishes in the symmetric state and not in the broken one.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use a quantity characterizing the order under a specified symmetry. Record the gauge and the distinction between an orientation and an invariant diagnostic.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Quasiparticle:} an excitation of an interacting system that behaves like a particle.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use a mode of the specified medium. State its energy branch, background and degeneracy convention.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Singlet, spin\char45{}zero (S = 0) pair:} invariant under a group; a pair of total spin zero.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify total spin zero and test internal transformations separately. A spin singlet can carry internal indices.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Spin connection:} the connection of the local Lorentz group acting on spinors and frames.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Give the matrix acting on spinors, its frame convention, and the sign in the derivative. Retain a different name for the frame coefficients.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Spontaneous symmetry breaking:} a ground state less symmetric than the laws.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} State which symmetry acts and how the state is selected. For a gauge model specify the stabilizer and physical diagnostic separately.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Superfluid:} a phase with coherence and nonzero phase stiffness.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} For comparing models, specify phase coherence and a stiffness criterion. Record transport without friction as a separate physical question.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Tetrad (vierbein):} four orthonormal reference vectors at each point.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Use an orthonormal frame of four tangent vectors and explicitly name the dual coframe of covectors. State the metric used.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Vacuum energy:} the energy density of the ground state.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Specify the energy density of the chosen ground state, subtraction and additive constant. Keep finite\char45{}density grand\char45{}potential differences separate.\par}\vspace{4pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Zeugon.} The third hidden isospin vector of the 30 November doublet model. Its exchange depends on the state, the other interactions and screening.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Usage.} Qualify the third hidden isospin vector by the doublet model, state and order of approximation. Reserve $X^1_\mu$ and $X^2_\mu$ for the two Penrose phase connections.\par}\vspace{4pt}
+\major{Appendix B: Symbols}{unit10}\pdfbookmark[0]{Appendix B: Symbols}{navunit10}
+• $\widehat\Psi_{30}$, $\widehat\Psi_{30,\rm rotated}$ denote the initial and mass\char45{}rotated doublets.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} The first column is in the original variables and the second in the mass\char45{}rotated variables. Both have the same internal multiplicity.\par}\vspace{4pt}
+• $\mathrm u$, $\mathrm d$: the two members of the isodoublet\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Label the two internal basis members upper and lower. Retain their common hidden\char45{}group label in both names.\par}\vspace{4pt}
+• $\eta_{\mu\nu}$, $X_{\rm event}$, $x^\mu$: metric of M31; point as a Hermitian matrix; coordinates\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use Minkowski metric, Hermitian event matrix and event coordinates. Restrict the event matrix name to this representation.\par}\vspace{4pt}
+• $\sigma_j$, $\gamma_{\rm LL}^\mu$, $\gamma^{\rm ch}_{\rm LL}$, $C_{\rm LL}$, $P_{\rm L,R}$: Pauli, Dirac and chirality matrices; charge conjugation; projectors\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use spin Pauli basis, chiral Dirac matrices, Dirac chirality, charge conjugation matrix and left and right projectors. On a separate internal factor give Pauli matrices an internal index.\par}\vspace{4pt}
+• $G_{\rm group}$, $G_{30,\rm compact}$, $G_{30,\rm noncompact}$ denote the proposed direct product and its compact and noncompact factors.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} The two compact internal groups form a direct product in this proposal. Its global form is a model assumption.\par}\vspace{4pt}
+• $T_{{\rm hidden},\iota}$, $N_{\rm hidden}$, $L_{\mu\nu}$, $P_\mu$, $K_\mu$, $D_{\rm dilation}$, $X_{{\rm generator},A}$: generators\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Name the generators hidden isospin, hidden number, Lorentz, translation, special conformal and dilation respectively. The final letter with an algebra index denotes the collective noncompact basis.\par}\vspace{4pt}
+• $W^{\iota}_\mu$, $B_\mu$, $\mathcal A^A_\mu$, $K_{30,\mu}$: gauge fields; whole connection\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use hidden isospin potential, number potential, noncompact coefficient and total derivative connection. State the sign of each contribution with the derivative.\par}\vspace{4pt}
+• $g_{\rm I}$ and $g_{\rm N}$ denote the hidden isospin and hidden number couplings.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} The hidden number coupling is distinct from Newton’s constant.\par}\vspace{4pt}
+• $m_{30,\rm bare}$, $M_{\rm background}$, $M_{{\rm background},0}$: bare mass; mass after the first breaking\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use bare 30 November fermion mass, background\char45{}dependent mass and its value at the first potential minimum. Reserve the pair mass for the bound\char45{}state example.\par}\vspace{4pt}
+• $V_{30}$, $G_{30,\rm scalar}$, $G_{30,\rm current}$, $G_{30,\rm pseudoscalar}$, $G_{30,\rm pair}$, $G_{30,\rm exchange}$, $G_{30,\rm total}$: the quartic potential and its couplings; zeugon share; total pair coupling\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use dark quartic potential, scalar, current, pseudoscalar and pair couplings, exchange contribution and total pairing strength. State the exchange approximation. Distinguish the signed scalar term of the Penrose action.\par}\vspace{4pt}
+• $J^{\iota}_A$, $\kappa^{AB}$, $\Phi_{30,\rm channels}^{\iota}$, $b_j$, $H$, $A^{\iota}$, $\tau_\iota$: currents; inverse trace form; pairs; pair basis; invariant form; conjugate\char45{}pair matrices; isospin matrices\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use noncompact isovector current, inverse generator trace form, six pair components per internal direction, pair basis, pair Hermitian form, conjugate\char45{}pair matrices and internal Pauli matrices.\par}\vspace{4pt}
+• $\sigma_{\rm mean}$, $\pi_{\rm mean,3}$, $V$, $I(M_{\rm background})$, $\Lambda_{\rm cutoff}$, $G_{30,\rm critical}$: mean fields, effective potential, its integral, cutoff, critical coupling\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use scalar and pseudoscalar mean fields, uniform effective potential, regulated integral, momentum cutoff and critical coupling. Retain the circle constant in the integration measure.\par}\vspace{4pt}
+• $\mu_{\rm chemical}$, $k_F$, $\varepsilon_k$, $E_\mp$: chemical potential, Fermi momentum, energies\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use chemical potential, Fermi momentum, single\char45{}particle energy and the two excitation branches. Keep the lower and upper branch signs.\par}\vspace{4pt}
+• $\Delta$, $\Delta_0$, $\Delta_t$, $\Delta_s$, $F_{\rm anomalous}$, $\lambda_{\rm density}$: pair field, its value, trial amplitude, Kohn\char45{}Sham potential, anomalous density, Kohn\char45{}Sham parameter\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use pair order amplitude, its value at the minimum of the pair potential, trial amplitude, auxiliary potential, anomalous density and density\char45{}functional parameter. Exclude the summed coordinate index from the last meaning.\par}\vspace{4pt}
+• $\Omega_{\rm HS}$, $\Gamma_{\rm functional}$, $E_g$, $T_s$, $\Omega_0$: auxiliary potential, stationary functional, ground\char45{}state energy, auxiliary kinetic functional and energy shift relative to the normal gas\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use auxiliary\char45{}field potential, stationary two\char45{}point functional, ground\char45{}state energy, auxiliary kinetic functional and energy density relative to the unpaired state.\par}\vspace{4pt}
+• $Z_t$, $Z_s$, $v_s$, $V_{\rm eff}$: kinetic coefficients, Goldstone speed, effective potential of the superfluid\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Name the temporal and spatial kinetic coefficients separately, followed by the phase speed and effective pair potential. Keep distinct from the neutral\char45{}fluid compression speed.\par}\vspace{4pt}
+• $\alpha_{\rm net}$: unscreened inverse\char45{}distance strength of the zeugon attraction minus the repulsion of the fermion\char45{}number boson\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use net hidden attraction coefficient in the unscreened example. Retain the choice of internal charges and coupling normalization.\par}\vspace{4pt}
+• $m_{\rm number\,vector}$, $m_{W,\rm pair}$, $m_V$, $r_{\rm separation}$, $m_{\rm screening}$, $m_W$, $k_F^*$: vector masses; distance; screening mass of the zeugon; total mass of $W^{1,2}$; edge of the zeugon\char45{}dominated window\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use number\char45{}vector mass, pair contribution to the charged\char45{}vector mass scale, generic vector mass, separation, screening mass, total vector mass and crossover momentum. The star here labels a threshold.\par}\vspace{4pt}
+• $f_W$, $m_{W^{1,2}}$, $k$: decay constant of the would\char45{}be Goldstone mode of the first breaking; mass of $W^1$, $W^2$; momentum\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use first\char45{}stage decay constant, vector mass from the first breaking and radial momentum. Retain the two component labels of the vectors.\par}\vspace{4pt}
+• $e_{\hat a}{}^\mu$, $\omega_{\mu\hat a\hat b}$, $\Gamma_{{\rm spin},30,\mu}$, $R_{\mu\nu\rho\sigma}$, $S_{\rm basis}$: tetrad, spin connection, spinor connection, curvature, change of representation\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Name the inverse coframe vectors, Lorentz connection components, spinor connection matrix, space\char45{}time curvature and local change of representation. Give frame and coordinate indices different names.\par}\vspace{4pt}
+• $G_{\rm SM}^A{}_\mu$, $W_{\rm SM}^a{}_\mu$, $B_{\rm SM}{}_\mu$, $t_{\rm color}^A$, $\tau_{\rm weak}^a$, $Y_{\rm hypercharge}$, $f_{\rm SM}$: gluon, weak and hypercharge fields, generators, hypercharge, a Standard Model field\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} The Standard Model labels separate all these fields from the hidden potentials.\par}\vspace{4pt}
+• $C_{\hat b\hat a}{}^{\hat e}$, $a_{{\rm Lord},\hat a\hat b}{}^{\hat e}$, $g_{\rm Lord}$ (Lord): Lord\char39{}s frame coefficients, Yang\char45{}Mills fields and coupling\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use Lord frame coefficient, Lord auxiliary field and Lord coupling. Keep the two lower\char45{}index orders as printed. A representation\char45{}dependent decomposition needs its own verification.\par}\vspace{4pt}
+• $T_{\mu\nu}$, $\rho_{\rm energy}$, $w$, $a_{\rm scale}$: energy\char45{}momentum tensor, vacuum energy density, pressure\char45{}to\char45{}density ratio, scale factor\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} The time\char45{}positive convention uses the rest energy density. The pressure ratio is defined only for nonzero density.\par}\vspace{4pt}
+• $J_5^\mu$, $G_{\rm Newton}$ (Newton): axial current (spin density); Newton\char39{}s constant\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use axial current and Newton constant. In the coefficient of the torsion term the other prefactor is the numerical circle constant.\par}\vspace{4pt}
+• $R_{99}$, $c_{99}$, $M_{\rm ball}$, $m_{\rm pair}$ (pair), $\hbar$: radius with 99 per cent of the mass of a ball of pairs, its coefficient, mass of the ball, mass of a pair, reduced Planck constant\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use radius enclosing 99 percent of the mass, profile coefficient, total ball mass, constituent pair mass and reduced Planck constant. Keep the explicit unit convention.\par}\vspace{4pt}
+• $\rho_{\rm target}$, $N_B$, $N_F$, $c_{\rm vacuum}$, $c_{\rm vacuum,dark}$, $c_{\rm vacuum,all}$, $\Lambda_{\rm match}$: observed dark\char45{}energy density; numbers of bosonic and fermionic degrees of freedom; vacuum energy in units of $\Lambda_{\rm cutoff}^4$ (dark sector; with the Standard Model); cutoff fitted only to the magnitude of $\rho_{\rm target}$\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use target energy density, bosonic and fermionic degree counts, dimensionless vacuum coefficient with its matter content specified, dark\char45{}only coefficient, combined coefficient and matching cutoff. Distinguish the speed of light.\par}\vspace{4pt}
+• $f_0,\dots,f_7$, $q$, $\mathrm{i},\mathrm{j},\mathrm{k}$, $S_{\rm lift}$, $\vartheta$: octonion units, a quaternion and its units, unit bi\char45{}quaternion, rapidity\par\vspace{5pt}
+\Needspace{4\baselineskip}{\fontsize{8.6}{11.3}\selectfont\color{steel} {\bfseries\color{sea} Interpretation.} Use the cyclic octonion units with the signed conversion. Give the quaternion and its three units the quaternion basis names. Use spin lift for the determinant\char45{}one matrix and rapidity for the scalar boost parameter.\par}\vspace{4pt}
+• $G_{\rm auxiliary},s_{\rm auxiliary},O$ denote the auxiliary coupling, stationary scalar and chosen bilinear. $g_{\rm source}$ is the point\char45{}source coupling and $q_{\rm source}$ its hidden charge.\par\vspace{5pt}
+• $\chi_{\rm Weyl,left},\phi_{\rm Weyl,right}$ are the left and right Weyl columns. $\vartheta_{\rm mass}$ is the mass rotation angle.\par\vspace{5pt}
+• $\iota$ labels an internal direction, $j$ a spatial direction, and $\mathsf a^\mu$ a translation. The pair basis label on $b_j$ is local to the ordered list of six matrices.\par\vspace{5pt}
+\major{References}{unit11}\pdfbookmark[0]{References}{navunit11}
+[1] Planck Collaboration, \char34{}Planck 2018 results. VI. Cosmological parameters\char34{}, Astron. Astrophys. 641, A6 (2020).\par\vspace{5pt}
+[2] E. A. Lord, \char34{}General relativity from gauge invariance\char34{}, Proc. Camb. Phil. Soc. 69, 423 (1971).\par\vspace{5pt}
+[3] J. M. Cornwall, R. Jackiw and E. Tomboulis, \char34{}Effective action for composite operators\char34{}, Phys. Rev. D 10, 2428 (1974).\par\vspace{5pt}
+[4] L. N. Oliveira, E. K. U. Gross and W. Kohn, \char34{}Density\char45{}functional theory for superconductors\char34{}, Phys. Rev. Lett. 60, 2430 (1988).\par\vspace{5pt}
+[5] S. W. MacDowell and F. Mansouri, Phys. Rev. Lett. 38, 739 (1977).\par\vspace{5pt}
+[6] K. S. Stelle and P. C. West, Phys. Rev. D 21, 1466 (1980).\par\vspace{5pt}
+[7] Y. Nambu and G. Jona\char45{}Lasinio, Phys. Rev. 122, 345 (1961).\par\vspace{5pt}
+[8] J. Bardeen, L. N. Cooper and J. R. Schrieffer, Phys. Rev. 108, 1175 (1957).\par\vspace{5pt}
+[9] P. L. Nash, \char34{}Identities satisfied by the generators of the Dirac algebra\char34{}, J. Math. Phys. 25, 204 (1984).\par\vspace{5pt}
+[10] P. L. Nash, \char34{}A new spin\char45{}1/2 wave equation\char34{}, J. Math. Phys. 26, 1363 (1985).\par\vspace{5pt}
+[11] P. L. Nash, \char34{}On the structure of the split octonion algebra\char34{}, Nuovo Cimento B 105, 31 (1990).\par\vspace{5pt}
+[12] P. L. Nash, \char34{}Second gravity\char34{}, J. Math. Phys. 51, 042501 (2010).\par\vspace{5pt}
+[13] S. Weinberg, \char34{}The cosmological constant problem\char34{}, Rev. Mod. Phys. 61, 1 (1989).\par\vspace{5pt}
 \end{document}
