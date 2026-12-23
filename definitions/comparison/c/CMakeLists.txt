@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(m31_conventions C)
+add_executable(conventions verify.c)
+set_target_properties(conventions PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED YES)
+target_compile_options(conventions PRIVATE -Wall -Wextra -Werror)

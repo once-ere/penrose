@@ -1,0 +1,7 @@
+[package]
+name = "m31-conventions"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[workspace]

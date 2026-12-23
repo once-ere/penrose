@@ -1,0 +1,6 @@
+Wolfram Language exact checks passed
+WEYL positive diagonal boost family and reversed witness
+CIRCLE PAIR TRACE explicit matrix identities
+CONNECTION symbolic residual for both signs
+SPECTRUM VACUUM symbolic polynomials
+STABILIZER all 36 grid points
