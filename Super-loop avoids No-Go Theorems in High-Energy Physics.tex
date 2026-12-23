@@ -1,0 +1,630 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.65in, top=0.6in, bottom=0.65in]{geometry}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fix-cm}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{ragged2e}
+
+% Color Palette
+\definecolor{slateDark}{HTML}{0F172A}
+\definecolor{slateText}{HTML}{1E293B}
+\definecolor{slateMuted}{HTML}{475569}
+\definecolor{slateSubtle}{HTML}{64748B}
+\definecolor{slateBorder}{HTML}{CBD5E1}
+\definecolor{slateBg}{HTML}{F8FAFC}
+\definecolor{slateTagBg}{HTML}{F1F5F9}
+\definecolor{slateSectionBg}{HTML}{E2E8F0}
+
+\definecolor{blueAccent}{HTML}{2563EB}
+\definecolor{blueBadgeText}{HTML}{1D4ED8}
+\definecolor{blueBadgeBg}{HTML}{EFF6FF}
+\definecolor{blueBadgeBorder}{HTML}{BFDBFE}
+
+\definecolor{amberAccent}{HTML}{D97706}
+\definecolor{amberBg}{HTML}{FFFBEB}
+\definecolor{amberBadgeText}{HTML}{92400E}
+\definecolor{amberBadgeBg}{HTML}{FEF3C7}
+\definecolor{amberBadgeBorder}{HTML}{F59E0B}
+
+\color{slateText}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\fontsize{8.5}{10}\selectfont\color{slateSubtle}Theoretical High-Energy Physics $\bullet$ Student Reference Handout}
+\fancyfoot[R]{\fontsize{8.5}{10}\selectfont\color{slateSubtle}Page \thepage\ of \pageref{LastPage}}
+
+% Custom Commands & Environments
+\newcommand{\sectionbanner}[1]{%
+  \vspace{12pt}%
+  \noindent\colorbox{slateSectionBg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{2pt}%
+      \textbf{\fontsize{11.5}{14}\selectfont\color{slateDark}#1}%
+      \vspace{2pt}%
+    }%
+  }%
+  \vspace{8pt}%
+  \nopagebreak%
+}
+
+\newcommand{\domainbadge}[1]{%
+  \tcbox[on line, arc=2pt, boxsep=1.5pt, left=4pt, right=4pt, top=0.5pt, bottom=0.5pt,
+         colback=blueBadgeBg, colframe=blueBadgeBorder, boxrule=0.5pt]{%
+    \fontsize{7.2}{9}\selectfont\textbf{\color{blueBadgeText}\MakeUppercase{#1}}%
+  }%
+}
+
+\newcommand{\colemanbadge}[1]{%
+  \tcbox[on line, arc=2pt, boxsep=1.5pt, left=4pt, right=4pt, top=0.5pt, bottom=0.5pt,
+         colback=amberBadgeBg, colframe=amberBadgeBorder, boxrule=0.5pt]{%
+    \fontsize{7.2}{9}\selectfont\textbf{\color{amberBadgeText}\MakeUppercase{#1}}%
+  }%
+}
+
+\newtcolorbox{theoremcard}[3][]{%
+  enhanced,
+  nobeforeafter,
+  arc=3pt,
+  boxrule=0.8pt,
+  colframe=slateBorder,
+  colback=white,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=0pt, after skip=8pt,
+  #1,
+  title={\textbf{\fontsize{10.5}{13}\selectfont\color{slateDark}#2}\hspace{6pt}#3},
+  coltitle=slateDark,
+  attach title to upper={\par\vspace{4pt}},
+}
+
+\newcommand{\takeawaybox}[2][slateTagBg]{%
+  \vspace{5pt}%
+  \noindent\colorbox{#1}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \RaggedRight\fontsize{9}{12.5}\selectfont\color{slateDark}#2%
+    }%
+  }%
+}
+
+\begin{document}
+
+% Title Banner
+{\fontsize{8.5}{10}\selectfont\textbf{\color{blueAccent}\MakeUppercase{High-Energy Physics $\bullet$ Quantum Field Theory \& String Theory}}}\par
+\vspace{3pt}
+{\fontsize{19}{22}\selectfont\textbf{\color{slateDark}Super-loop avoids No-Go Theorems in High-Energy Physics}}\par
+\vspace{4pt}
+{\fontsize{10}{13}\selectfont\color{slateMuted}A structured student study guide to fundamental physical limits, constraints, and theoretical loopholes}\par
+\vspace{8pt}
+{\color{slateDark}\hrule height 2pt}
+\vspace{12pt}
+
+% Intro Callout
+\begin{tcolorbox}[
+  enhanced,
+  arc=0pt,
+  boxrule=0pt,
+  leftrule=3.5pt,
+  colframe=blueAccent,
+  colback=slateBg,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=0pt, after skip=6pt
+]
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  \textbf{\color{slateDark}What is a No-Go Theorem?} In theoretical physics, a no-go theorem proves that a particular physical situation, mathematical structure, or unification scheme is impossible under a specific set of axioms. Rather than ending research, these theorems act as signposts---showing physicists which underlying assumptions (such as locality, Lorentz invariance, or ordinary Lie algebras) must be relaxed to build new physics.
+\end{tcolorbox}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\sectionbanner{1.  Loop and Lorentz super-loop}
+
+\section{Loop and Lorentz super-loop; Algebra and flat space-time}\label{algebra-and-flat-space-time}
+
+\subsection{An algebra with four basis
+elements}\label{an-algebra-with-four-basis-elements}
+
+Write \(\mathbb R\) for the real numbers and \(\mathbb C\) for the
+complex numbers, with imaginary unit \(i\) satisfying \(i^2=-1\). A
+\textbf{real quaternion} is a linear combination of four basis elements
+\(\mathbf e_0,\mathbf e_1,\mathbf e_2,\mathbf e_3\) with real
+coefficients. For instance, with \(q_0,q_1,q_2,q_3\in\mathbb R\), the
+quaternion \(\mathbf q\) is
+\(q_0\mathbf e_0+q_1\mathbf e_1+q_2\mathbf e_2+q_3\mathbf e_3\). The
+algebra of these numbers is \(\mathbb H\). Its identity is
+\(\mathbf e_0=1\), and the other basis elements square to
+\(-\mathbf e_0\). Multiplying two different imaginary basis elements in
+forward cyclic order gives the third, so
+\(\mathbf e_1\mathbf e_2=\mathbf e_3\) and
+\(\mathbf e_2\mathbf e_3=\mathbf e_1\) and
+\(\mathbf e_3\mathbf e_1=\mathbf e_2\). Reversing the order changes the
+sign. Multiplication of arbitrary quaternions follows by distribution
+over addition. It is \textbf{associative} (moving the parentheses of
+three factors leaves the product unchanged), but not
+\textbf{commutative} (reversing two factors can change it).
+
+\textbf{Complexified quaternions}, also called \textbf{bi-quaternions},
+are the same algebra with complex coefficients in this basis instead of
+real coefficients. The product rules are unchanged and the scalar \(i\)
+commutes with every basis element. In particular \(i\) is \textbf{not}
+any of the \(\mathbf e_j\), where \(j=1,2,3\). For example, the
+complexified quaternion
+\(\mathbf b=(1+i)\,\mathbf e_0+2i\,\mathbf e_1-\mathbf e_3\) contains
+both complex coefficients and quaternion basis elements.
+
+The \textbf{quaternion conjugate}, written \(\bar{\mathbf b}\), negates
+the coefficients on \(\mathbf e_1,\mathbf e_2,\mathbf e_3\) without
+complex-conjugating them. It reverses the order of products. Write
+\(N_{\rm LL}(\mathbf b)\) for the scalar such that
+\(\mathbf b\bar{\mathbf b}=N_{\rm LL}(\mathbf b)\mathbf e_0\). The
+two-factor multiplication rules show that \(N_{\rm LL}\) is the sum of
+the \emph{squares} of the four coefficients. The upright suffix labels
+the algebra construction; it is not a summation index. Products of
+different basis elements cancel in pairs. For complex coefficients it is
+not the sum of modulus squares and need not be real. Associativity gives
+\(N_{\rm LL}(\mathbf a\mathbf b)=N_{\rm LL}(\mathbf a)N_{\rm LL}(\mathbf b)\)
+for any complexified quaternions \(\mathbf a,\mathbf b\): multiply
+\(\mathbf a\mathbf b\) by \(\bar{\mathbf b}\bar{\mathbf a}\) and first
+evaluate \(\mathbf b\bar{\mathbf b}\). A \textbf{unit quaternion} in
+this article is a real quaternion with \(N_{\rm LL}=1\).
+
+\subsection{An algebra with eight basis
+elements}\label{an-algebra-with-eight-basis-elements}
+
+Form pairs of complexified quaternions. Use a new basis element
+\(\mathbf e_4\) to write a pair as \(\mathbf a+\mathbf b\mathbf e_4\).
+For two such pairs, with \(\mathbf a,\mathbf b,\mathbf c,\mathbf d\)
+complexified quaternions, define their product by \[
+\begin{aligned}
+(\mathbf a+\mathbf b\mathbf e_4)(\mathbf c+\mathbf d\mathbf e_4)
+={}&(\mathbf a\mathbf c-\bar{\mathbf d}\mathbf b)\\
+ &+(\mathbf d\mathbf a+\mathbf b\bar{\mathbf c})\mathbf e_4 .
+\end{aligned}
+\] This is the \textbf{Cayley--Dickson product}. With real coefficients
+it defines the octonion algebra \(\mathbb O\); with complex coefficients
+it defines the \textbf{complexified octonions}, or
+\textbf{bi-octonions}. Denote the complex algebra by
+\(\mathbb B_{\rm LL}\). It contains the complexified quaternions as the
+pairs with second component zero. Its additional basis elements are
+\(\mathbf e_4\) and \(\mathbf e_{4+j}=\mathbf e_j\mathbf e_4\) for
+\(j=1,2,3\). The product is not associative: \[
+\begin{aligned}
+(\mathbf e_1\mathbf e_2)\mathbf e_4&=\mathbf e_7,\\
+\mathbf e_1(\mathbf e_2\mathbf e_4)&=-\mathbf e_7.
+\end{aligned}
+\] Indeed, the second factor in the first product is \(\mathbf e_4\) and
+\(\mathbf e_1\mathbf e_2=\mathbf e_3\). In the second product the rule
+for multiplying a quaternion on the left of \(\mathbf b\mathbf e_4\)
+puts that quaternion to the \emph{right} of \(\mathbf b\). It therefore
+reverses the sign.
+
+For a complexified octonion
+\(\mathbf x=\mathbf a+\mathbf b\mathbf e_4\), extend the conjugation by
+\(\bar{\mathbf x}=\bar{\mathbf a}-\mathbf b\mathbf e_4\). Its
+\textbf{complex norm} is
+\(N_{\rm LL}(\mathbf x)=N_{\rm LL}(\mathbf a)+N_{\rm LL}(\mathbf b)\).
+The product with \(\bar{\mathbf x}\) equals
+\(N_{\rm LL}(\mathbf x)\mathbf e_0\). The norm of a product is the
+product of the norms: substituting the two components of the
+Cayley--Dickson product yields the four products of the component norms.
+The mixed terms cancel because the scalar part, the coefficient of
+\(\mathbf e_0\), is unchanged when the first factor of a quaternion
+product is moved to the end. The algebra is \textbf{alternative},
+meaning that the two bracketings of a triple product coincide if the
+first two factors are equal or the last two are equal. These two
+equalities extend from real to complex coefficients because they are
+polynomial identities in the coefficients. In an alternative algebra,
+any two elements generate an associative algebra {[}6{]}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\sectionbanner{Loop}
+A \textbf{loop} is a set with a closed product and an identity in which
+left and right division both exist and are unique. Explicitly, for fixed
+\(\mathbf w\) and \(\mathbf y\) in the set, write \(\mathbf x\) for the
+unknown element in either division problem. Each of
+\(\mathbf w\mathbf x=\mathbf y\) and \(\mathbf x\mathbf w=\mathbf y\)
+has one solution in the set. A \textbf{group} is an associative loop. A
+\textbf{Moufang loop} is a loop that, for any three elements
+\(\mathbf x,\mathbf y,\mathbf z\), satisfies
+\[(\mathbf z\mathbf x)(\mathbf y\mathbf z)=(\mathbf z(\mathbf x\mathbf y))\mathbf z\]
+This identity holds in alternative algebras {[}6{]}; it does not imply
+associativity of the product on the whole set.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\sectionbanner{Lorentz super-loop}
+
+The \textbf{Lorentz super-loop}, denoted by \(\mathbb L_{\rm LL}\), is
+the set of complexified octonions \(\mathbf w\in\mathbb B_{\rm LL}\)
+with \(N_{\rm LL}(\mathbf w)=1\), with the product just defined.
+Multiplicativity of the norm makes it closed, \(\mathbf e_0\) is the
+identity, and \(\bar{\mathbf w}\) is the inverse of \(\mathbf w\). For
+example, the unique solution of \(\mathbf w\mathbf x=\mathbf y\) is
+\(\mathbf x=\bar{\mathbf w}\mathbf y\): \(\bar{\mathbf w}\) is a linear
+combination of \(\mathbf e_0\) and \(\mathbf w\), so products involving
+it, \(\mathbf w\) and \(\mathbf y\) can be reassociated inside the
+algebra generated by \(\mathbf w\) and \(\mathbf y\). The same argument
+gives right division. The product satisfies the Moufang identity above.
+It is not a group, as the displayed nonassociative triple has all its
+elements of norm one.
+
+\subsection{The space of events and its interval-preserving
+transformations}\label{the-space-of-events-and-its-interval-preserving-transformations}
+
+Define \(\mathbf x^*\) by complex-conjugating each coefficient of a
+complexified quaternion or octonion. Its \textbf{Hermitian conjugate} is
+\(\mathbf x^\dagger=(\bar{\mathbf x})^*\). A quaternion with complex
+coefficients is \textbf{Hermitian} if \(\mathbf x^\dagger=\mathbf x\):
+its coefficient on \(\mathbf e_0\) is real and the other three are
+imaginary. Let \(x^\mu\), \(\mu=0,1,2,3\), denote the four real numbers
+in the representation
+\[\mathbf x=x^0\mathbf e_0+i(x^1\mathbf e_1+x^2\mathbf e_2+x^3\mathbf e_3).\]
+The space of all such \(\mathbf x\) is \textbf{M31}, a smooth real
+four-dimensional vector space, with time coordinate \(x^0\) and spatial
+coordinates \(x^1,x^2,x^3\). It lies in the ambient complexified
+quaternion algebra, \textbf{not} in the norm-one super-loop: the norm of
+\(\mathbf x\) is not constrained. It is not closed under quaternion
+multiplication.
+
+In formulas, \(1_2\), \(1_4\) and \(1_8\) are the identity matrices of
+sizes two, four and eight. The operation \(\mathrm{diag}\) lists the
+entries or blocks of a diagonal matrix. Write \(\sigma_0=1_2\) and
+define the three \textbf{Pauli matrices} \(\sigma_1,\sigma_2,\sigma_3\)
+by \[
+\begin{aligned}
+\sigma_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},&
+\sigma_2&=\begin{pmatrix}0&-i\\i&0\end{pmatrix},&
+\sigma_3&=\mathrm{diag}(1,-1).
+\end{aligned}
+\] For matrices, the Hermitian conjugate is coefficientwise complex
+conjugation followed by transpose. Define the complex-linear map
+\(M_{\rm LL}\) by \(M_{\rm LL}(\mathbf e_0)=\sigma_0\) and
+\(M_{\rm LL}(\mathbf e_j)=-i\sigma_j\) for \(j=1,2,3\). The Pauli-matrix
+products give the quaternion products on the four basis elements, so
+\(M_{\rm LL}\) preserves multiplication. It takes the quaternionic
+Hermitian conjugate to the matrix Hermitian conjugate. On an element
+\(\mathbf x\) of M31 it gives the Hermitian matrix
+\[M_{\rm LL}(\mathbf x)=
+\begin{pmatrix}x^0+x^3&x^1-ix^2\\x^1+ix^2&x^0-x^3\end{pmatrix}.\] The
+determinant, the product of the diagonal entries minus the product of
+the off-diagonal entries, is \((x^0)^2-(x^1)^2-(x^2)^2-(x^3)^2\). Thus
+the metric on M31 is the \textbf{Minkowski metric}. Write \(\eta\) for
+its matrix \(\mathrm{diag}(1,-1,-1,-1)\). With two coordinate labels
+\(\mu,\nu\) running from zero to three, its entries are
+\(\eta_{\mu\nu}\) and its inverse entries are \(\eta^{\mu\nu}\). For
+example, the point
+\(\mathbf x=5\,\mathbf e_0+i\,\mathbf e_1+2i\,\mathbf e_2+2i\,\mathbf e_3\)
+has matrix \(\begin{pmatrix} 7 & 1-2i \\ 1+2i & 3 \end{pmatrix}\) and
+interval from the origin \(16\).
+
+On an arbitrary complexified quaternion, the same determinant
+calculation gives \(\det M_{\rm LL}=N_{\rm LL}\). The norm-one
+complexified quaternions form the matrix group
+\(\mathrm{SL}(2,\mathbb C)\), the complex two-by-two matrices with
+determinant one. For a norm-one complexified quaternion \(\mathbf g\),
+the map \(\mathbf x\mapsto\mathbf g\mathbf x\mathbf g^\dagger\)
+preserves Hermitian elements and their determinants. A linear
+transformation preserving the interval is a \textbf{Lorentz
+transformation}. The \textbf{kernel} of this action is the set of group
+elements acting as the identity on every event. It consists of
+\(\mathbf e_0\) and \(-\mathbf e_0\): a matrix in the kernel preserves
+\(1_2\), so its Hermitian conjugate equals its inverse. It must then
+commute with every Pauli matrix. Such a matrix is scalar, and its
+determinant must be one. The image is the component of Lorentz
+transformations connected to the identity, denoted by
+\(\mathrm{SO}_0(3,1)\): \(\mathrm{SL}(2,\mathbb C)\) is connected and
+the discrete kernel gives a six-dimensional image, of full dimension in
+that component. Thus the group of norm-one complexified quaternions is
+the \textbf{Lorentz spin group}, written \(\mathrm{Spin}(3,1)\) here for
+the connected double cover of \(\mathrm{SO}_0(3,1)\). The label counts
+three space directions and one time direction. Using \(-\eta\) instead
+of \(\eta\) gives three positive squares and one negative square and
+does not change the transformations preserving the form. A
+\textbf{spinor} is a column on which the spin group acts. The two sign
+choices need not act identically: the defining two-component spinor is
+multiplied by \(M_{\rm LL}(\mathbf g)\) and changes sign under the
+element that represents a full turn of the spatial frame.
+
+The \textbf{tangent directions at the identity} of the super-loop are
+first derivatives of paths through \(\mathbf e_0\) inside it. The
+derivative of the norm constraint makes the scalar component of each
+direction zero. Besides the directions of the subgroup of unit
+complexified quaternions, the tangent space contains the directions
+\(\mathbf b\mathbf e_4\). For comparison with the vector action,
+substituting in the Cayley--Dickson product shows that
+\[\mathbf a+\mathbf b\mathbf e_4\mapsto
+\mathbf g\mathbf a\bar{\mathbf g}+(\mathbf b\bar{\mathbf g})\mathbf e_4\]
+is an \textbf{automorphism}, an invertible map preserving that product.
+On the first component this is not the Lorentz action on events:
+\(\bar{\mathbf g}\) and \(\mathbf g^\dagger\) are different for general
+\(\mathbf g\). For instance, in the automorphism's product law, in its
+first component the two middle factors \(\bar{\mathbf g}\mathbf g\)
+cancel, leaving the image of
+\(\mathbf a\mathbf c-\bar{\mathbf d}\mathbf b\). In the matrix of the
+second component it multiplies the rows on the right by
+\(M_{\rm LL}(\mathbf g)^{-1}\): these are rows in the dual of the
+two-component spinor representation, in which an inverse acts on rows.
+The element \(-\mathbf e_0\) changes their signs and acts trivially on
+Lorentz vectors. The name \textbf{super-loop} refers here to a smooth
+Moufang loop with this combination of a Lorentz spin subgroup and extra
+spinor directions. It does not say that the loop is a group or the gauge
+group of the model.
+
+\subsection{Rotations in four Euclidean
+dimensions}\label{rotations-in-four-euclidean-dimensions}
+
+The real unit quaternions form the group \(\mathrm{SU}(2)\): under
+\(M_{\rm LL}\) they are the two-by-two complex matrices whose Hermitian
+conjugate is their inverse and whose determinant is one. On the four
+real coefficients of \(\mathbb H\), the norm is the ordinary positive
+sum of squares. Its orientation-preserving linear transformations form
+the group \(\mathrm{SO}(4)\), the orthogonal four-by-four matrices of
+determinant one. For independent unit quaternions
+\(\mathbf a,\mathbf b\) and variable \(\mathbf c\in\mathbb H\), the map
+\[\mathbf c\mapsto\mathbf a\mathbf c\bar{\mathbf b}\] preserves this
+norm. Its determinant is positive because the two quaternion factors can
+be joined continuously to the identity. Composition multiplies the first
+factors in order and the second factors in order; quaternion conjugation
+reverses the order on the right. If the map fixes all inputs, taking
+\(\mathbf c=1\) gives \(\mathbf a=\mathbf b\), and then commuting with
+the three imaginary units forces this quaternion to be real. Only the
+two pairs with both entries \(1\) or both entries \(-1\) act trivially.
+The image has six dimensions, as does \(\mathrm{SO}(4)\): its directions
+at the identity are the skew four-by-four matrices. Since
+\(\mathrm{SO}(4)\) is connected, this full-dimensional subgroup is all
+of \(\mathrm{SO}(4)\).
+
+The group \(\mathrm{Spin}(4)\) is this double cover
+\(\mathrm{SU}(2)\times\mathrm{SU}(2)\). Its space is the product of two
+unit three-spheres and is simply connected: closed paths in either
+factor contract to a point. Passing to \(\mathrm{SO}(4)\) identifies
+\((\mathbf a,\mathbf b)\) with \((-\mathbf a,-\mathbf b)\). The
+Euclidean action above and the Lorentz action are different restrictions
+of the complex map \(\mathbf c\mapsto\mathbf a\mathbf c\mathbf b^{-1}\).
+In the Euclidean action both factors are real unit quaternions and
+independent. On Hermitian complexified quaternions, the Lorentz action
+instead sets \(\mathbf b=(\mathbf a^\dagger)^{-1}\) and allows complex
+coefficients in \(\mathbf a\).
+
+There is a second appearance of \(\mathrm{SO}(4)\): it is the subgroup
+of the automorphisms of the real octonions that preserves the real
+quaternion subalgebra. For unit \(\mathbf a,\mathbf b\) its action on
+two quaternion components \(\mathbf c,\mathbf d\) is
+\[\mathbf c+\mathbf d\mathbf e_4\mapsto
+\mathbf a\mathbf c\bar{\mathbf a}+(\mathbf b\mathbf d\bar{\mathbf a})\mathbf e_4 .\]
+In the Cayley--Dickson product the mixed conjugated component has
+\(\overline{\mathbf b\mathbf d\bar{\mathbf a}}=\mathbf a\bar{\mathbf d}\bar{\mathbf b}\);
+substituting cancels the middle unit factors in both components. The map
+on the second component has the two-element kernel just found.
+Conversely, an automorphism fixing the quaternion subalgebra as a set
+preserves the octonion norm. For a nonscalar octonion \(\mathbf x\),
+write \(\mathrm{Re}(\mathbf x)\) for its coefficient of \(\mathbf e_0\).
+The identity
+\(\mathbf x^2-2\mathrm{Re}(\mathbf x)\mathbf x+N_{\rm LL}(\mathbf x)\mathbf e_0=0\)
+follows from
+\(\mathbf x\bar{\mathbf x}=N_{\rm LL}(\mathbf x)\mathbf e_0\) and
+\(\bar{\mathbf x}=2\mathrm{Re}(\mathbf x)\mathbf e_0-\mathbf x\). Its
+coefficients are unique since \(\mathbf x\) and \(\mathbf e_0\) are
+independent. An automorphism preserves the identity, so preserves the
+two coefficients. On the three imaginary quaternion directions the
+automorphism preserves the orientation set by
+\(\mathbf e_1\mathbf e_2=\mathbf e_3\), so it acts there by conjugation
+by a unit quaternion \(\mathbf a\): for a rotation about a unit
+imaginary axis the real and imaginary parts of \(\mathbf a\) are the
+cosine and the axis times the sine of half the rotation angle. Expanding
+the quaternion product verifies the rotation. The image of
+\(\mathbf e_4\) is any unit vector orthogonal to the quaternion
+subalgebra, hence has the form \((\mathbf b\bar{\mathbf a})\mathbf e_4\)
+for a unit \(\mathbf b\). This determines the automorphism on every
+octonion, by linearity and multiplication.
+
+\subsection{Vector and spinor actions in eight real
+dimensions}\label{vector-and-spinor-actions-in-eight-real-dimensions}
+
+Now work only with \textbf{real} octonions. Let
+\(N_{\rm LL}(\mathbf x,\mathbf y)\) denote the Euclidean inner product,
+obtained by multiplying and summing corresponding real coefficients of
+\(\mathbf x,\mathbf y\in\mathbb O\). For a real matrix the transpose
+interchanges its rows and columns. Multiplicativity of the norm means
+the transpose of left multiplication by \(\mathbf x\) is left
+multiplication by \(\bar{\mathbf x}\): the squared length is multiplied
+by \(N_{\rm LL}(\mathbf x)\), and for nonzero \(\mathbf x\) the inverse
+is left multiplication by \(\bar{\mathbf x}/N_{\rm LL}(\mathbf x)\).
+Thus the real trilinear form
+\(\mathrm{Re}((\mathbf x\mathbf y)\mathbf z)=N_{\rm LL}(\mathbf x\mathbf y,\bar{\mathbf z})\)
+is cyclic, meaning unchanged by moving the last input to the front.
+Indeed moving left multiplication to the other side of the inner product
+gives \(N_{\rm LL}(\mathbf y,\bar{\mathbf x}\bar{\mathbf z})
+=N_{\rm LL}(\mathbf y,\overline{\mathbf z\mathbf x})\). The same form is
+obtained with the inputs \((\mathbf z,\mathbf x,\mathbf y)\), by the
+symmetry of the inner product and by conjugating both inputs.
+
+For each real octonion \(\mathbf x\), define the real sixteen-by-sixteen
+matrix \(X(\mathbf x)\) by its action on a pair of octonions:
+\[X(\mathbf x)(\mathbf y,\mathbf z)
+=(\mathbf x\mathbf z,\bar{\mathbf x}\mathbf y).\] Applying it twice
+multiplies each slot by \(N_{\rm LL}(\mathbf x)\). Expanding this square
+for \(\mathbf x+\mathbf y\) and subtracting the individual squares shows
+that \(X(\mathbf x)X(\mathbf y)+X(\mathbf y)X(\mathbf x)\) is twice
+\(N_{\rm LL}(\mathbf x,\mathbf y)\) times the identity. This is the
+defining matrix rule of the positive Euclidean \textbf{Clifford
+algebra}, the algebra in which the square of a vector equals its squared
+length. The group of even products of \(X(\mathbf x)\) with
+\(N_{\rm LL}(\mathbf x)=1\) is \(\mathrm{Spin}(8)\). Conjugating
+\(X(\mathbf y)\) by a unit \(X(\mathbf x)\) sends \(\mathbf y\) to
+\(2N_{\rm LL}(\mathbf x,\mathbf y)\mathbf x-\mathbf y\), the negative of
+the reflection across the hyperplane orthogonal to \(\mathbf x\). Even
+products therefore give the vector action of \(\mathrm{SO}(8)\), the
+rotations of the eight real coefficients; all rotations are products of
+an even number of reflections. An even product also acts separately on
+the two slots of the pair. Those two eight-dimensional actions are
+called the \textbf{half-spin representations}.
+
+More precisely, let \(X_2\) act on the vector input, let \(X_3\) act on
+the second spinor slot, and let \(X_1\) act on the first spinor slot.
+The upper block of the conjugation law is
+\[X_1(\mathbf x\mathbf y)=(X_2\mathbf x)(X_3\mathbf y).\] For example,
+the product \(X(\mathbf e_0)X(\mathbf e_1)\) acts on the two slots as
+\((\mathbf y,\mathbf z)\mapsto(-\mathbf e_1\mathbf y,\mathbf e_1\mathbf z)\),
+and in the vector action it negates \(\mathbf e_0,\mathbf e_1\) and
+fixes the other basis elements. With \(\mathbf x=\mathbf e_2\) and
+\(\mathbf y=\mathbf e_4\) both sides of the identity equal
+\(\mathbf e_7\): on the left the sign is reversed by the second
+bracketing in the nonassociative example above, and on the right the
+Cayley--Dickson product uses \(\mathbf e_1\mathbf e_2=\mathbf e_3\). The
+three maps are orthogonal. Their determinants are positive because an
+even product can be joined continuously to the identity through even
+products. The only matrices in the even-product group with trivial
+vector action are the two scalar signs. To see this, the products of
+distinct Clifford basis matrices \(X(\mathbf e_j)\), \(j=0,\ldots,7\),
+span all sixteen-by-sixteen matrices: two different ordered products are
+orthogonal under the trace of the transpose times the other product,
+where the trace is the sum of diagonal entries. Their product in this
+trace is, up to a sign, a nonempty basis product; it has trace zero
+because conjugation by a suitable basis matrix negates it. There are as
+many ordered products as matrix entries. Hence commuting with all
+\(X(\mathbf y)\) forces a scalar.
+
+Conversely, an orthogonal triple of determinant one satisfying the
+product identity has this form. Lift its vector action \(X_2\) to an
+even product and compose with the inverse triple of that lift. The
+resulting block diagonal action commutes with the upper block of every
+\(X(\mathbf x)\) by the product identity, and with the lower block by
+transposition. It is therefore one of the same two scalar signs. In the
+trilinear form, use the three actions \(X_2,X_3,X'_1\), where
+\(X'_1\mathbf z=\overline{X_1(\bar{\mathbf z})}\). The product identity
+is equivalent to preserving that form, so its cyclic symmetry permutes
+these three actions and gives an automorphism of \(\mathrm{Spin}(8)\) of
+order three. It is not conjugation by a group element: it moves the
+central scalar sign that acts trivially on vectors and negates both
+half-spin slots. This permutation of the vector and two half-spin
+representations is \textbf{octonion triality}. It is a property of the
+real algebra with positive norm, not a symmetry assumed for the gravity
+equations below.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+% Section 2
+\sectionbanner{2. Symmetries \& Particle Interactions}
+
+\begin{theoremcard}[leftrule=3.5pt, colframe=amberAccent, colback=amberBg]{Coleman--Mandula Theorem (1967)}{\colemanbadge{Co-authored by Sidney Coleman}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Proves that spacetime symmetries (the Poincar\'e group) and internal symmetries (such as flavor or gauge symmetries) cannot be combined in any non-trivial way in a realistic, interacting quantum field theory with a mass gap. Their combined symmetry group must simply be a direct product of the two.
+  \takeawaybox[amberBadgeBg]{\textbf{Physical Implication \& Loophole:} Rules out bosonic symmetries that mix particles of different spins. Bypassed by \emph{supersymmetry}, which replaces ordinary Lie algebras with graded Lie superalgebras.}
+\end{theoremcard}
+
+\begin{theoremcard}{Haag--\L{}opusza\'nski--Sohnius Theorem (1975)}{\domainbadge{Supersymmetry}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Generalizes the Coleman--Mandula theorem from ordinary Lie algebras to graded Lie superalgebras (incorporating anticommuting fermionic generators).
+  \takeawaybox{\textbf{Physical Implication:} Proves that supersymmetry is the \emph{only} non-trivial extension of spacetime symmetries allowed in a consistent, interacting relativistic quantum field theory.}
+\end{theoremcard}
+
+\begin{theoremcard}{Weinberg--Witten Theorem (1980)}{\domainbadge{Massless Particles \& Gravity}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Forbids massless particles (whether elementary or composite) with spin $J > 1/2$ from carrying a Lorentz-covariant conserved current, and massless particles with spin $J > 1$ from carrying a Lorentz-covariant stress-energy tensor.
+  \takeawaybox{\textbf{Physical Implication:} Rules out the graviton ($J = 2$) being a composite particle constructed out of ordinary relativistic fields in flat spacetime (evaded in General Relativity because the gravitational stress-energy pseudotensor is not Lorentz-covariant).}
+\end{theoremcard}
+
+% Section 3
+\sectionbanner{3. Foundations of Quantum Field Theory (QFT)}
+
+\begin{theoremcard}[leftrule=3.5pt, colframe=amberAccent, colback=amberBg]{Coleman's Theorem / Mermin--Wagner--Hohenberg Theorem (1973)}{\colemanbadge{Derived by Sidney Coleman}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Demonstrates that continuous symmetries cannot be spontaneously broken in $1 + 1$ spacetime dimensions (two-dimensional QFT) because infrared fluctuations of massless scalar fields diverge logarithmically in 2D.
+  \takeawaybox[amberBadgeBg]{\textbf{Physical Implication:} There are no Nambu--Goldstone bosons in two spacetime dimensions.}
+\end{theoremcard}
+
+\begin{theoremcard}{Haag's Theorem (1955)}{\domainbadge{Perturbative QFT}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Demonstrates that the interaction picture---widely used in standard perturbative QFT calculations---does not rigorously exist in an interacting, relativistic quantum field theory because free and interacting field representations are unitarily inequivalent.
+  \takeawaybox{\textbf{Physical Implication:} Motivates renormalization, finite-volume regularization, and axiomatic/algebraic approaches to QFT.}
+\end{theoremcard}
+
+\begin{theoremcard}{Hegerfeldt's Theorem (1974)}{\domainbadge{Causality \& Localization}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Shows that strictly localized, positive-energy particle states cannot exist in relativistic quantum mechanics without violating Einstein causality (localized wavepackets would develop superluminal tails instantaneously).
+  \takeawaybox{\textbf{Physical Implication:} Sharp spatial localization of individual relativistic particles is mathematically incompatible with positive energy and causality.}
+\end{theoremcard}
+
+\begin{theoremcard}{Malament's Theorem (1996)}{\domainbadge{Relativistic QM}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Proves that under standard relativistic assumptions (translation covariance, positive energy, and local commutativity), there is zero probability of detecting a particle in any bounded spatial region.
+  \takeawaybox{\textbf{Physical Implication:} Confirms there is no consistent relativistic quantum mechanics of localizable single particles; a field-based framework (QFT) is mandatory.}
+\end{theoremcard}
+
+% Section 4
+\sectionbanner{4. Lattice Gauge Theory \& String Theory}
+
+\begin{theoremcard}{Nielsen--Ninomiya Theorem (1981)}{\domainbadge{Lattice QCD}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  States that chiral fermions (such as the left-handed neutrinos of the Standard Model) cannot be discretized onto a regular spacetime lattice without producing unwanted ``doubler'' particles of opposite chirality.
+  \takeawaybox{\textbf{Physical Implication \& Loophole:} Forces lattice physicists to sacrifice exact chiral symmetry (e.g., Wilson fermions), locality, or translational invariance (e.g., Ginsparg--Wilson / domain-wall fermions).}
+\end{theoremcard}
+
+\begin{theoremcard}{Goddard--Thorn Theorem / No-Ghost Theorem (1972)}{\domainbadge{String Theory}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Establishes the exact constraints required to decouple and eliminate negative-norm states (``ghosts'' arising from timelike string oscillations) from the physical Hilbert space of string theory.
+  \takeawaybox{\textbf{Physical Implication:} Fixes the critical spacetime dimension ($D = 26$ for bosonic strings, $D = 10$ for superstrings) and the Regge intercept so that string theory remains unitary.}
+\end{theoremcard}
+
+\begin{theoremcard}{Maldacena--N\'u\~nez No-Go Theorem (2000)}{\domainbadge{Compactifications \& Cosmology}}
+  \RaggedRight\fontsize{9.5}{13.5}\selectfont
+  Proves that warped compactifications or four-dimensional de Sitter space cannot be obtained from higher-dimensional supergravity using smooth, compact internal manifolds and standard positive-energy matter sources.
+  \takeawaybox{\textbf{Physical Implication \& Loophole:} Requires introducing localized negative-tension objects such as orientifold planes (O-planes) or quantum corrections to construct realistic string vacua.}
+\end{theoremcard}
+
+% Summary Table
+\sectionbanner{Quick-Reference Study Matrix}
+
+\renewcommand{\arraystretch}{1.45}
+\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{slateBorder}
+
+\noindent\begin{tabularx}{\linewidth}{|>{\RaggedRight\arraybackslash}p{0.26\linewidth}|>{\RaggedRight\arraybackslash}X|>{\RaggedRight\arraybackslash}p{0.33\linewidth}|}
+  \hline
+  \rowcolor{slateDark}
+  \textbf{\color{white}Theorem} & \textbf{\color{white}What It Forbids} & \textbf{\color{white}Key Loophole / Resolution} \\
+  \hline
+  \textbf{Coleman--Mandula} & Non-trivial mixing of spacetime \& internal Lie symmetries & Graded Lie superalgebras (Supersymmetry) \\
+  \hline
+  \rowcolor{slateBg}
+  \textbf{Haag--\L{}opusza\'nski--Sohnius} & Any spacetime symmetry extension beyond SUSY & Conformal symmetry (for massless theories) \\
+  \hline
+  \textbf{Weinberg--Witten} & Composite massless particles with spin $J > 1$ & Non-covariant pseudotensors (General Relativity) \\
+  \hline
+  \rowcolor{slateBg}
+  \textbf{Coleman (2D)} & Spontaneous breaking of continuous symmetries in $1+1$D & Work in $D \ge 2+1$ spacetime dimensions \\
+  \hline
+  \textbf{Haag} & Unitary equivalence of free \& interacting QFT pictures & Renormalization \& algebraic QFT \\
+  \hline
+  \rowcolor{slateBg}
+  \textbf{Hegerfeldt \& Malament} & Strictly localized relativistic single-particle states & Replace particle mechanics with Quantum Field Theory \\
+  \hline
+  \textbf{Nielsen--Ninomiya} & Chiral fermions on a local, symmetric spacetime lattice & Ginsparg--Wilson relation / Domain-wall fermions \\
+  \hline
+  \rowcolor{slateBg}
+  \textbf{Goddard--Thorn} & Unitary string theory in arbitrary spacetime dimensions & Critical dimensions ($D = 26$ or $D = 10$) \\
+  \hline
+  \textbf{Maldacena--N\'u\~nez} & de Sitter / warped vacua from smooth compactifications & Negative-tension orientifold planes (O-planes) \\
+  \hline
+\end{tabularx}
+
+\end{document}
