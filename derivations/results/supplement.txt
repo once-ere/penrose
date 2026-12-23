@@ -1,0 +1,6 @@
+LOCAL Ordered identifier lists agree for 14 families.
+LOCAL python 332 named checks passed.
+LOCAL rust 332 named checks passed.
+LOCAL wolfram 332 named checks passed.
+LOCAL 24 generated tables agree byte for byte with local reference data.
+LOCAL Private input metadata and individual program logs are retained locally.
