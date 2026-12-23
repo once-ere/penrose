@@ -11422,7 +11422,8 @@
                 "NUM",
                 "BINDING",
                 "WARD",
-                "TRIPLET"
+                "TRIPLET",
+                "ENCLOSURE"
               ],
               "revisions": {
                 "PAIR": "6444612",
@@ -11430,9 +11431,10 @@
                 "NUM": "227669a",
                 "BINDING": "eb9bf20",
                 "WARD": "fe37f9e",
-                "TRIPLET": "f0c4b4a"
+                "TRIPLET": "f0c4b4a",
+                "ENCLOSURE": "1c5e5d4"
               },
-              "disposition": "Internal products, conditional masses, static screening, variational energies and agreement between finite radial calculations. An infinite-domain error bound and the microscopic potential remain NOT COMPUTED."
+              "disposition": "Internal products, conditional masses, static screening, variational energies and agreement between finite radial calculations. Two-sided energy bounds hold on the half-line for two specified potentials. The microscopic potential remains NOT COMPUTED."
             }
           ]
         },
@@ -11843,7 +11845,8 @@
                 "LORD",
                 "RESPONSE",
                 "FUNCTIONAL",
-                "PHASE"
+                "PHASE",
+                "ENCLOSURE"
               ],
               "revisions": {
                 "LOCAL": "8b64dd1",
@@ -11864,7 +11867,8 @@
                 "LORD": "f0bcae4",
                 "RESPONSE": "fe11915",
                 "FUNCTIONAL": "7102c43",
-                "PHASE": "f0bcae4"
+                "PHASE": "f0bcae4",
+                "ENCLOSURE": "1c5e5d4"
               },
               "disposition": "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED."
             }

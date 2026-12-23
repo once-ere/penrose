@@ -52,8 +52,8 @@ limits = {
         "The earlier shell has explicit temporal and spatial response coefficients. The specified inverse radial response is positive below threshold. With the same internal weights there is a bound state for one static potential and none below zero for another. Screening in the interacting medium requires further input.",
     ),
     "Exchange": (
-        "PAIR LOCAL NUM BINDING WARD TRIPLET",
-        "Internal products, conditional masses, static screening, variational energies and agreement between finite radial calculations. An infinite-domain error bound and the microscopic potential remain NOT COMPUTED.",
+        "PAIR LOCAL NUM BINDING WARD TRIPLET ENCLOSURE",
+        "Internal products, conditional masses, static screening, variational energies and agreement between finite radial calculations. Two-sided energy bounds hold on the half-line for two specified potentials. The microscopic potential remains NOT COMPUTED.",
     ),
     "Stabilizer": (
         "FIX GLOBAL COMPONENTS",
@@ -72,7 +72,7 @@ limits = {
         "The negative one-quarter connection coefficient follows with the selected sign of the derivative and the vector connection.",
     ),
     "Summary": (
-        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM EXPANSION TRIPLET COMPONENTS FIX GLOBAL LORD RESPONSE FUNCTIONAL PHASE",
+        "LOCAL VARIATION FERMION NUM RADIUS LIMITS WARD FREEDOM BINDING MEDIUM EXPANSION TRIPLET COMPONENTS FIX GLOBAL LORD RESPONSE FUNCTIONAL PHASE ENCLOSURE",
         "The positive stationary branch decreases for a small positive quartic correction. Comoving energy varies in a specified nonlinear expansion. Unrestricted gravity, physical relic content, continuum phases and observations remain NOT COMPUTED.",
     ),
     "Third vector": (
@@ -101,6 +101,7 @@ revisions = {
     "98bfef9": "EXPANSION",
     "f0c4b4a": "TRIPLET COMPONENTS SHELLMASS THRESHOLD BOUND",
     "947c818": "AC05",
+    "1c5e5d4": "ENCLOSURE",
 }
 commits = {i: h for h, codes in revisions.items() for i in codes.split()}
 
