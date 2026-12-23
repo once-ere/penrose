@@ -1,0 +1,36 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=.7in,right=.7in,top=.66in,bottom=.67in]{geometry}
+\usepackage{fontspec}
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setsansfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\AtBeginDocument{\raggedright}
+\usepackage{amsmath,amssymb,microtype,graphicx,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{15374C}
+\definecolor{sea}{HTML}{076968}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\pagestyle{empty}
+\begin{document}
+{\sffamily\small\bfseries\color{sea}PENROSE \quad / \quad M31  /  README provenance\hfill 01\par}\vspace{5pt}{\color{sea}\hrule}\vspace{11pt}{\sffamily\LARGE\bfseries\color{ink}README verification and stage handoff\par}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Purpose and arrangement\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / R04 at 808be55. N07 at 17e1267\par}\nobreak\vspace{3pt}
+The root README supplies a catalogue of 27 lesson filenames and movies. Its six independent routes use the installation and execution text for 19-gauge.ipynb on macOS, Windows and Ubuntu, once per audience. Each route gives both the first call and the expected result. The complete edition verification commands are included. The two-pass build checks the registered text and compares the command lines recovered from all twelve guide pages. Its 15 pages include the overview, catalogue and whole-edition verification.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Reproduction on the project Mac\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Build and control commands, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+{\footnotesize\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+python notebooks/author/readme.py check
+python notebooks/author/readme.py build
+gtimeout 255 bash physics/continuum/controls.sh
+\end{verbatim}}
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Why repeat the control\par}\nobreak{\sffamily\footnotesize\color{sea}Computed / VD04 and VD05 at 0b40a94. VD11 at 9cdecc8. Repeat at 6d0d14a\par}\nobreak\vspace{3pt}
+The control runs local Wolfram IDA and then the owner's Rust CVODE implementation. Eight trajectories and their precision table matched the previous IDA output byte for byte. The new CVODE comparison table matched the retained CVODE table byte for byte. The largest absolute component discrepancy was below 0.00000493. These runs test a homogeneous system. A full interacting continuum phase is NOT COMPUTED by this test.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Stage boundary\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Project activity record, 23 December 2026, coordinated universal time / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The initial work began at 02:22:40. The README and solver control completed in distinct stages before the six-minute boundary. No solver command remained running. Rule A5 separates the remaining tasks into charge tests, quantum interpretation, text review and a native Windows run. Use the authorized Windows 11 runner only once identified. The initial inventory found zero self-hosted repository runners. An operating system compiler target alone cannot establish native execution.\par
+\vspace{10pt}{\sffamily\large\bfseries\color{ink}Independent terminology review\par}\nobreak{\sffamily\footnotesize\color{sea}Cited / Activity history, 23 December 2026 / NOT COMPUTED\par}\nobreak\vspace{3pt}
+The reviewer /root/continuum\_language distinguished an internal transformation from a physical global symmetry. The reviewer /root/readme\_text checked the guide and its ledger. The corrections identify verification limits separately from computations. Compare their creation events and replies with these names in the activity history.\par
+\end{document}
