@@ -1,0 +1,2 @@
+N08  Both deliberate text changes rejected. Unaltered sources accepted.
+N08  JupyterLab served identical bytes for 81 notebooks, 27 videos and 27 data tables.

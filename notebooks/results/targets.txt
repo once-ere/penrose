@@ -1,0 +1,4 @@
+N09 windows /Users/nsh/.cargo/bin/cargo check --locked --offline -p posim --target x86_64-pc-windows-msvc
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+N09 ubuntu /Users/nsh/.cargo/bin/cargo check --locked --offline -p posim --target x86_64-unknown-linux-gnu
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
