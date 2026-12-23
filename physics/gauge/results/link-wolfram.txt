@@ -1,0 +1,2 @@
+DG09 sector 700 physical 28 wrong-sign violations 0 768 0 768
+DG10 physical traces 8 256 464 6528 and equal projections for cutoffs 1 and 2
