@@ -12,6 +12,7 @@ from pathlib import Path
 from handoff import records, require
 from physics_records import verify_physics
 from gauge_records import verify_gauge
+from vacuum_records import verify_vacuum
 
 root = Path(__file__).resolve().parents[2]
 docs = root / "provenance"
@@ -111,13 +112,15 @@ def gate():
     verify_physics()
     if sys.argv[1:] != ["--regenerate-gauge"]:
         verify_gauge()
+    if sys.argv[1:] != ["--regenerate-vacuum"]:
+        verify_vacuum()
     for name, report in ledger.items():
         for ext, expected in render(name,report).items():
             require((docs / (name+ext)).read_text()==expected, "unregistered change in "+name+ext)
 
 if __name__ == "__main__":
     exact, counts = sources()
-    if sys.argv[1:] and sys.argv[1:] != ["--regenerate-gauge"]:
+    if sys.argv[1:] and sys.argv[1:] not in (["--regenerate-gauge"],["--regenerate-vacuum"]):
         mode, item = sys.argv[1:]
         require(mode in ("--build","--write") and item in ledger,"invalid arguments")
         if mode=="--write":
