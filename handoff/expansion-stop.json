@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "HARD-RULES.md": "1e28bfdc69f3c407c3b287b13962293a9f7666feafb1f818f24e6f25c39ee690",
+    "derivations/python/expansion.py": "2947ce5f81f6acf5610318dd829678dbdbba72db7d546dde6b10508e26c7c7d0",
+    "derivations/results/expansion.txt": "52059a620781b296224fc8d32127dc23dbed946ee2008ff86407e2e4c7e5dcc6",
+    "derivations/inventory.json": "79355e363f59d749ff862d57fa7e041c0531b9dfe6aa74e8e7b47baa9c16f0b3"
+  },
+  "reports": {
+    "provenance/M31-expansion-stop": {
+      "paragraphs": [
+        {
+          "text": "---\ntitle: \"Interruption of the M31 expansion review\"\nauthor: \"Penrose project / Provenance / 23 December 2026 UTC\"\n---",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "# Reason for the interruption",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The owner authorized resumption after the trace terminology finding at b1549f0 and suspended A5. Rule B4 remained in effect. The independent reviewer terminology_resumed stopped the new review at line 101 of the draft provenance, repeated at line 1632 of its proposed ledger.",
+          "status": "cited",
+          "reference": "Owner request after b1549f0, HARD-RULES.md lines 83-92, 23 December 2026 UTC terminology_resumed stop message. Local rejected provenance page 8 line 101 and ledger line 1632."
+        },
+        {
+          "text": "**Record.** I wrote “half derivatives” in a list of computed quantities. The quotation identifies the error. I omitted the words that distinguish a numerical factor of one half from the order of differentiation. The reviewer identified this ambiguity by comparing the list with the equation on line 239 of the draft manuscript.",
+          "status": "cited",
+          "reference": "Author account and terminology_resumed final reply. Preserved local provenance page 8 line 101 and manuscript page 22 line 239."
+        },
+        {
+          "text": "**Definition.** Write $x$ for a real amplitude ratio and $V(x)$ for a differentiable potential. The intended expression $V'(x)/2$ means one half of the ordinary first derivative of $V$ with respect to $x$. The derivative has order one. A derivative of order one half is a different operation.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Meaning stipulated for the ordinary derivative in this record. Preserved local manuscript page 22 line 239."
+        },
+        {
+          "text": "**Record.** The ambiguous wording also appears in the singular in the Python output label at line 148 and the retained output at line 5 of EXPANSION at da0a2a8. That revision was already on main when the review stopped. This record identifies the affected label. It makes no changes to the published calculation or its output.",
+          "status": "cited",
+          "reference": "da0a2a8, derivations/python/expansion.py line 148 and derivations/results/expansion.txt line 5. Publication event da0a2a8 before the independent review."
+        },
+        {
+          "text": "## Evidence preserved at the stop",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The revised publication drafts, proposed ledger and publication script were copied and compared byte for byte under build/expansion-stop/rejected. Their working copies are under build/expansion-stop/working. The last published scientific revision at the stop was 448f319. The two draft publications were withheld.",
+          "status": "cited",
+          "reference": "Session 23 December 2026 UTC. Git main revision 448f319. Local cp, cmp and mv operations for the eight preserved files, followed by git diff and git status."
+        },
+        {
+          "text": "**Record.** The separate readers manuscript_audit and provenance_audit reported incomplete secondary check references, a missing source page, insufficiently specific evidence for several zeros and gaps in the references for reproduction commands. I interrupted their reviews. Neither reader issued final clearance.",
+          "status": "cited",
+          "reference": "23 December 2026 UTC, manuscript_audit and provenance_audit preliminary messages and interrupt events. Rejected manuscript pages 5 and 25, rejected provenance pages 6, 7 and 9."
+        },
+        {
+          "text": "**NOT COMPUTED.** Complete independent verification of the inherited assertions remains unfinished. The arithmetic and solver outputs already published do not constitute approval of the withheld manuscripts.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Author status at the interruption under HARD-RULES.md lines 79 and 83-92."
+        },
+        {
+          "text": "**Record.** The independent reviewer expansion_stop_review was appointed for this interruption record and its ledger. To verify the appointments, inspect the agent creation events, assignments and reviewer replies in this session. Rule B4 requires the project to stop with this record.",
+          "status": "cited",
+          "reference": "23 December 2026 UTC, creation and assignment of expansion_stop_review. HARD-RULES.md lines 83-92 and 141."
+        }
+      ],
+      "markdown": "687c5db8e7bffc9714b4aac8120a0e1241f7022936b2130449f4de96a89f7d8d",
+      "latex": "6e3ecbc72a620420f0215590dfe503dcaa140bb02e44b1a7155f36768b9d2ea1"
+    }
+  }
+}

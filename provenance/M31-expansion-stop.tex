@@ -1,0 +1,51 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Expansion review / Interruption}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Verification and provenance}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries Interruption of the M31 expansion review\par}\vspace{8pt}
+Penrose project / Provenance / 23 December 2026 UTC\par
+\vspace{14pt}
+\major{Reason for the interruption}{unit0}\pdfbookmark[0]{Reason for the interruption}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The owner authorized resumption after the trace terminology finding at b1549f0 and suspended A5. Rule B4 remained in effect. The independent reviewer terminology\_resumed stopped the new review at line 101 of the draft provenance, repeated at line 1632 of its proposed ledger.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} I wrote “half derivatives” in a list of computed quantities. The quotation identifies the error. I omitted the words that distinguish a numerical factor of one half from the order of differentiation. The reviewer identified this ambiguity by comparing the list with the equation on line 239 of the draft manuscript.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Definition.} Write $x$ for a real amplitude ratio and $V(x)$ for a differentiable potential. The intended expression $V'(x)/2$ means one half of the ordinary first derivative of $V$ with respect to $x$. The derivative has order one. A derivative of order one half is a different operation.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The ambiguous wording also appears in the singular in the Python output label at line 148 and the retained output at line 5 of EXPANSION at da0a2a8. That revision was already on main when the review stopped. This record identifies the affected label. It makes no changes to the published calculation or its output.\par\vspace{5pt}
+\minor{Evidence preserved at the stop}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The revised publication drafts, proposed ledger and publication script were copied and compared byte for byte under build/expansion\char45{}stop/rejected. Their working copies are under build/expansion\char45{}stop/working. The last published scientific revision at the stop was 448f319. The two draft publications were withheld.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The separate readers manuscript\_audit and provenance\_audit reported incomplete secondary check references, a missing source page, insufficiently specific evidence for several zeros and gaps in the references for reproduction commands. I interrupted their reviews. Neither reader issued final clearance.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} NOT COMPUTED.} Complete independent verification of the inherited assertions remains unfinished. The arithmetic and solver outputs already published do not constitute approval of the withheld manuscripts.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The independent reviewer expansion\_stop\_review was appointed for this interruption record and its ledger. To verify the appointments, inspect the agent creation events, assignments and reviewer replies in this session. Rule B4 requires the project to stop with this record.\par\vspace{5pt}
+\end{document}
