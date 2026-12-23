@@ -1,0 +1,2 @@
+N03 SourceCodePro-Bold.otf local font delivered, uppercase I differs from lowercase l
+N03 SourceCodePro-Regular.otf local font delivered, uppercase I differs from lowercase l

@@ -1,0 +1,15 @@
+/* Applies only to the JupyterLab instance started by notebooks/lab.py. */
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 400; src: url("./SourceCodePro-Regular.otf") format("opentype"); }
+@font-face { font-family: "Source Code Pro"; font-style: normal; font-weight: 700; src: url("./SourceCodePro-Bold.otf") format("opentype"); }
+:root, body {
+  --jp-code-font-family: "Source Code Pro", "JetBrains Mono", monospace !important;
+  --jp-content-font-family: "Source Code Pro", "JetBrains Mono", monospace !important;
+  --jp-ui-font-family: "Source Code Pro", "JetBrains Mono", monospace !important;
+}
+.jp-Notebook .jp-RenderedHTMLCommon, .jp-Notebook pre, .jp-Notebook code,
+.jp-Notebook .cm-content, .jp-Notebook .cm-line, .jp-Notebook .jp-OutputArea-output {
+  font-family: "Source Code Pro", "JetBrains Mono", monospace !important;
+  font-variant-ligatures: none;
+}
+.jp-Notebook .jp-RenderedHTMLCommon { line-height: 1.58; }
+.jp-Notebook .jp-RenderedHTMLCommon h2 { border-bottom: 2px solid #188379; padding-bottom: .35em; }

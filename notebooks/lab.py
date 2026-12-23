@@ -45,7 +45,7 @@ def prepare(platform):
     if git("rev-parse","HEAD") != revision or git("status","--porcelain","--untracked-files=no"):
         raise RuntimeError(f"Unexpected revision or edited tracked files in {source}. Preserve the directory under a different name and retry.")
     exe = ".exe" if os.name=="nt" else ""
-    cargo = Path.home()/".cargo"/"bin"/("cargo"+exe)
+    cargo = Path(os.environ.get("CARGO_HOME",Path.home()/".cargo"))/"bin"/("cargo"+exe)
     if not cargo.is_file():
         cargo = shutil.which("cargo")
     if not cargo:
@@ -67,6 +67,11 @@ def prepare(platform):
     os.environ["JUPYTER_RUNTIME_DIR"] = str(private/"runtime")
     os.environ["JUPYTER_CONFIG_DIR"] = str(private/"config")
     os.environ["IPYTHONDIR"] = str(private/"ipython")
+    # Keep the fonts local and persistent without changing other Jupyter profiles.
+    custom = private/"config"/"custom"
+    custom.mkdir(parents=True, exist_ok=True)
+    for filename in ("SourceCodePro-Regular.otf","SourceCodePro-Bold.otf","custom.css"):
+        shutil.copyfile(ROOT/"notebooks"/"fonts"/filename,custom/filename)
     return revision
 
 
@@ -103,7 +108,7 @@ def main():
         verify([path] if args.lesson else sorted(edition.glob("*.ipynb")))
         return
     # The project root lets relative media links work even in subdirectories.
-    subprocess.run([sys.executable,"-m","jupyterlab","--ServerApp.root_dir="+str(ROOT),
+    subprocess.run([sys.executable,"-m","jupyterlab","--custom-css","--ServerApp.root_dir="+str(ROOT),
                     str(path.relative_to(ROOT))],cwd=ROOT,check=True)
 
 
