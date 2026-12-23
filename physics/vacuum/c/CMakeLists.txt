@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.15)
+project(vacuum_selection LANGUAGES C)
+add_executable(vacuum main.c)
+target_compile_features(vacuum PRIVATE c_std_11)
+target_compile_options(vacuum PRIVATE -Wall -Wextra -Werror -ftrapv)
