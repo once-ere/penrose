@@ -106,6 +106,39 @@ def register():
                     "status": "cited",
                     "reference": text.partition("**Record.** ")[2],
                 }
+            if KIND == "windows":
+                if text.startswith("**Record.**"):
+                    row["reference"] = (
+                        "Git 63749df and 8a9f1e4, handoff/package.py function package, notebooks/lab.py SOURCES."
+                        if "Git revision" in text
+                        else "57cb9c0 page 2. Session authorization to resume and creation event for windows_resumption. 8a9f1e4 notebooks/windows11.py lines 155-180, notebooks/transfer.py lines 98-130."
+                    )
+                elif row["status"] == "computed":
+                    row["reference"] = {
+                        "W10": "handoff/tests.txt lines 1-5, handoff/package.py check and notebooks/review_windows.py expected",
+                        "W11": "handoff/tests.txt lines 2-6, handoff/package.py check",
+                        "W03": "notebooks/results/windows-compatibility.txt lines 1-40, notebooks/author/windows_control.py main",
+                    }[found[1]]
+                elif not text.startswith(("#", "---")):
+                    row = {
+                        "text": text,
+                        "status": "cited",
+                        "reference": "Procedure for 8a9f1e4. Run-Windows.cmd lines 1-32, notebooks/transfer.py run and engine, notebooks/windows11.py native, worker and main, notebooks/review_windows.py compare and review. Installation instructions at git-scm.com/install/windows, docs.astral.sh/uv/getting-started/installation, rust-lang.org/tools/install and Microsoft Learn vscpp-step-0-installation.",
+                    }
+                    if "Get-FileHash" in text or "Copy and check the archive" in text:
+                        row["reference"] = (
+                            "8a9f1e4, handoff/tests.txt line 7 and ledger inputs entry handoff/penrose-windows11.zip."
+                        )
+                    if "JupyterLab" in text or "notebooks\\lab.py" in text:
+                        row["reference"] = (
+                            "63749df notebooks/lab.py main, prepare and test_bridge."
+                        )
+                    if doc.startswith("provenance/") and (
+                        "Mac" in text or "handoff/" in text or "XeLaTeX" in text
+                    ):
+                        row["reference"] = (
+                            "8a9f1e4 handoff/package.py check, notebooks/author/windows_control.py main, notebooks/review_windows.py review. Publication and rejection of test edits in handoff/publish_reports.py functions register, gate, test and compile_all."
+                        )
             if KIND == "stop":
                 source = {
                     "**Record.** The owner": "Owner message about the Windows computer, final paragraph. HARD-RULES.md lines 83-93. Session 23 December 2026 UTC, windows_language stop message on student procedure 3. Rejected draft page 5 line 120 and page 8 line 231.",

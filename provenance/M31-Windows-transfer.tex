@@ -1,0 +1,90 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Windows 11 / Notebook verification}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Verification and provenance}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\clearpage\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries Evidence for the Windows 11 handoff\par}\vspace{8pt}
+Penrose project / Transfer release 8a9f1e4\par
+\vspace{14pt}
+\hyperref[unit0]{\color{sea}\fontsize{8.7}{10}\selectfont Inputs and limits of the verification\hfill\pageref*{unit0}}\par\vspace{6pt}
+\hyperref[unit1]{\color{sea}\fontsize{8.7}{10}\selectfont Reproduction and independent review\hfill\pageref*{unit1}}\par\vspace{6pt}
+\major{Inputs and limits of the verification}{unit0}\pdfbookmark[0]{Inputs and limits of the verification}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Git revision 63749df supplies the original notebooks, media, fonts, examples, finite checks, Python dependencies, kernel installer and notebook executor. Revision 8a9f1e4 supplies the controller for copied files, command launcher, second reader and packager. Release identity uses the SHA\char45{}256 digest of the file inventory. The Rust kernel uses the Windows rustSolveIt repository at revision 266393f94aeae2f2bdc30c1062e0d3b69052a5ae.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W10 at 8a9f1e4.} A fresh extraction into a temporary path containing spaces passed the file comparison. Two readers agreed on all 242 targets. The second reader used the example table, the counts of finite checks and the expected values in the notebook cells. There were 138 examples and 104 finite check counts. A count is a comparison target. Repeating it in a notebook provides no independent proof of the underlying theorem.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W11 at 8a9f1e4.} The transfer test rejected a missing notebook, an altered notebook and an extra notebook. The numerical reader rejected an empty result, an extra result, a Boolean, a value that was not a number, positive infinity and a changed answer. The native check refused macOS.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} W03 at e8b6a29.} The local replay reproduced the retained compatibility output for nine groups of three notebooks, including 242 values. It used the Windows source revision compiled on the Mac. The fresh execution clears stored outputs. Each test uses a new Jupyter kernel. Native Windows execution remains NOT COMPUTED.\par\vspace{5pt}
+\minor{Acceptance rule on the destination PC}
+Use Windows 11 x64 with fused multiply\char45{}add, stable x64 Microsoft\char45{}target Rust and Python 3.12. In the extracted release run .\textbackslash{}Run\char45{}Windows.cmd check and .\textbackslash{}Run\char45{}Windows.cmd resume in Windows PowerShell. Only preparation creates a new session. Batches save results in ascending lesson order. Collection requires nine matching batch numbers and one preparation identity, executable digest and set of input digests. A second implementation checks the complete collection a second time.\par\vspace{5pt}
+A value passes only if it is finite and the absolute difference from its target is at most the larger of an absolute tolerance of two billionths and a relative tolerance of two billionths times the larger magnitude. Any failed stage remains unverified. The evidence archive is local. It cannot establish the authenticity of an untrusted sender.\par\vspace{5pt}
+\major{Reproduction and independent review}{unit1}\pdfbookmark[0]{Reproduction and independent review}{navunit1}
+\minor{Repeat the transfer tests on the Mac}
+Start in a fresh terminal with the original project history and the installed Python environment. The package test reads the retained transfer archive. The tests use a temporary directory. The Mac compatibility control requires permission to use local Jupyter kernel ports. The two comparison commands should finish silently with exit code zero.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+mkdir -p build/transfer
+python handoff/package.py > build/transfer/tests.txt
+cmp handoff/tests.txt build/transfer/tests.txt
+python notebooks/author/windows_control.py > build/transfer/mac-control.txt
+cmp notebooks/results/windows-compatibility.txt build/transfer/mac-control.txt
+python handoff/publish_reports.py windows test
+python handoff/publish_reports.py windows build
+\end{verbatim}
+}
+The last two commands test unregistered changes in memory and recheck the report inventory before each XeLaTeX pass. Only intentional editing uses the register action. This check must precede the publication of any new source.\par\vspace{5pt}
+\minor{Check the returned evidence independently on the Mac}
+Use the trusted original transfer archive retained on the Mac. Copy back only Windows\char45{}evidence.zip. In the commands below the release is in the project handoff directory and the returned file is in Downloads. Use a new temporary folder to keep earlier runs. The final command reads the returned numerical data without launching a Windows program.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+folder=$(mktemp -d)
+unzip -q handoff/penrose-windows11.zip -d "$folder"
+python "$folder/notebooks/review_windows.py" "$HOME/Downloads/Windows-evidence.zip"
+\end{verbatim}
+}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The project owner requested manual execution on the destination PC and suspended A5. The B4 stop at 57cb9c0 identified an undefined description of the time limit. The owner authorized a new review. The controller waits at most 270 seconds for each child process that checks preparation, executes three notebooks or collects the results. This limit excludes the initial download and first compilation. The activity history records the assignment of windows\_resumption to check terminology. Match its creation event and independent reply to verify participation. Assignment and text review cannot certify a Windows execution.\par\vspace{5pt}
+\minor{Installation sources}
+The installation procedure uses Microsoft’s Desktop development with C++ workload and Windows SDK, Git for Windows, Astral’s uv package manager and the Rust project’s x64 installer. The package identifiers are Git.Git and astral\char45{}sh.uv. Installation addresses are included for reproducibility.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+https://learn.microsoft.com/en-us/cpp/build/vscpp-step-0-installation
+https://git-scm.com/install/windows
+https://docs.astral.sh/uv/getting-started/installation/
+https://rust-lang.org/tools/install/
+\end{verbatim}
+}
+\end{document}
