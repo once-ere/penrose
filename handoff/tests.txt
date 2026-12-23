@@ -1,7 +1,10 @@
-transfer-sha256-ced8b802d7a97f891c5fe184b9c1cc21856177f7fb1bfab5eae4b7f471d11762
+transfer-sha256-699ef058282b08e843d4e7cb0e4eafea4cd160c566d0d4446057694b22bcf4f1
 Rejected changed
 Rejected missing
 Rejected extra
 Two readers agree on 242 expected values. Six invalid result sets rejected.
 Windows preparation refused macOS.
-ZIP SHA256 2db5477af8736b25f133214cba96d859252f101542592eed69e743b7b9b8cec9
+W10 All 27 notebooks match the base data outside the opening instructions.
+W12 PowerShell on macOS. Extraction, reuse and command syntax checked. Changed input, index and wrong archive digest rejected.
+W13 Artificial records only. Resume selected six missing groups including an interrupted write. Eight defective archives rejected. Previous session preserved.
+ZIP SHA256 13a3cb9537694ddee97a9c7b8ff57c312879dfd6f069eeeb630014f434a477be

@@ -2,11 +2,15 @@
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
 import zipfile
 from pathlib import Path
+
+from guide import comments
+from verify_copy import test_release
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "handoff"
@@ -39,10 +43,18 @@ def package():
         p: subprocess.check_output(["git", "show", BASE + ":" + p], cwd=ROOT)
         for p in paths
     }
+    for path in paths:
+        if path.endswith(".ipynb"):
+            book = json.loads(files[path])
+            assert all(line.startswith("#") for line in book["cells"][0]["source"])
+            book["cells"][0]["source"] = comments(Path(path).name)
+            files[path] = (
+                json.dumps(book, ensure_ascii=False, indent=1).encode() + b"\n"
+            )
     for name in ("windows11.py", "review_windows.py", "transfer.py"):
         files["notebooks/" + name] = (ROOT / "notebooks" / name).read_bytes()
     files["Run-Windows.cmd"] = (
-        (HERE / "Run-Windows.cmd")
+        (HERE / "Run-Extracted.cmd")
         .read_bytes()
         .replace(b"\r\n", b"\n")
         .replace(b"\n", b"\r\n")
@@ -56,6 +68,21 @@ def package():
             info = zipfile.ZipInfo(name)
             info.external_attr = 0o100644 << 16
             z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+
+    outer = HERE / "Run-Windows.cmd"
+    text = outer.read_text()
+    for key, data in (
+        ("ZIP", DEST.read_bytes()),
+        ("INDEX", files["windows-inputs.json"]),
+    ):
+        text, n = re.subn(
+            r"(M31_" + key + r'_SHA=)[^"\r\n]+',
+            lambda m, data=data: m[1] + hashlib.sha256(data).hexdigest(),
+            text,
+        )
+        if n != 1:
+            raise ValueError("Outer digest")
+    outer.write_text(text)
 
 
 def check():
@@ -110,6 +137,7 @@ def check():
             if result.returncode == 0 or "Native test did not run" not in result.stderr:
                 raise ValueError(result.stderr)
             print("Windows preparation refused macOS.")
+        test_release(DEST, BASE, root, transfer, windows11, review_windows)
         print("ZIP SHA256", hashlib.sha256(DEST.read_bytes()).hexdigest())
 
 

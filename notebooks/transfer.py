@@ -4,9 +4,11 @@ Only the file inventory and comparison routines are platform independent.
 The operating system and CPU tests apply even when resuming a session.
 """
 
+import contextlib
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import zipfile
@@ -73,6 +75,8 @@ def engine():
             ).strip()
 
         require(git("remote", "get-url", "origin") == url, "Unexpected engine source")
+        git("config", "core.autocrlf", "false")
+        git("config", "core.longpaths", "true")
         git("fetch", "--depth=1", "origin", ref)
         git("checkout", "--detach", ref)
         require(git("rev-parse", "HEAD") == ref, "Wrong revision")
@@ -105,6 +109,47 @@ def run(action):
     if action == "check":
         return
 
+    import review_windows
+
+    if action == "review":
+        review_windows.review(lab.CACHE / "Windows-evidence.zip")
+        return
+    if action == "status":
+        done = [str(i) for i in range(1, 10) if (OUT / f"batch-{i}.json").is_file()]
+        print("Preparation record present:", (OUT / "host.json").is_file())
+        print("Group records present:", ", ".join(done) or "none")
+        print("This file listing does not verify results.")
+        return
+    if action == "open":
+        require((lab.CACHE / "Windows-evidence.zip").is_file(), "Collect results first")
+        review_windows.review(lab.CACHE / "Windows-evidence.zip")
+        # Keep interactive Jupyter saves separate from inputs, with relative
+        # paths to the media unchanged. Preserve student edits between visits.
+        practice = ROOT / "notebooks/practice"
+        practice.mkdir(exist_ok=True)
+        for notebook in (ROOT / "notebooks/windows").glob("*.ipynb"):
+            if not (practice / notebook.name).exists():
+                shutil.copyfile(notebook, practice / notebook.name)
+        lab.prepare("windows")
+        lab.test_bridge()
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "jupyterlab",
+                "--custom-css",
+                "--ServerApp.root_dir=" + str(ROOT),
+                "notebooks/practice/01-evidence.ipynb",
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        return
+    if action.isdigit() or action == "collect":
+        require(
+            (OUT / "host.json").is_file(), "Use resume or prepare before this stage"
+        )
+
     def step(*args):
         print("Running", *args, flush=True)
         subprocess.run(
@@ -129,8 +174,6 @@ def run(action):
     step("collect")
     # Only after successful native collection, independently compare all stored
     # measurements against the expected notebook metadata and the reference files.
-    import review_windows
-
     review_windows.review(OUT)
     dest = lab.CACHE / "Windows-evidence.zip"
     temp = dest.with_suffix(".tmp")
@@ -142,8 +185,33 @@ def run(action):
         ]:
             z.write(OUT / name, name)
         z.write(ROOT / "windows-inputs.json", "windows-inputs.json")
+    review_windows.review(temp)
     os.replace(temp, dest)
     print("PASS. Preserve", dest, flush=True)
+
+
+@contextlib.contextmanager
+def exclusive_session():
+    """Windows releases this byte-range lock even after an interrupted command."""
+    if sys.platform != "win32":
+        yield
+        return
+    import msvcrt
+
+    lab.CACHE.mkdir(exist_ok=True)
+    with (lab.CACHE / "session.lock").open("a+b") as stream:
+        stream.seek(0)
+        try:
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as err:
+            raise RuntimeError(
+                "Another Windows session is active. Close it before retrying."
+            ) from err
+        try:
+            yield
+        finally:
+            stream.seek(0)
+            msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 if __name__ == "__main__":
@@ -153,7 +221,13 @@ if __name__ == "__main__":
         "prepare",
         "resume",
         "collect",
+        "review",
+        "status",
+        "open",
         *list("123456789"),
     ]:
-        raise SystemExit("Use check, prepare, 1 through 9, collect or resume")
-    run(action[0])
+        raise SystemExit(
+            "Use check, prepare, 1 through 9, collect, resume, review, status or open"
+        )
+    with exclusive_session():
+        run(action[0])

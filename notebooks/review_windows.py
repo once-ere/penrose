@@ -8,8 +8,10 @@ import csv
 import hashlib
 import json
 import math
+import re
 import sys
 import zipfile
+from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -58,6 +60,14 @@ def compare(values, targets):
         )
 
 
+def unique(pairs):
+    result = {}
+    for name, value in pairs:
+        require(name not in result, "Duplicate field " + name)
+        result[name] = value
+    return result
+
+
 def review(path):
     """Read either native JSON files or a returned archive without extracting it."""
 
@@ -68,10 +78,34 @@ def review(path):
             require(z.namelist().count(name) == 1, name)
             return z.read(name)
 
+    def record(name):
+        return json.loads(read(name), object_pairs_hook=unique)
+
     manifest = (HERE.parent / "windows-inputs.json").read_bytes()
+    for name, digest in json.loads(manifest, object_pairs_hook=unique)["files"].items():
+        local = HERE.parent / name
+        require(local.resolve().is_relative_to(HERE.parent.resolve()), "Input path")
+        require(
+            hashlib.sha256(local.read_bytes()).hexdigest() == digest,
+            "Changed release input " + name,
+        )
     if not path.is_dir():
+        wanted = {
+            "host.json",
+            "verified.json",
+            "windows-inputs.json",
+            *(f"batch-{n}.json" for n in range(1, 10)),
+        }
+        with zipfile.ZipFile(path) as z:
+            require(
+                len(z.namelist()) == len(wanted) and set(z.namelist()) == wanted,
+                "Evidence membership",
+            )
+            require(
+                all(i.file_size < 4_000_000 for i in z.infolist()), "Oversized record"
+            )
         require(read("windows-inputs.json") == manifest, "Different transfer")
-    meta = json.loads(read("host.json"))
+    meta = record("host.json")
     require(
         meta["revision"] == "transfer-sha256-" + hashlib.sha256(manifest).hexdigest(),
         "Identity",
@@ -87,12 +121,22 @@ def review(path):
         "Toolchain",
     )
     require(meta["engine"] == "266393f94aeae2f2bdc30c1062e0d3b69052a5ae", "Engine")
-    require(len(meta["binary"]) == 64 and meta["prepared"], "Session")
+    require("host: x86_64-pc-windows-msvc" in meta["rust"], "Compiler")
+    require(
+        re.fullmatch("[a-f0-9]{64}", meta["binary"])
+        and datetime.fromisoformat(meta["prepared"]).tzinfo,
+        "Session",
+    )
     targets = expected()
     combined = {}
     for b in range(1, 10):
-        batch = json.loads(read(f"batch-{b}.json"))
-        require(batch["host"] == meta and batch["batch"] == b, "Mixed sessions")
+        batch = record(f"batch-{b}.json")
+        require(
+            batch["host"] == meta
+            and type(batch["batch"]) is int
+            and batch["batch"] == b,
+            "Mixed sessions",
+        )
         require(
             list(batch["files"]) == list(targets)[3 * b - 3 : 3 * b], "Batch membership"
         )
@@ -103,8 +147,11 @@ def review(path):
             )
             compare(data["values"], targets[key])
             combined[key] = data
+    verified = record("verified.json")
+    for key, data in verified["files"].items():
+        compare(data["values"], targets[key])
     require(
-        json.loads(read("verified.json")) == {"host": meta, "files": combined},
+        verified == {"host": meta, "files": combined},
         "Collection mismatch",
     )
     print("Consistent Windows evidence for 27 notebooks and 242 values.")
