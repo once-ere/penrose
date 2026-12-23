@@ -1,0 +1,4 @@
+VD15 spatial divergences 0 0
+VD15 16 operators of degree 2 commutator and vacuum action zero
+VD15 256 operators of degree 4 commutator and vacuum action zero
+VD15 physical occupation state and angular momenta [(0, 0, 0)]

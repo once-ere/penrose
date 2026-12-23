@@ -76,7 +76,7 @@ def verify_vacuum():
     for column in ("B1","B4","B16","B64"):
         require(len(density)==1024 and math.isclose(sum(float(d[column]) for d in density),64),
                 "density normalization")
-    print("VD01 through VD14 verified, 294 minima, 13688 matched samples, 4 volumes")
+    print("VD01 through VD15 verified, 294 minima, 13688 matched samples, 4 volumes")
 
 
 if __name__=="__main__":

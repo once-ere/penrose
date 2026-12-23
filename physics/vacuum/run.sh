@@ -1,5 +1,5 @@
 #!/bin/bash
-# VD01 through VD14. Run from the project checkout on the owner's machine.
+# VD01 through VD15. Run from the project checkout on the owner's machine.
 # Recreate generated data. Fail if any output differs from the reviewed version.
 set -euo pipefail
 cd /Users/nsh/Developer/github/penrose
@@ -13,13 +13,15 @@ local_wolfram() {
     -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel -file "$1"
 }
 # Stale output must never stand in for a failed Wolfram evaluation.
-for f in minimum-wolfram.txt certificates.txt precision.csv minima-wolfram.csv \
+for f in projection-wolfram.txt minimum-wolfram.txt certificates.txt precision.csv minima-wolfram.csv \
          bound-wolfram.txt radial-wolfram.csv isolated.csv damped.csv seed.csv \
          opposite.csv origin.csv onlyPhi.csv onlySigma.csv exact.csv; do
   if test -f "results/$f"; then mv "results/$f" "build/previous-$f"; fi
 done
 gtimeout 90 python python/minimum.py > results/minimum.txt
 local_wolfram mathematica/minimum.wls
+python python/projection.py > results/projection-python.txt
+local_wolfram mathematica/projection.wls
 local_wolfram mathematica/evolution.wls
 python python/trajectory.py > results/trajectory.txt
 /Users/nsh/.cargo/bin/cargo build --manifest-path solver/Cargo.toml
