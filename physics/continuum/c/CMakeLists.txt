@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(m31_continuum C)
+add_executable(continuum main.c)
+target_compile_features(continuum PRIVATE c_std_11)
+target_compile_options(continuum PRIVATE -Wall -Wextra -Werror)
