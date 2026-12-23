@@ -1,0 +1,7 @@
+transfer-sha256-ced8b802d7a97f891c5fe184b9c1cc21856177f7fb1bfab5eae4b7f471d11762
+Rejected changed
+Rejected missing
+Rejected extra
+Two readers agree on 242 expected values. Six invalid result sets rejected.
+Windows preparation refused macOS.
+ZIP SHA256 2db5477af8736b25f133214cba96d859252f101542592eed69e743b7b9b8cec9

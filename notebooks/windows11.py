@@ -54,9 +54,16 @@ def native():
     require("host: x86_64-pc-windows-msvc" in rust,"Expected native x64 Microsoft Rust toolchain")
     require('target_feature="fma"' in run_text("rustc","--print","cfg","-C","target-cpu=native"),
             "Fused multiply-add is required by the pinned source tree")
-    require(not run_text("git","status","--porcelain","--","notebooks"),"Use a clean notebook tree")
+    # A transferred release has no .git directory. Bind each worker to the
+    # verified bytes of all packaged files. Keep the checkout rule otherwise.
+    if (lab.ROOT / "windows-inputs.json").is_file():
+        from transfer import verify_inputs
+        revision = verify_inputs(lab.ROOT)
+    else:
+        require(not run_text("git","status","--porcelain","--","notebooks"),"Use a clean notebook tree")
+        revision = run_text("git","rev-parse","HEAD")
     return dict(system=osinfo,host="x86_64-pc-windows-msvc",rust=rust,python=sys.version,
-                revision=run_text("git","rev-parse","HEAD"),engine=lab.SOURCES["windows"][1])
+                revision=revision,engine=lab.SOURCES["windows"][1])
 
 def expected():
     # Secondary check uses reference data outside the notebooks. Retain the original
