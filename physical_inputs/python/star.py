@@ -2,12 +2,13 @@
 
 from pathlib import Path
 from shutil import copyfile
+
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.font_manager import fontManager
 import numpy as np
+from matplotlib.font_manager import fontManager
 
 fontManager.addfont("../notebooks/fonts/SourceCodePro-Regular.otf")
 plt.rcParams.update({"font.family": "Source Code Pro", "font.size": 9})

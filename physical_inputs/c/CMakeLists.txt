@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18)
+project(physical_inputs LANGUAGES C)
+add_executable(medium medium.c)
+target_compile_features(medium PRIVATE c_std_11)
+target_link_libraries(medium PRIVATE m)

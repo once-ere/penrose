@@ -1,0 +1,16 @@
+MEDIUM Continuous integrals for both modified gaps and the vacuum primitive agree with the fine grid.
+MASS All 41 analytic upper bounds are below 83/100.
+MEDIUM Rejected an altered stiffness.
+MEDIUM Largest difference across languages and largest change on refinement 9.43689570931383e-15 5.8178654116503026e-09
+MEDIUM fixed_gap_parameter 0.0640205516845
+MEDIUM relaxed_gap_parameter 0.0810411937895
+MEDIUM mass_derivative_ratio 0.175423899682
+MEDIUM screened_gap_parameter 0.0269883507118
+MEDIUM screened_coupling 2.38965317607
+MEDIUM stiffness 0.539819645402
+MEDIUM number_susceptibility 0.0590875505772
+MEDIUM first_integral 0.544482892741
+MEDIUM mixed_integral 0.0328459873085
+MEDIUM vector_vacuum_change 0.000134736837105
+MASS All 41 upper bounds are below 83/100. Largest rounded sum 0.82065
+TWIST Finite differences at 0.004, 0.002, 0.001 and extrapolated values 0.5398070180786064 0.539816488605631 0.5398188561958039 0.5398196454479726 0.5398196453925282
