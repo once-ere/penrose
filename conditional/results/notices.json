@@ -14,7 +14,8 @@
     "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -33,7 +34,8 @@
     "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -57,6 +59,7 @@
     "checks": [
       "SELECT",
       "HOLONOMY",
+      "TRANSPORT",
       "REPRESENTATION",
       "MATCH",
       "SHELL",
@@ -86,7 +89,8 @@
     "text": "Formation of that pair and the continuum phase are NOT COMPUTED.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -152,6 +156,7 @@
     "checks": [
       "SELECT",
       "HOLONOMY",
+      "TRANSPORT",
       "REPRESENTATION",
       "MATCH",
       "SHELL",
@@ -205,7 +210,8 @@
     "text": "**NOT COMPUTED.** Which coefficients a particular interacting quantum continuum theory generates requires its renormalized dynamics and a state. A gauge-invariant phase diagnostic, a regulator removal prescription and evidence for the limit are missing. Fixing classical field values alone does not decide this question. The same limitation applies to the context at line 18 and to the 28 and 30 November editions at lines 38 and 20 respectively.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -215,7 +221,8 @@
     "text": "**NOT COMPUTED.** The higher interactions of an underlying theory and a gauge-invariant determination of its phase remain open.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -225,7 +232,8 @@
     "text": "**NOT COMPUTED.** A determination of the full interacting continuum phase would require a specified ultraviolet completion or controlled limiting prescription, followed by evidence about long-distance correlations. Neither a local charged expectation nor the finite flux model provides that limit.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -400,6 +408,7 @@
     "checks": [
       "SELECT",
       "HOLONOMY",
+      "TRANSPORT",
       "REPRESENTATION",
       "MATCH",
       "SHELL",
@@ -421,6 +430,7 @@
     "checks": [
       "SELECT",
       "HOLONOMY",
+      "TRANSPORT",
       "REPRESENTATION",
       "MATCH",
       "SHELL",
@@ -450,7 +460,8 @@
     "text": "**PAIRFIELD at c5f2aa3.** An explicit phase-dependent potential has a transition between minima with different stabilizers. Its quadratic coefficient decides whether the order-six symmetry persists in that approximation. The physical coefficient remains NOT COMPUTED.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -461,6 +472,7 @@
     "checks": [
       "SELECT",
       "HOLONOMY",
+      "TRANSPORT",
       "REPRESENTATION",
       "MATCH",
       "SHELL",
@@ -481,7 +493,8 @@
     "text": "**NOT COMPUTED.** Fixing a gauge-dependent pair amplitude requires a convention. Determining a physical phase requires an observable and a dynamical state. The two-state calculation leaves the effective energy cost, mixing and continuum limit undetermined.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -491,7 +504,8 @@
     "text": "**NOT COMPUTED.** The microscopic theory would have to determine the effective coefficients, including the term sensitive to the pair phase. A bosonic field transforming like a pair is a modeling assumption. Factorization of a local operator composed of several identical fermions has not been assumed. The classical minima alone leave pair formation and the quantum continuum phase open.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -501,7 +515,8 @@
     "text": "**NOT COMPUTED.** These are different sequences of one-dimensional models. They leave the choice of couplings, regulator, fermion measure, state, volume limit and long-distance observable in four-dimensional interacting M31 unresolved. A finite stabilizer does not settle whether that theory realizes a particular phase.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -700,7 +715,8 @@
     "text": "**NOT COMPUTED.** For the continuum symmetry question the missing information includes the full matter representations, renormalized couplings, physical state and a gauge-invariant observable whose long-distance limit can be controlled. A choice of those inputs would define a particular theory. Establishing its phase would still require a calculation.",
     "checks": [
       "SELECT",
-      "HOLONOMY"
+      "HOLONOMY",
+      "TRANSPORT"
     ],
     "scope": "Conditional answer or documented limit of inference"
   },
@@ -711,6 +727,7 @@
     "checks": [
       "SELECT",
       "HOLONOMY",
+      "TRANSPORT",
       "REPRESENTATION",
       "MATCH",
       "SHELL",

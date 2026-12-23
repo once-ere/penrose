@@ -434,5 +434,45 @@ metric = diag([1, -1, -1, -1])
 for val in (-1, 1):
     eq(mm(metric, sm(z(val), metric)), sm(val, eye(4)))
     eq(sm(z(val), metric)[1][1], -val)
+case("TRANSPORT")
+# An oriented plaquette. Link phase exponents transform by target minus
+# source. The plaquette sum is invariant. Check generating transformations
+# and every phase label in the clock and shift algebra.
+for n in (2, 6):
+    for node in range(4):
+        shifts = [int((i + 1) % 4 == node) - int(i == node) for i in range(4)]
+        eq(sum(z(t) for t in shifts), 0)
+        for i, shift in enumerate(shifts):
+            eq(z(shift) + int(i == node), int((i + 1) % 4 == node))
+    clock = sp.diag(*[sp.exp(2 * sp.pi * sp.I * j / n) for j in range(n)])
+    shift = sp.Matrix(n, n, lambda i, j, n=n: int(i == (j + 1) % n))
+    root = clock[1, 1]
+    for e in clock * shift - root * shift * clock:
+        zero(e)
+    for j in range(n):
+        eq(z((j + 1) % n) - j - 1, -n * int(j == n - 1))
+    proj = sp.ones(n) / n
+    assert proj * proj == proj and shift * proj == proj and proj.rank() == 1
+    reg = [[z(1) / n for _ in range(n)] for _ in range(n)]
+    eq(mm(reg, reg), reg)
+    eq(trace(reg), 1)
+    # Cycle with four edges, independent gauge choices at three vertices.
+    orbits = [0] * n
+    for labels in product(range(n), repeat=4):
+        orbits[sum(labels) % n] += 1
+    for count in orbits:
+        eq(z(count), n**3)
+# Four fermionic modes. Count the on-site interaction by distinct pairs.
+for j in range(5):
+    eq(z(j) * (j - 1) / 2, len(list(combinations(range(j), 2))))
+    eq(2 * z(j) + 3 * z(j) * (j - 1) / 2, [0, 2, 7, 15, 26][j])
+# Factorized hopping, and convergence for any fixed real wave vector.
+theta, k1 = sp.symbols("theta k1", real=True)
+eps = sp.symbols("eps", positive=True)
+unit = sp.exp(sp.I * theta)
+zero(sp.expand_complex((1 - unit) * (1 - sp.conjugate(unit))) - 2 * (1 - sp.cos(theta)))
+zero(sp.limit(2 * (1 - sp.cos(eps * k1)) / eps**2, eps, 0) - k1**2)
+for a, b in product(range(-2, 3), repeat=2):
+    eq((z(a) - b) * (z(a) - b), z(a) * a + z(b) * b - 2 * z(a) * b)
 write_program()
 verify("build/program.txt")

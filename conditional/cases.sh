@@ -1,5 +1,5 @@
 #!/bin/bash
-# Evaluate twelve conditional calculations, using separate input and output directories.
+# Evaluate thirteen conditional calculations, using separate input and output directories.
 set -euo pipefail
 cd /Users/nsh/Developer/github/penrose
 source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
@@ -22,11 +22,11 @@ kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
 cp results/witness-mathematica.txt build/mathematica.txt
 for lang in c rust python javascript mathematica; do
   cmp build/python.txt "build/$lang.txt"
-  awk 'NF!=2 || $1!=NR || $2<1 {exit 1} END{if(NR!=12)exit 1}' "build/$lang.txt"
+  awk 'NF!=2 || $1!=NR || $2<1 {exit 1} END{if(NR!=13)exit 1}' "build/$lang.txt"
 done
 "$wolfram" -local "$kernel" -file "$root/conditional/mathematica/cases.wls" >build/symbolic.txt
-grep '^VACUUM ' build/symbolic.txt
-test "$(wc -l <build/symbolic.txt)" -eq 12
+grep '^TRANSPORT ' build/symbolic.txt
+test "$(wc -l <build/symbolic.txt)" -eq 13
 dest="$root/conditional/results"
 for lang in c rust python javascript mathematica; do
    cp "build/$lang.txt" "$dest/cases-$lang.txt"

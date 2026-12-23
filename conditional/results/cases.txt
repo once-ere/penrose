@@ -10,3 +10,4 @@ AXIALREST Verified rest-frame projection, vanishing one-point functions, normal-
 FLUID Verified pressure, the two radial scalings, length conversion, nonlinear mode energy and two oscillator contributions.
 HISTORY Verified production, annihilation, compensation, conditional density, radiation residuals and transfer cross section.
 VACUUM Verified both signs, invariance under a compensated finite shift and the counterterm fixing a chosen target.
+TRANSPORT Verified transport commutator, cyclic projection, plaquette orbits, hopping norm, interaction and the fixed-wave-number limit.

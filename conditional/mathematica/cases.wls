@@ -162,3 +162,21 @@ require[22404^2==501939216];
 eta=DiagonalMatrix[{1,-1,-1,-1}];
 require[zero[eta.(density eta)-density IdentityMatrix[4]] && (density eta)[[2,2]]==-density];
 Print["VACUUM Verified both signs, invariance under a compensated finite shift and the counterterm fixing a chosen target."];
+
+(* A cyclic link in the character basis. The uniform group average projects
+   onto one character. Independent vertex transformations fix three links. *)
+Do[
+ zz=Exp[2Pi I/n];
+ mat=DiagonalMatrix[Table[zz^j,{j,0,n-1}]];
+ sh=RotateRight[IdentityMatrix[n]];
+ require[FullSimplify[mat.sh.ConjugateTranspose[mat].Transpose[sh]==zz IdentityMatrix[n]]];
+ proj=Sum[MatrixPower[sh,j],{j,0,n-1}]/n;
+ require[proj.proj==proj && Tr[proj]==1 && sh.proj==proj];
+ require[Length[DeleteDuplicates[Mod[Flatten[Table[{i,j-i,k-j,-k},{i,0,n-1},{j,0,n-1},{k,0,n-1}],2],n]]]==n^3],
+ {n,{2,6}}];
+edges={s2-s1,s3-s2,s4-s3,s1-s4};
+require[zero[Total[edges]]&&zero[edges+{s1,s2,s3,s4}-{s2,s3,s4,s1}]];
+require[Table[2n+3Binomial[n,2],{n,0,4}]=={0,2,7,15,26}];
+require[FullSimplify[ComplexExpand[Abs[1-Exp[I theta]]^2]==2(1-Cos[theta]),Element[theta,Reals]]];
+require[FullSimplify[Limit[4Sin[d wave/2]^2/d^2,d->0]==wave^2]];
+Print["TRANSPORT Verified transport commutator, cyclic projection, plaquette orbits, hopping norm, interaction and the fixed-wave-number limit."];
