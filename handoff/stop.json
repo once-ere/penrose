@@ -1,0 +1,105 @@
+{
+  "inputs": {
+    "HARD-RULES.md": "1e28bfdc69f3c407c3b287b13962293a9f7666feafb1f818f24e6f25c39ee690",
+    "notebooks/windows11.py": "c37220dcbbf3dddd90f1044aa3bfc4ef0871a0e782f86d5e11b4fa2690bba456",
+    "handoff/tests.txt": "7dc74b1f171805b1c66f7142e11af323b7aa67579ebe4c9ccb522c0a47c33701"
+  },
+  "reports": {
+    "provenance/M31-transfer-stop": {
+      "paragraphs": [
+        {
+          "text": "---\ntitle: \"Interruption during review of the Windows handoff\"\nauthor: \"Penrose project / 23 December 2026 UTC\"\n---",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "# Reason for stopping",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The owner suspended rule A5 for the work on the Windows transfer and the scientific manuscripts. Rule B4 remained in effect. The independent reviewer windows_language stopped at line 120 of the student instructions. The same sentence occurs at line 231 of the research instructions. The rejected sentence is quoted here only to identify the error.",
+          "status": "cited",
+          "reference": "Owner message about the Windows computer, final paragraph. HARD-RULES.md lines 83-93. Session 23 December 2026 UTC, windows_language stop message on student procedure 3. Rejected draft page 5 line 120 and page 8 line 231."
+        },
+        {
+          "text": "“A timed worker has 270 seconds.”",
+          "status": "cited",
+          "reference": "Local preserved Windows-11.md lines 120 and 231. Rejected Windows-11.pdf pages 5 and 8. Exact quotation in the windows_language final reply."
+        },
+        {
+          "text": "I used the word “worker” without defining the process or identifying the operation to which the time limit applied. The sentence could be read as a deadline for the entire installation or for each individual notebook. This ambiguity violates the project requirement for precise terminology.",
+          "status": "cited",
+          "reference": "Author account of the wording at Windows-11.md line 120. Rule B4 at HARD-RULES.md lines 83-93."
+        },
+        {
+          "text": "**Record.** At revision 8a9f1e4 the Python controller starts a child process to perform a preparation step, to execute a group of three notebooks or to collect results. Lines 170 and 171 of notebooks/windows11.py set a waiting limit of 270 seconds for each invocation of that process. This is a description of the code. Native Windows operation is NOT COMPUTED.",
+          "status": "cited",
+          "reference": "8a9f1e4, notebooks/windows11.py lines 105-175, worker and main. The timeout is at line 171."
+        },
+        {
+          "text": "## Preservation and publication",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** Git commit 8a9f1e4 contains the executable transfer archive and its source. The instructions and their proposed provenance were withheld from publication. Copies were retained locally under build/transfer/rejected. The SHA-256 digest below identifies the rejected Markdown instructions.",
+          "status": "cited",
+          "reference": "Git tree at 8a9f1e4, handoff/penrose-windows11.zip and handoff/package.py. Local copy command in session preceding the preservation digest."
+        },
+        {
+          "text": "```text\nbdc7a8cd9d5b8200c7a674b6bfd2346c8fdd41550cbad1dfb722ed3b09de84e4\n```",
+          "status": "cited",
+          "reference": "SHA-256 output of shasum -a 256 Windows-11.md in build/transfer/rejected on 23 December 2026 UTC. Source file is local."
+        },
+        {
+          "text": "**Record.** The session activity identifies windows_language as the reviewer who stopped and transfer_evidence as the separate reader who raised additional issues. These included the distinction between agreement on reference values and a native execution, the source of the archive used on return, and the wording of PowerShell commands. The interrupted review did not clear the documents for publication.",
+          "status": "cited",
+          "reference": "Session 23 December 2026 UTC, windows_language final reply on the student procedure and transfer_evidence messages starting The three allowed files and Additional E5 findings."
+        },
+        {
+          "text": "# Scientific work at the interruption",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** I interrupted the following command under rule B4. It had started the comparison of the original 28 November gauge calculations in Rust, Python and Wolfram Language. The first Rust and Python programs returned a verdict. I received no final Wolfram verdict for that run. The command exited with status 130. A completed three-language comparison of this calculation is NOT COMPUTED at the stop.",
+          "status": "cited",
+          "reference": "Session 47639, 23 December 2026 UTC, interruption returned exit code 130. Local build/review104/local.txt lines 1-8. Wolfram log build/local-replay/logs/gauge_theory.wolfram lines 1-5."
+        },
+        {
+          "text": "```bash\ncd /Users/nsh/Developer/github/penrose\nbash derivations/replay-local.sh > build/review104/local.txt 2>&1\n```",
+          "status": "cited",
+          "reference": "Session 47639, initial shell command recorded on 23 December 2026 UTC."
+        },
+        {
+          "text": "The requested derivations, independent reviews and publication of the scientific work are incomplete. A further stage requires authorization from the owner. The suspension of the six-minute limit does not waive the terminology rule.",
+          "status": "cited",
+          "reference": "Author status at interruption of session 47639. HARD-RULES.md lines 79 and 83-93."
+        },
+        {
+          "text": "## Independent review and verification",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The session activity records the assignment of transfer_stop_review to read the interruption record independently of its author. Check the creation event and the corresponding reviewer response to establish participation. The text of this record alone cannot establish a reviewer’s participation.",
+          "status": "cited",
+          "reference": "23 December 2026 UTC, creation of /root/transfer_stop_review and its first reply confirming the assignment to read the two stop files."
+        },
+        {
+          "text": "Use these commands on the author’s Mac to compare the preserved draft digest, reject an unregistered sentence in each source format and build this record. Keep the preserved local Markdown file available for the digest command.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "```bash\ncd /Users/nsh/Developer/github/penrose\nsource /Users/nsh/Developer/github/penrose/my-venv/bin/activate\nshasum -a 256 build/transfer/rejected/Windows-11.md\npython handoff/publish_reports.py stop test\npython handoff/publish_reports.py stop build\n```",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        }
+      ],
+      "markdown": "b3599117d3ea89ee3c4358fa0d90d61b893324f8a3445fd4242d060d775e49b0",
+      "latex": "a936d6cd6b283e6ba2dbffecf9163cfe22c40bd7cc2dee769d8bbd4e9cc59bc9"
+    }
+  }
+}

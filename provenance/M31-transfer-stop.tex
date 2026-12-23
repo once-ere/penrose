@@ -1,0 +1,77 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Terminology review / Interruption}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Verification and provenance}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\clearpage\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries Interruption during review of the Windows handoff\par}\vspace{8pt}
+Penrose project / 23 December 2026 UTC\par
+\vspace{14pt}
+\hyperref[unit0]{\color{sea}\fontsize{8.7}{10}\selectfont Reason for stopping\hfill\pageref*{unit0}}\par\vspace{6pt}
+\hyperref[unit1]{\color{sea}\fontsize{8.7}{10}\selectfont Scientific work at the interruption\hfill\pageref*{unit1}}\par\vspace{6pt}
+\major{Reason for stopping}{unit0}\pdfbookmark[0]{Reason for stopping}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The owner suspended rule A5 for the work on the Windows transfer and the scientific manuscripts. Rule B4 remained in effect. The independent reviewer windows\_language stopped at line 120 of the student instructions. The same sentence occurs at line 231 of the research instructions. The rejected sentence is quoted here only to identify the error.\par\vspace{5pt}
+“A timed worker has 270 seconds.”\par\vspace{5pt}
+I used the word “worker” without defining the process or identifying the operation to which the time limit applied. The sentence could be read as a deadline for the entire installation or for each individual notebook. This ambiguity violates the project requirement for precise terminology.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} At revision 8a9f1e4 the Python controller starts a child process to perform a preparation step, to execute a group of three notebooks or to collect results. Lines 170 and 171 of notebooks/windows11.py set a waiting limit of 270 seconds for each invocation of that process. This is a description of the code. Native Windows operation is NOT COMPUTED.\par\vspace{5pt}
+\minor{Preservation and publication}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Git commit 8a9f1e4 contains the executable transfer archive and its source. The instructions and their proposed provenance were withheld from publication. Copies were retained locally under build/transfer/rejected. The SHA\char45{}256 digest below identifies the rejected Markdown instructions.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+bdc7a8cd9d5b8200c7a674b6bfd2346c8fdd41550cbad1dfb722ed3b09de84e4
+\end{verbatim}
+}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The session activity identifies windows\_language as the reviewer who stopped and transfer\_evidence as the separate reader who raised additional issues. These included the distinction between agreement on reference values and a native execution, the source of the archive used on return, and the wording of PowerShell commands. The interrupted review did not clear the documents for publication.\par\vspace{5pt}
+\major{Scientific work at the interruption}{unit1}\pdfbookmark[0]{Scientific work at the interruption}{navunit1}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} I interrupted the following command under rule B4. It had started the comparison of the original 28 November gauge calculations in Rust, Python and Wolfram Language. The first Rust and Python programs returned a verdict. I received no final Wolfram verdict for that run. The command exited with status 130. A completed three\char45{}language comparison of this calculation is NOT COMPUTED at the stop.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+bash derivations/replay-local.sh > build/review104/local.txt 2>&1
+\end{verbatim}
+}
+The requested derivations, independent reviews and publication of the scientific work are incomplete. A further stage requires authorization from the owner. The suspension of the six\char45{}minute limit does not waive the terminology rule.\par\vspace{5pt}
+\minor{Independent review and verification}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The session activity records the assignment of transfer\_stop\_review to read the interruption record independently of its author. Check the creation event and the corresponding reviewer response to establish participation. The text of this record alone cannot establish a reviewer’s participation.\par\vspace{5pt}
+Use these commands on the author’s Mac to compare the preserved draft digest, reject an unregistered sentence in each source format and build this record. Keep the preserved local Markdown file available for the digest command.\par\vspace{5pt}
+{\fontsize{7.15}{9}\selectfont
+\begin{verbatim}
+cd /Users/nsh/Developer/github/penrose
+source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
+shasum -a 256 build/transfer/rejected/Windows-11.md
+python handoff/publish_reports.py stop test
+python handoff/publish_reports.py stop build
+\end{verbatim}
+}
+\end{document}
