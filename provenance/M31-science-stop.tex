@@ -1,0 +1,50 @@
+\RequirePackage{fix-cm}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=0.79in,bottom=0.76in,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,dsfont,graphicx,adjustbox,needspace,fancyhdr,xcolor,booktabs,longtable,array}
+\usepackage[hidelinks,unicode,pdfauthor={Penrose project},pdftitle={M31 project edition}]{hyperref}
+\IfFileExists{../notebooks/fonts/SourceCodePro-Regular.otf}{%
+\setmainfont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=../notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}{%
+\setmainfont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+\setmonofont[Path=notebooks/fonts/,BoldFont=SourceCodePro-Bold.otf]{SourceCodePro-Regular.otf}
+}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{056B65}
+\definecolor{amber}{HTML}{93401E}
+\definecolor{steel}{HTML}{415C6A}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\partnamehere}{Scientific review / Interruption}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\fontsize{8.6}{10}\selectfont\bfseries PENROSE / M31}
+\fancyhead[R]{\color{steel}\fontsize{8.6}{10}\selectfont\partnamehere}
+\fancyfoot[L]{\color{steel}\fontsize{8}{10}\selectfont Verification and provenance}
+\fancyfoot[R]{\color{sea}\bfseries\thepage}
+\newcommand{\major}[2]{\phantomsection\label{#2}{\color{ink}\fontsize{17}{21}\selectfont\bfseries #1\par}\vspace{10pt}}
+\newcommand{\minor}[1]{\Needspace{7\baselineskip}\vspace{10pt}{\color{sea}\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\src}[1]{{\color{steel}\fontsize{8.2}{10.5}\selectfont #1\par}\nobreak\vspace{3pt}}
+\newcommand{\tagline}[2]{\Needspace{5\baselineskip}\vspace{7pt}\phantomsection\label{#1}{\color{sea}\bfseries #2\par}\nobreak}
+\newcommand{\fitmath}[1]{\par\vspace{5pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=.99\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{5pt}}
+\raggedright\raggedbottom
+\providecommand{\varGamma}{\Gamma}
+\newcommand{\within}[1]{\begin{adjustbox}{max width=.99\linewidth}$#1$\end{adjustbox}}
+\begin{document}
+\color{ink}\fontsize{9.6}{12.6}\selectfont
+{\color{sea}\bfseries Penrose project edition\par}\vspace{8pt}
+{\fontsize{18}{22}\selectfont\bfseries Interruption of the M31 scientific review\par}\vspace{8pt}
+Penrose project / 23 December 2026 UTC\par
+\vspace{14pt}
+\major{Reason for stopping}{unit0}\pdfbookmark[0]{Reason for stopping}{navunit0}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The owner suspended A5 and retained B4. The independent terminology reviewer science\_resumption stopped at line 79 of the scientific draft. The same sentence is recorded at line 262 of its proposed claims ledger. I used the expression “squared trace norm” for a different mathematical quantity. The quotation identifies the error in the rejected draft.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Definition.} For square complex matrices $X,Y$, write $\mathrm{tr}$ for the sum of the diagonal entries. The bilinear trace pairing is $B(X,Y)=\mathrm{tr}(XY)$. The trace norm of $X$ is the sum of its singular values. A singular value is a nonnegative square root of an eigenvalue of $X^\dagger X$, where the dagger denotes the conjugate transpose.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} ALG at f0bcae4.} In the tested real basis of fifteen generators the trace pairing has eight positive and seven negative directions. Its value $B(X,X)$ can be negative. A squared norm is nonnegative. I had treated the positive diagonal entry for one generator as a squared norm without accounting for the indefinite pairing.\par\vspace{5pt}
+\minor{Work retained and review status}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The Windows transfer archive and instructions were published at 8a9f1e4 and ff95211. Native execution on Windows 11 remains pending. The scientific calculation programs and aggregate comparisons reached main through 8b64dd1. The scientific manuscript, its proposed provenance, their ledger and the proposed publication script were withheld. Local copies are preserved under build/science\char45{}stop/rejected.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} Automatic approval review rejected publication of a proposed comparison record containing private research file metadata. The individual evidence was kept locally. The public comparison at 8b64dd1 reports aggregate counts. The independent reviewer science\_evidence also identified gaps in the manuscript citations and the references supporting the proposed provenance. I interrupted that review when the B4 finding arrived.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} NOT COMPUTED.} Complete verification of all inherited assertions was not achieved. The remaining scientific conclusions have not passed review. The rule B4 interruption applies to the project. This record documents the stop and gives no authorization to resume.\par\vspace{5pt}
+\Needspace{4\baselineskip}{\bfseries\color{sea} Record.} The separate reviewer science\_stop\_review was created for this record and its ledger. To verify the assignments, inspect the session\char39{}s agent creation events, instructions and returned messages for science\_resumption, science\_evidence and science\_stop\_review.\par\vspace{5pt}
+\end{document}

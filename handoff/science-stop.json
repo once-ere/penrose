@@ -1,0 +1,71 @@
+{
+  "inputs": {
+    "HARD-RULES.md": "1e28bfdc69f3c407c3b287b13962293a9f7666feafb1f818f24e6f25c39ee690",
+    "derivations/results/symbolic.txt": "9c6eaa7d68af600a82a47d7f58bcdde45e3c222840c9e5957695239d092f0b22",
+    "derivations/results/exact.tsv": "c723def1470aa0cbb3b4edb41461115cd9f8a23dc73dbc06803b02ecf3b6e6db",
+    "derivations/results/supplement.txt": "46bb2df0c69f18a0756bf49f2ed40400c567ee175c48978040c71a2735c71c1a",
+    "handoff/tests.txt": "7dc74b1f171805b1c66f7142e11af323b7aa67579ebe4c9ccb522c0a47c33701"
+  },
+  "reports": {
+    "provenance/M31-science-stop": {
+      "paragraphs": [
+        {
+          "text": "---\ntitle: \"Interruption of the M31 scientific review\"\nauthor: \"Penrose project / 23 December 2026 UTC\"\n---",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "# Reason for stopping",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The owner suspended A5 and retained B4. The independent terminology reviewer science_resumption stopped at line 79 of the scientific draft. The same sentence is recorded at line 262 of its proposed claims ledger. I used the expression “squared trace norm” for a different mathematical quantity. The quotation identifies the error in the rejected draft.",
+          "status": "cited",
+          "reference": "Owner resumption message. HARD-RULES.md lines 83-92. Session 23 December 2026 UTC, science_resumption stop message and final reply, preserved PDF page 8, Markdown line 79 and proposed ledger line 262."
+        },
+        {
+          "text": "**Definition.** For square complex matrices $X,Y$, write $\\mathrm{tr}$ for the sum of the diagonal entries. The bilinear trace pairing is $B(X,Y)=\\mathrm{tr}(XY)$. The trace norm of $X$ is the sum of its singular values. A singular value is a nonnegative square root of an eigenvalue of $X^\\dagger X$, where the dagger denotes the conjugate transpose.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Definitions of trace pairing and trace norm used for this record."
+        },
+        {
+          "text": "**ALG at f0bcae4.** In the tested real basis of fifteen generators the trace pairing has eight positive and seven negative directions. Its value $B(X,X)$ can be negative. A squared norm is nonnegative. I had treated the positive diagonal entry for one generator as a squared norm without accounting for the indefinite pairing.",
+          "status": "computed",
+          "check": "ALG",
+          "commit": "f0bcae4",
+          "reference": "f0bcae4, derivations/results/symbolic.txt line 1, derivations/results/exact.tsv line 1, derivations/python/exact.py ALG and derivations/mathematica/exact.wls inertia test. Final sentence is the author's account."
+        },
+        {
+          "text": "## Work retained and review status",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED."
+        },
+        {
+          "text": "**Record.** The Windows transfer archive and instructions were published at 8a9f1e4 and ff95211. Native execution on Windows 11 remains pending. The scientific calculation programs and aggregate comparisons reached main through 8b64dd1. The scientific manuscript, its proposed provenance, their ledger and the proposed publication script were withheld. Local copies are preserved under build/science-stop/rejected.",
+          "status": "cited",
+          "reference": "8a9f1e4 handoff/tests.txt, ff95211 Windows-11.pdf page 1. 8b64dd1 derivations/results/supplement.txt. Session preservation and comparison commands for build/science-stop/rejected, 23 December 2026 UTC."
+        },
+        {
+          "text": "**Record.** Automatic approval review rejected publication of a proposed comparison record containing private research file metadata. The individual evidence was kept locally. The public comparison at 8b64dd1 reports aggregate counts. The independent reviewer science_evidence also identified gaps in the manuscript citations and the references supporting the proposed provenance. I interrupted that review when the B4 finding arrived.",
+          "status": "cited",
+          "reference": "Session 23 December 2026 UTC, automatic review rejection for local.json, replacement by aggregate results at 8b64dd1 lines 1-6 of derivations/results/supplement.txt. Reviewer science_evidence findings 1 through 4 and interruption event."
+        },
+        {
+          "text": "**NOT COMPUTED.** Complete verification of all inherited assertions was not achieved. The remaining scientific conclusions have not passed review. The rule B4 interruption applies to the project. This record documents the stop and gives no authorization to resume.",
+          "status": "assumed",
+          "scope": "Instruction, definition, hypothesis or explicitly NOT COMPUTED.",
+          "reference": "Author status at interruption. HARD-RULES.md lines 79 and 83-92."
+        },
+        {
+          "text": "**Record.** The separate reviewer science_stop_review was created for this record and its ledger. To verify the assignments, inspect the session's agent creation events, instructions and returned messages for science_resumption, science_evidence and science_stop_review.",
+          "status": "cited",
+          "reference": "Session creation and acknowledgement of science_stop_review on 23 December 2026 UTC."
+        }
+      ],
+      "markdown": "6760957f2d3c056b5bca2bfb5cd998434aa8ffc4226d37394e6ba02113f649f7",
+      "latex": "e65d4835144b191105fc3f9920585db0f47bf493c201b5bf361e6e446dbb43d5"
+    }
+  }
+}
