@@ -29,6 +29,8 @@ traces=Table[Tr[MatrixPower[proj,j]],{j,4}];
 Print[{d,defects,bad,traces}];
 If[!TrueQ[d==28&&defects=={0,0,0,0}&&bad=={0,768,0,768}&&proj==other&&
  ConjugateTranspose[proj]==proj&&traces=={8,256,464,6528}],Exit[2]];
+(* Retain the full polynomial in descending powers to compare both bases. *)
+coefficients=Reverse[CoefficientList[CharacteristicPolynomial[proj,z],z]];
 Export["results/link-wolfram.txt","DG09 sector 700 physical "<>ToString[d]<>" wrong-sign violations "<>
  StringRiffle[ToString/@bad," "]<>"\nDG10 physical traces "<>StringRiffle[ToString/@traces," "]<>
- " and equal projections for cutoffs 1 and 2\n","Text"];
+ " and equal projections for cutoffs 1 and 2\nDG11 characteristic polynomial coefficients "<>StringRiffle[ToString/@coefficients," "]<>"\n","Text"];

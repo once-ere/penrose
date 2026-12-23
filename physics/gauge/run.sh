@@ -4,7 +4,7 @@
 set -eu
 cd /Users/nsh/Developer/github/penrose
 source /Users/nsh/Developer/github/penrose/my-venv/bin/activate
-python checks/python/publish.py
+python checks/python/publish.py --regenerate-gauge
 cd physics/gauge
 mkdir -p build results
 export MPLCONFIGDIR="$PWD/build/matplotlib"
@@ -13,7 +13,7 @@ local_wolfram() {
     -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel -file "$1"
 }
 # Never accept an old Wolfram output after an unsuccessful kernel invocation.
-for f in gauge-wolfram.txt link-wolfram.txt characters-wolfram.csv; do
+for f in gauge-wolfram.txt link-wolfram.txt characters-wolfram.csv extension-wolfram.txt exchange-wolfram.csv; do
   if test -e "results/$f"; then mv "results/$f" "build/previous-$f"; fi
 done
 gtimeout 90 python python/gauge.py > results/gauge.txt
@@ -36,3 +36,5 @@ for lang in python rust c javascript wolfram; do
   cmp results/characters-python.csv "$f"
 done
 printf 'All five calculations agree on 1764 input records and 17640 output integers per implementation.\n'
+python python/observables.py > build/figure-run.txt
+python ../../checks/python/gauge_records.py

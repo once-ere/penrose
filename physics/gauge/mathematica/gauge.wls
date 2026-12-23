@@ -54,3 +54,20 @@ check["DG08",{interacting-base[{2,2,-2}]-number/2,ConjugateTranspose[interacting
  cm[interacting,number]}];
 If[interacting===base[{1,2,-1}],Exit[4]];
 Export["results/gauge-wolfram.txt",StringJoin[(#<>" PASS\n")&/@out],"Text"];Print[out];
+(* Derive the radial force by symbolic differentiation. Use a separate
+   eigenvector calculation at high precision to evaluate the two poles. *)
+spectrum=SortBy[Transpose[Eigensystem[ref]],First];
+rho=Table[(q.Normalize[pair[[2]]])^2/4,{pair,spectrum}];
+check["DG12",{rho-amps,Total[rho]-1/2}];
+pieces=rho Exp[-Sqrt[poles] r]/(4Pi r);
+force=-D[Total[pieces],r];
+observations=Table[With[{r0=2/25 100^(j/160)},
+ N[Join[{r0},pieces,{Total[pieces],force}]/.r->r0,17]],{j,0,160}];
+Export["results/exchange-wolfram.csv",Prepend[observations,{"R","light","heavy","sum","force"}],"CSV"];
+(* Ward identity on an arbitrary chord p -> p+k in the chiral basis. *)
+gam=Prepend[Table[KroneckerProduct[I PauliMatrix[2],PauliMatrix[j]],{j,3}],
+ KroneckerProduct[PauliMatrix[1],IdentityMatrix[2]]];
+kin[p_]:=p.gam-m id;
+u4=Array[uu,4];w4=Array[ww,4];
+check["DG13",Table[weight w4.gam-weight(kin[u4+w4]-kin[u4]),{weight,{g,-h}}]];
+Export["results/extension-wolfram.txt",StringJoin[(#<>" PASS\n")&/@Take[out,-2]],"Text"];

@@ -133,3 +133,16 @@ def continuum():
     print('DG08 four-component Hamiltonian, gravitational scale, temporal and spatial shifts')
     return vals,strengths
 if __name__=='__main__':continuum()
+
+def ward():
+    # Tree vertex identity for arbitrary lower-index momenta. Differentiating
+    # the inverse free propagator obtains the vertex direction independently.
+    p=s.symbols("p:4");k=s.symbols("k:4");m=s.Symbol("m")
+    def inverse(values):
+        return sum((v*gamma for v,gamma in zip(values,dark.gamma,strict=True)),zeros(4))-m*eye(4)
+    S=inverse(p)
+    for weight in c:
+        flow=sum((k[i]*weight*S.diff(p[i]) for i in range(4)),zeros(4))
+        zero(flow-weight*(inverse(M(p)+M(k))-S))
+    print('DG13 both vector vertices, free inverse propagator difference')
+if __name__=='__main__':ward()

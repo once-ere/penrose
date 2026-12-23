@@ -67,5 +67,10 @@ def verify():
     require(projection!=s.diag(*projection.diagonal()),"missing transport")
     moments=[s.trace(projection**j) for j in range(1,5)]
     print("DG10 physical traces",*moments,"and equal projections for cutoffs 1 and 2")
+    # The whole characteristic polynomial checks much more than four moments.
+    z=s.Symbol("z")
+    poly=projection.charpoly(z).as_expr()
+    zero(poly-z**14*(z**2-20)**4*(z**3-4*z**2-16*z+8)**2)
+    print("DG11 characteristic polynomial coefficients", *s.Poly(poly,z).all_coeffs())
     return projection
 if __name__=="__main__":verify()

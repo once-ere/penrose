@@ -6,3 +6,4 @@ DG05 order six, particle 1, conjugate 5, two scalars 0, 361 integer pairs
 DG06 vector mass Hessian, determinant and radial masses
 DG07 masses squared [17/8 - sqrt(145)/8, sqrt(145)/8 + 17/8] residues [2*sqrt(145)/145 + 1/4, 1/4 - 2*sqrt(145)/145] radial Green function
 DG08 four-component Hamiltonian, gravitational scale, temporal and spatial shifts
+DG13 both vector vertices, free inverse propagator difference
